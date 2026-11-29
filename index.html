@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muonic Cascade Workbench</title>
+<meta name="description" content="Interactive muonic-atom cascade intensities (n, l, j) for experiment design and spectrum analysis, with MuDirac level energies.">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Muonic Cascade Workbench <small>(n, l, j) radiative + Auger cascade, Z = 6–41</small></h1>
+  <nav class="tabs" id="tabs">
+    <button data-view="cascade" class="on">Cascade</button>
+    <button data-view="design">Lines &amp; design</button>
+    <button data-view="spectrum">Spectrum</button>
+    <button data-view="compare">Measured intensities</button>
+    <button data-view="levels">Levels / MuDirac</button>
+    <button data-view="bench">Benchmarks</button>
+    <button data-view="docs">Model</button>
+  </nav>
+  <div class="spacer"></div>
+  <span class="status" id="status">loading…</span>
+</header>
+<div class="layout">
+<aside class="side" id="side">
+  <h3>Target</h3>
+  <label class="f"><span>Element</span> <select id="inZ"></select></label>
+  <label class="f"><span>Mass number A</span> <input id="inA" type="number" min="1" max="300"></label>
+  <label class="f wide"><span>Level energies</span> <select id="inLev">
+      <option value="mudirac">MuDirac table (n ≤ 7) + hybrid above</option>
+      <option value="point-screened">Point Dirac + 1s² screening</option>
+      <option value="point-bare">Point Dirac, bare</option>
+      <option value="user">User table (Levels tab)</option>
+    </select>
+    <span class="h" id="levNote"></span>
+  </label>
+  <h3>Regime / parameters</h3>
+  <label class="f wide"><span>Preset</span> <select id="inPreset"></select><span class="h" id="presetNote"></span></label>
+  <div id="v2params">
+    <label class="f"><span>Initial n₀</span> <input id="inN0" type="number" min="5" max="20" step="1"></label>
+    <label class="f"><span>Initial l form</span> <select id="inForm"><option value="poly">1 + a·l + b·l²</option><option value="stat">(2l+1)·e^{αl}</option></select></label>
+    <label class="f" id="rowA"><span>a</span> <input id="inAa" type="number" step="0.001"></label>
+    <label class="f" id="rowB"><span>b</span> <input id="inBb" type="number" step="0.0001"></label>
+    <label class="f" id="rowAl"><span>α</span> <input id="inAl" type="number" step="0.005"></label>
+    <label class="f"><span>f<sub>K</sub> (K availability)</span> <input id="inFK" type="number" step="0.01" min="0"></label>
+    <label class="f"><span>f<sub>O</sub> (outer shells)</span> <input id="inFO" type="number" step="0.01" min="0"></label>
+  </div>
+  <div id="isoparams" hidden>
+    <label class="f"><span>Initial n₀</span> <input id="inN0i" type="number" min="5" max="20" step="1"></label>
+    <label class="f"><span>Electrons n<sub>e</sub> at n₀</span> <input id="inNe" type="number" step="0.1" min="0"></label>
+    <label class="f"><span>α in (2l+1)e^{αl}</span> <input id="inAli" type="number" step="0.005"></label>
+  </div>
+  <p class="note" id="paramNote"></p>
+  <div class="row"><button class="btn" id="btnShare" title="Copy a link that restores these settings">Copy link to these settings</button></div>
+  <h3>Quick results</h3>
+  <div id="quick" class="note"></div>
+</aside>
+<main>
+  <section class="view on" id="view-cascade"></section>
+  <section class="view" id="view-design"></section>
+  <section class="view" id="view-spectrum"></section>
+  <section class="view" id="view-compare"></section>
+  <section class="view" id="view-levels"></section>
+  <section class="view" id="view-bench"></section>
+  <section class="view" id="view-docs"></section>
+</main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
