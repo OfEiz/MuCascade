@@ -62,6 +62,27 @@ function klmItems(D) {
   for (const {n, m, e} of KS(D.M)) it.push({obs: S(n, 3), m, e, grp: "M series n→3"});
   return it;
 }
+// Vogel, PRA 22, 1600 (1980), Tables I, IV, V, VI: experimental columns only (Mg and Al there come from an unpublished
+// conference contribution and duplicate Hartmann 1982, so they are not repeated). Na, S and Cl were normalised by the
+// experimenters to 100 % of the measured Lyman lines; P is absolute per 100 stopped muons.
+const VOGEL = {
+  Na: {K: {2:[79.2,1.0],3:[8.52,.17],4:[5.74,.14],5:[3.74,.11],6:[1.61,.08],7:[.66,.06],8:[.17,.06]}},
+  P:  {K: {2:[75.2,1.9],3:[7.25,.19],4:[4.04,.11],5:[3.85,.11],6:[2.74,.08],7:[1.49,.05],8:[.44,.05]},
+       L: {3:[54.5,3.3],4:[10.81,.31],5:[4.67,.23],6:[2.62,.10],7:[1.20,.06],8:[.30,.05]}},
+  S:  {K: {2:[80.7,1.0],3:[6.86,.20],4:[3.31,.16],5:[3.31,.16],6:[2.58,.16],7:[1.45,.12],8:[.62,.06],9:[.33,.06],10:[.30,.07]}, Khi: [11, .50, .07]},
+  Cl: {K: {2:[85.8,1.0],3:[6.27,.26],4:[2.66,.17],5:[2.40,.17],6:[1.97,.17],7:[.86,.17]},
+       L: {3:[67.6,1.7],4:[10.1,1.5],5:[5.13,.74],6:[1.76,.27],7:[.61,.14]}},
+};
+const lymanSum = (ns, nhi) => SUM(...ns.map(n => T(n, 1, 1, 0)), ...(nhi ? Array.from({length: 21 - nhi}, (_, i) => T(nhi + i, 1, 1, 0)) : []));
+function vogelItems(D, norm) {
+  const ns = Object.keys(D.K).map(Number), den = norm ? lymanSum(ns, D.Khi?.[0]) : null, it = [];
+  const add = (obs, m, e, grp, label) => it.push(norm ? {obs, den, m, e, grp, label: `${label} (per 100 measured Lyman)`} : {obs, m, e, grp});
+  for (const {n, m, e} of KS(D.K)) add(T(n, 1, 1, 0), m, e, "Lyman np→1s", `${n}p→1s`);
+  if (D.Khi) add(lymanSum([], D.Khi[0]), D.Khi[1], D.Khi[2], "Lyman np→1s", `Σ n≥${D.Khi[0]} p→1s`);
+  for (const {n, m, e} of KS(D.L || {})) add(S(n, 2), m, e, "Balmer n→2", `${n}→2`);
+  return it;
+}
+const vogelRef = (src, tab) => `Data: ${src}; tabulated in Vogel, PRA 22, 1600 (1980), Table ${tab}`;
 // Knight et al., PRA 27, 2936 (1983): ratios to Kα, x 10^3
 const KA = T(2, 1, 1, 0);
 const kn = (n, m, e) => ({obs: T(n, 1, 1, 0), den: KA, m, e, grp: "Lyman / Kα"});
@@ -86,6 +107,22 @@ export const BENCHMARKS = [
    unit: "per 100 μ", scale: 100, items: klmItems(MG), note: "Contaminant lines (C, N, O, Al) were subtracted by the authors. Balmer n = 9 (0.43 ± 0.16) omitted: flagged by the authors."},
   {id: "al82", title: "Muonic Al, metal — Lyman, Balmer, M series", ref: "Hartmann et al., Z. Phys. A 305, 189 (1982), Table 4", Z: 13, A: 27, preset: "metal", status: "prediction",
    unit: "per 100 μ", scale: 100, items: klmItems(AL), note: "Al M-series 4→3 carries a 15 % target-absorption uncertainty."},
+  {id: "na79", title: "Muonic Na, metal — Lyman series (normalised)", ref: vogelRef("Kaeser et al., Helv. Phys. Acta 52, 304 (1979)", "I"), Z: 11, A: 23, preset: "metal", status: "prediction",
+   unit: "per 100 Lyman", scale: 100, items: vogelItems(VOGEL.Na, true), note: "Normalised by the experimenters to 100 % of the measured Lyman lines; the model is normalised the same way."},
+  {id: "p79", title: "Muonic P, red phosphorus — Lyman and Balmer", ref: vogelRef("Kaeser, Dubler et al., Helv. Phys. Acta 52, 238 (1979)", "IV"), Z: 15, A: 31, preset: "insulator", status: "prediction",
+   unit: "per 100 μ", scale: 100, items: vogelItems(VOGEL.P, false), note: "Absolute. Vogel enlarged the errors of the n = 7 and 8 lines; those enlarged values are shown."},
+  {id: "s80", title: "Muonic S in Na₂S — Lyman series (normalised)", ref: vogelRef("L. Schellenberg, private communication (unpublished measurement)", "V"), Z: 16, A: 32, preset: "insulator", status: "prediction",
+   unit: "per 100 Lyman", scale: 100, items: vogelItems(VOGEL.S, true), note: "Only published through Vogel's table. Normalised to 100 % of the measured Lyman lines, n ≥ 11 lumped."},
+  {id: "cl77", title: "Muonic Cl in CaCl₂ — Lyman and Balmer (normalised)", ref: vogelRef("Mausner et al., PRA 15, 479 (1977)", "VI"), Z: 17, A: 35, preset: "insulator", status: "prediction",
+   unit: "per 100 Lyman", scale: 100, items: vogelItems(VOGEL.Cl, true), note: "Normalised to 100 % of the measured Lyman lines; Balmer derived by Vogel with Lα = Kα / Σ(1 + L_i/Lα)."},
+  {id: "ka_solid", title: "2p→1s yield per muon — solids and gases", ref: "Measday, Phys. Rep. 354, 243 (2001), Table 3.6; solids: Giffon et al., PRC 24, 241 (1981); gases: Hauser et al., NIM A 411, 389 (1998)",
+   status: "prediction", unit: "per 100 μ", scale: 100, perItem: true,
+   note: "B (Z = 5) is outside the site's range. N solid is melamine C₃H₆N₆; the O solid compound is not given in the review. Gas rows use Kirch's reservoir parameters, which were fitted to data from the same PSI group (Kirch's own Kα values coincide).",
+   items: [
+     ...[[6, 12, 68.4, .7, "C"], [7, 14, 57.8, 1.0, "N (melamine)"], [8, 16, 57.3, .5, "O (solid compound)"]].map(([Z, A, m, e, lab]) => ({Z, A, preset: "insulator", obs: T(2, 1, 1, 0), m, e, grp: "solid, insulator preset", label: `${lab} 2p→1s`})),
+     ...[[22, 48, 75.0, 1.0, "Ti"], [26, 56, 71.6, .7, "Fe"], [29, 63, 78.0, 1.0, "Cu"], [41, 93, 84.7, .9, "Nb"]].map(([Z, A, m, e, lab]) => ({Z, A, preset: "metal", obs: T(2, 1, 1, 0), m, e, grp: "solid, metal preset", label: `${lab} 2p→1s`, status: Z === 26 ? "calibration" : "prediction"})),
+     ...[[7, 14, 92.7, .8, "N₂", "N2"], [8, 16, 88.8, 1.0, "O₂", "O2"], [10, 20, 93.8, 1.0, "Ne", "Ne"]].map(([Z, A, m, e, lab, k]) => ({Z, A, params: {model: "iso", ne0: KIRCH_RESERVOIR[k][0], statAlpha: KIRCH_RESERVOIR[k][1], n0: 16}, obs: T(2, 1, 1, 0), m, e, grp: "gas, isolated reservoir", label: `${lab} gas 2p→1s`, status: "consistency"})),
+   ]},
   {id: "ratios", title: "(3p→2s) / (3d→2p) and related low-l ratios", ref: "Hartmann et al. 1976 (Fe), 1982 (Mg)", status: "mixed", unit: "ratio", scale: 1, perItem: true,
    items: [
      {Z: 26, A: 56, preset: "metal", status: "calibration", obs: T(3, 1, 2, 0), den: T(3, 2, 2, 1), m: 0.0275, e: 0.0026, grp: "Fe metal (Hartmann 1976)", label: "Fe 3p→2s / 3d→2p"},

@@ -15,7 +15,7 @@ export const PRESETS = {
   },
   light_alt: {
     label: "Light condensed, filled K / depleted L", model: "v2", a: -0.000749, b: 0.003463, fK: 0.8256, fO: 0.40, n0: 20, statAlpha: null,
-    calibration: "f_K kept at Fe value (Beltrami: K occupancy ≈ 0.83), f_O = 0.3–0.5 (Vogel 1980 via Beltrami 1984). Not fitted.",
+    calibration: "f_K kept at Fe value (Beltrami: K occupancy ≈ 0.83); f_O = 0.4, near the effective L population 0.3 ± 30 % that Vogel (PRA 22, 1600, 1980) used for Z = 11–17. Not fitted.",
   },
   gas: {
     label: "Isolated gas (finite electron reservoir)", model: "iso", ne0: 6.2, statAlpha: 0.065, n0: 16,
