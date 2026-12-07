@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks · Akylas–Vogel cascade (Python)</title>
+<style>
+:root { --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e3e8; --bg:#fff; --soft:#f6f6f8; --accent:#2457c5; --band:#e9eefb; --good:#1f7a3a; --warn:#a15c00; --bad:#b3261e; }
+@media (prefers-color-scheme: dark) { :root { --ink:#ececf0; --muted:#9a9aa3; --line:#34343a; --bg:#161618; --soft:#1f1f23; --accent:#7aa2ff; --band:#232a3d; --good:#5fbf7a; --warn:#e0a545; --bad:#ff7b72; } }
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.5 -apple-system, system-ui, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+header { padding:14px 24px; border-bottom:1px solid var(--line); display:flex; gap:24px; align-items:baseline; }
+header h1 { font-size:17px; margin:0; font-weight:600; }
+a { color:var(--accent); text-decoration:none; }
+main { padding:8px 24px 40px; max-width:1180px; }
+h2 { font-size:16px; margin:28px 0 8px; }
+h3 { font-size:14px; margin:18px 0 6px; }
+p, li { max-width:900px; }
+.muted { color:var(--muted); }
+table { border-collapse:collapse; font-variant-numeric:tabular-nums; margin:6px 0; }
+th, td { padding:3px 9px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+th { color:var(--muted); font-weight:500; }
+td:first-child, th:first-child { text-align:left; }
+.g { color:var(--good); } .w { color:var(--warn); } .b { color:var(--bad); }
+details { border:1px solid var(--line); border-radius:8px; padding:6px 12px; margin:8px 0; }
+summary { cursor:pointer; font-weight:600; }
+.cols { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+svg text { fill:var(--muted); font-size:10px; }
+.tip { position:fixed; pointer-events:none; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:4px 8px; font-size:12px; display:none; }
+code { background:var(--soft); padding:1px 4px; border-radius:4px; }
+.tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--line); margin:10px 0 4px; }
+.tabs a { padding:6px 11px; border:1px solid transparent; border-bottom:none; border-radius:6px 6px 0 0; color:var(--muted); }
+.tabs a.on { border-color:var(--line); color:var(--ink); background:var(--bg); margin-bottom:-1px; font-weight:600; }
+.scroll { overflow-x:auto; max-width:100%; }
+table.wrap td, table.wrap th { white-space:normal; max-width:340px; }
+section.ds { border-top:1px solid var(--line); margin-top:18px; }
+.key { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:0; }
+:root { --c1:#257de0; --c2:#f47230; --c3:#00b894; --ph-solid:#6a4ce2; --ph-liquid:#f2a600; --ph-gas:#e24d8b; }
+@media (prefers-color-scheme: dark) { :root { --c1:#338ced; --c2:#e76624; --c3:#00a888; --ph-solid:#9887ef; --ph-liquid:#d28e05; --ph-gas:#e24d8b; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Benchmarks <span class="muted">· Python Akylas–Vogel cascade</span></h1>
+  <nav><a href="index.html">Run a cascade</a></nav>
+</header>
+<main>
+<p>How well the cascade reproduces measured muonic X-ray intensities. Each tab is one original experimental paper (linked);
+every data set from that paper is in that tab. The <b>Parameter space</b> tab collects the fitted parameters of all targets; the <b>Code vs AV code</b> tab compares this reimplementation with the Akylas–Vogel program.
+<span class="muted" id="gen"></span></p>
+<nav class="tabs" id="tabs"></nav>
+<div id="app">Loading data/benchmarks.json…</div>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const $ = id => document.getElementById(id);
+const f2 = x => x == null ? "" : (Math.abs(x) >= 10 ? x.toFixed(2) : Math.abs(x) >= 0.01 ? x.toFixed(3) : x.toExponential(2));
+const pct = x => (100 * x).toFixed(1) + " %";
+function cls(r) { const d = Math.abs(r - 1); return d < 0.05 ? "g" : d < 0.15 ? "w" : "b"; }
+function fitChart(fits) {
+  // dot plot: chi2/nu of the AV fit and of this code refitted, per data set, log x
+  const lo = 0.1, hi = 30, W = 640, x0 = 230, x1 = W - 20, rh = 26, H = 34 + rh * fits.length;
+  const x = v => x0 + (Math.log(Math.min(hi, Math.max(lo, v))) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * (x1 - x0);
+  let g = `<svg width="${W}" height="${H}" role="img" aria-label="reduced chi-squared of the AV fit and of this code refitted, per data set">`;
+  for (const t of [0.1, 0.3, 1, 3, 10, 30]) g += `<line x1="${x(t)}" x2="${x(t)}" y1="8" y2="${H - 22}" stroke="var(--line)" stroke-width="${t === 1 ? 1.5 : 1}"/><text x="${x(t)}" y="${H - 8}" text-anchor="middle">${t}</text>`;
+  fits.forEach((d, i) => {
+    const yc = 20 + i * rh, a = d.stats.av_published, r = d.stats.refit;
+    g += `<text x="${x0 - 10}" y="${yc + 3}" text-anchor="end" style="fill:var(--ink);font-size:11px">${d.title.replace(/^Muonic /, "").replace(/: .*/, "")}</text>`;
+    if (a) g += `<line x1="${x(a.chi2_nu)}" x2="${x(r.chi2_nu)}" y1="${yc}" y2="${yc}" stroke="var(--muted)" stroke-width="1.5"/>`;
+    const tip = `${d.title}: χ²/ν AV fit ${a ? a.chi2_nu.toFixed(2) + " (p " + fmtP(a.p) + ")" : "—"}, this code refitted ${r.chi2_nu.toFixed(2)} (p ${fmtP(r.p)}), ν = ${r.nu}`;
+    if (a) g += `<circle cx="${x(a.chi2_nu)}" cy="${yc}" r="5.5" fill="var(--c2)" stroke="var(--bg)" stroke-width="2"/>`;
+    g += `<circle cx="${x(r.chi2_nu)}" cy="${yc}" r="5.5" fill="var(--c1)" stroke="var(--bg)" stroke-width="2"/>`;
+    g += `<rect x="0" y="${yc - rh / 2}" width="${W}" height="${rh}" fill="transparent" data-tip="${tip}"/>`;
+  });
+  return g + `</svg><div class="muted" style="font-size:12px"><span class="key" style="background:var(--c1)"></span>this code, refitted &nbsp; <span class="key" style="background:var(--c2)"></span>AV fit as published &nbsp;·&nbsp; χ²/ν, log scale; left is better, 1 = statistically consistent.</div>`;
+}
+function agreeChart() {
+  // |ours/AV - 1| for identical inputs, log x; groups: conventions matched vs AV program as released
+  const R = [
+    ["Conventions matched", null],
+    ["Radiative E1, E2 rates", 4e-5, "all transitions, Al n ≤ 12 and Tl n ≤ 18 (Tl n = 18, l ≤ 2 excluded, approximation 4)"],
+    ["Auger K, L, M rates (no penetration)", 2e-4, "maximum over all transitions"],
+    ["Full cascade, Al", 3e-5, "populations, mean K electrons, Lyman and Balmer lines; K bookkeeping exact in the program"],
+    ["Full cascade, Tl", 3e-4, "same; largest deviation at n = 4–3 s states"],
+    ["AV program as released", null],
+    ["Al lines (K bookkeeping, 1)", 5e-3, "largest Lyman/Balmer line deviation"],
+    ["Al N̄(1s) (K bookkeeping, 1)", 0.16, "mean K electrons, 3s state"],
+    ["Penetrated Auger L, Al (exponent, 2)", 0.24, "95th percentile of |ratio − 1|"],
+    ["… with exponent in Z* units", 0.05, "residual: accuracy of the program's fitted tables"],
+    ["M-shell dipole Auger, 3s² only (3)", 8, "ratio 9"],
+    ["Dipole rate, n = 18, l ≤ 2 (4)", 0.08, "closed-form matrix element precision"],
+  ];
+  const lo = 1e-6, hi = 10, W = 640, x0 = 250, x1 = W - 20, rh = 22;
+  const H = 30 + rh * R.length, x = v => x0 + (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * (x1 - x0);
+  let g = `<svg width="${W}" height="${H}" role="img" aria-label="relative difference between this code and the AV program on identical inputs">`;
+  g += `<rect x="${x0}" y="6" width="${x(1e-3) - x0}" height="${H - 30}" fill="var(--band)"/>`;
+  for (let e = -6; e <= 1; e++) g += `<line x1="${x(10 ** e)}" x2="${x(10 ** e)}" y1="6" y2="${H - 24}" stroke="var(--line)"/><text x="${x(10 ** e)}" y="${H - 10}" text-anchor="middle">${["10⁻⁶","10⁻⁵","10⁻⁴","10⁻³","0.01","0.1","1","10"][e + 6]}</text>`;
+  R.forEach(([lab, v, note], i) => {
+    const yc = 16 + i * rh;
+    if (v == null) { g += `<text x="8" y="${yc + 4}" style="fill:var(--ink);font-size:11px;font-weight:600">${lab}</text>`; return; }
+    g += `<text x="${x0 - 10}" y="${yc + 3}" text-anchor="end" style="fill:var(--ink);font-size:11px">${lab}</text>`;
+    g += `<line x1="${x0}" x2="${x(v)}" y1="${yc}" y2="${yc}" stroke="var(--muted)" stroke-width="2"/><circle cx="${x(v)}" cy="${yc}" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`;
+    g += `<rect x="0" y="${yc - rh / 2}" width="${W}" height="${rh}" fill="transparent" data-tip="${lab}: |ours/AV − 1| ≈ ${v < 1 ? v.toExponential(0) : v}. ${note}"/>`;
+  });
+  return g + `</svg><div class="muted" style="font-size:12px">Largest |this code / AV program − 1|, log scale; shaded: agreement to 3 digits or better. Numbers in brackets refer to the approximations listed below.</div>`;
+}
+function ldistText(ld) {
+  const [kind, c] = ld, g = v => +(+v).toPrecision(3);
+  return kind === "vogel" ? `${g(c[0])} + ${g(c[1])} l + ${g(c[2])} l²` : kind === "quadratic" ? `∝ 1 + ${g(c[0])} l + ${g(c[1])} l²` : `∝ (2l+1) exp(${g(c[0])} l)`;
+}
+function codeTab(B) {
+  const V = B.reviews.vogel80, A = B.reviews.akylas78;
+  const fits = B.datasets.filter(d => d.stats.refit && d.fit_k);
+  let h = `<p>Intensities computed with the parameters the AV authors fitted using their own program are not a test of this code: those parameters (initial l distribution, Γ_K) absorb whatever the program’s rates get wrong. The comparison made here is therefore (1) fit quality — this code refitted to the same data with the same adjustable parameters, against the AV authors’ fit as published in <a href="${V.url}" target="_blank" rel="noopener">${V.cite}</a> and <a href="${A.url}" target="_blank" rel="noopener">${A.cite}</a>; (2) a direct check against the AV program run on identical inputs; (3) rate-level checks that involve no fitted parameter.</p>`;
+  h += `<h2>Fit quality on the same data</h2><div class="scroll">${fitChart(fits)}</div><details><summary>Table and fitted parameters</summary><div class="scroll"><table><tr><th style="text-align:left">data set</th><th>N</th><th>ν</th><th>χ²/ν AV fit</th><th>p</th><th>χ²/ν this code, refitted</th><th>p</th><th style="text-align:left">AV fit</th><th style="text-align:left">this code, refitted</th></tr>`;
+  for (const d of fits) {
+    const a = d.stats.av_published, r = d.stats.refit, pp = d.published_params, rp = d.refit_params;
+    const gk = d.fit_k > rp.ldist[1].length - (rp.ldist[0] === "vogel" ? 1 : 0);
+    h += `<tr><td style="text-align:left"><a href="#${d.source}" data-ds="${d.id}">${d.title}</a></td><td>${r.N}</td><td>${r.nu}</td>
+      <td>${a ? a.chi2_nu.toFixed(2) : "—"}</td><td class="${a ? pcls(a.p) : ""}">${a ? fmtP(a.p) : ""}</td><td>${r.chi2_nu.toFixed(2)}</td><td class="${pcls(r.p)}">${fmtP(r.p)}</td>
+      <td style="text-align:left" class="muted">P(l) ${ldistText(pp.ldist)}${gk ? `; Γ_K ${pp.gammaK} eV` : ""}</td><td style="text-align:left" class="muted">P(l) ${ldistText(rp.ldist)}${gk ? `; Γ_K ${+(+rp.gammaK).toPrecision(3)} eV${rp.gammaK >= 9.99 || rp.gammaK <= 0.0101 ? " (at the fit limit: the data do not constrain it)" : ""}` : ""}</td></tr>`;
+  }
+  h += `</table></div></details><p class="muted">Both fits adjust the same parameters to the same points (Vogel and Akylas Fe: the shape of the initial l distribution and Γ_K, the latter kept within 0.01–10 eV; Akylas Tl: the exponent of the modified statistical distribution), with all other settings as in the AV papers, and ν subtracts them in both. The AV χ² is recomputed from the published AV intensities against the transcribed data; it reproduces the χ² printed in the papers to within rounding, which checks the transcription. The Fe ratio set (np→1s)/(np→2s) has no fit of its own and is not listed. Data sets without an AV fit (gases, absolute K-α yields) are not part of this comparison.</p
+  <p class="muted">Corrected misprints in the AV papers: Akylas Table 4.3 line 17 fitted value 39.54 → 29.54 (its own χ² entry and the total require it). The fitted coefficients of Vogel Tables II (Mg) and VI (Cl) violate the normalization of his Eq. (1) as printed; they are only used as starting values of the refit.</p>`;
+  h += `<h2 id="av-source">Against the AV program on identical inputs</h2>
+  <p>The Akylas–Vogel program is distributed by the CPC Program Library (<a href="https://doi.org/10.17632/w2rzy8mmz2" target="_blank" rel="noopener">AAMA_v1_0</a>; Akylas &amp; Vogel, Comput. Phys. Commun. 15, 291 (1978)). It was translated line by line into Python (kept private under the CPC licence) and checked against the program output printed in Akylas’ thesis, Appendix B (Tl test deck: populations, widths, radiative/Auger ratios and K electrons agree to 1–3 × 10⁻⁴). This code was then run on identical inputs (Al n = 12 and Tl n = 18; same level energies, Z*, binding energies, K width, l distribution; octupoles off) with three switches that select the program’s conventions: relativistic electron momentum, free muon mass in the muon wave functions, and continuum energy per transition.</p>
+  <div class="scroll">${agreeChart()}</div><details><summary>As a table</summary><div class="scroll"><table class="wrap"><tr><th>quantity</th><th>ours / AV program</th><th>note</th></tr>
+   <tr><td>radiative E1, E2 rates (all transitions)</td><td class="g">1 ± 4 × 10⁻⁵</td><td rowspan="2">except n = 18, l ≤ 2 (below)</td></tr>
+   <tr><td>Auger K, L, M rates, no penetration</td><td class="g">1 ± 2 × 10⁻⁴</td></tr>
+   <tr><td>full cascade (populations, mean K electrons, Lyman and Balmer lines)</td><td class="g">1 ± 3 × 10⁻⁵ (Al), 1 ± 3 × 10⁻⁴ (Tl)</td><td>with the program’s K-electron bookkeeping made exact</td></tr>
+   <tr><td>same, program as released</td><td class="w">Al: lines ≤ 0.5 %, N̄(1s) up to 16 %; Tl: lines ≤ 10⁻⁴, N̄(1s) ≤ 2 %</td><td>approximation 1</td></tr>
+   <tr><td>Auger with penetration, program as released (Al, 5–95 % range)</td><td class="b">K 0.99–1.03, L 0.90–1.24, M 0.92–1.45</td><td>approximation 2</td></tr>
+   <tr><td>same, program exponent in units of Z* r</td><td class="w">K 0.99–1.03, L 0.95–1.05, M 0.98–1.01</td><td>residual = accuracy of the fitted tables</td></tr>
+  </table></div></details>
+  <p>Where the two codes differ, the difference comes from approximations in the program, not from the physics input:</p>
+  <ol>
+   <li><b>K-electron bookkeeping.</b> The program follows, per level, the probabilities of 0, 1 and 2 K electrons, but forms the distribution with which the muon reaches the next level from each transition’s own rate rather than the level’s total width. This code follows the exact (n, l, K-holes) chain. Making that one step exact in the program brings the cascades into agreement to 10⁻⁵. The effect is large when K refilling is slow compared with K Auger (light atoms).</li>
+   <li><b>Penetration exponent.</b> The fitted exponentials of the threshold expansion (Vogel Eq. 16) are applied with Z instead of Z*: the cause of the E0 and L-shell differences above.</li>
+   <li><b>Partly filled shells.</b> The unpenetrated L and M Auger formulas treat the shell as a whole, weighted by the mean subshell population; with only 3s² occupied (Al) the M-shell dipole rate is off by up to 9× (a small channel).</li>
+   <li><b>Closed-form muon dipole integral.</b> The program’s formula loses precision at n = 18, l ≤ 2 (up to 8 % in the rate; this code agrees with a 40-digit quadrature). Effect on the cascade ≤ 10⁻³.</li>
+  </ol>`;
+  // Table 2.1
+  h += `<h2 id="rates">Rate-level checks</h2><div class="cols"><div><h3>Akylas Table 2.1 · subshell Auger rate at threshold / 1s rate</h3><table><tr><th>multipole</th><th>subshell (l of continuum)</th><th>this code</th><th>Akylas</th><th>ratio</th></tr>`;
+  for (const r of B.table21) { const q = r.ours / r.akylas; h += `<tr><td>E${r.L}</td><td>${r.subshell}${r.l_cont != null ? ` (${r.l_cont})` : ""}</td><td>${r.ours.toExponential(2)}</td><td>${r.akylas.toExponential(2)}</td><td class="${cls(q)}">${q.toFixed(2)}</td></tr>`; }
+  h += `</table><p class="muted" style="max-width:420px">Apart from the 3d octupoles, the mismatches are in weak channels (≲ 10⁻³ of the main one); some look like misprints (e.g. 3p(4) E3 at 8 × 10⁻⁹).</p></div>`;
+  // Fig 4
+  const F = B.fig4;
+  h += `<div><h3>Vogel Fig. 4 · Al (17,2) → n′, l = 2+Δl, Auger summed over n′ (10¹³ s⁻¹)</h3><table><tr><th>Δl</th><th>Vogel, no pen.</th><th>this code</th><th>Vogel, with pen.</th><th>this code (AV)</th><th>this code (exact)</th></tr>`;
+  for (const d of ["-2","-1","0","1","2"]) h += `<tr><td>${d}</td><td>${F.vogel.no_pen[d]}</td><td>${F.ours.av_nopen.by_dl[d]}</td><td>${F.vogel.pen[d]}</td><td>${F.ours.av_pen.by_dl[d]}</td><td>${F.ours.exact_pen.by_dl[d]}</td></tr>`;
+  const sum = o => Object.values(o).reduce((a, b) => a + b, 0).toFixed(1);
+  h += `<tr><td>sum</td><td>${sum(F.vogel.no_pen)}</td><td>${sum(F.ours.av_nopen.by_dl)}</td><td>${sum(F.vogel.pen)}</td><td>${sum(F.ours.av_pen.by_dl)}</td><td>${sum(F.ours.exact_pen.by_dl)}</td></tr></table>
+    <p class="muted" style="max-width:520px">Vogel’s conventions: pop(L) = 0.3; monopoles always with penetration (“normal treatment of monopoles”). E0 part of Δl = 0 here: ${F.ours.av_pen.E0} (Vogel’s, inferred from the figure: ≈ 8–9). Vogel values read off the figure (±0.3).</p></div>`;
+  h += `</div>`;
+  h += `<h2>Method</h2><ul>
+    <li>Rates: Vogel Eq. (6) (radiative E1–E3) and Eq. (9) (Auger E0–E3 per electron, energy-normalized Coulomb continuum with the bound electron’s Z*), hydrogenic muon with reduced mass. Penetration integral Eq. (12): AV threshold expansion (Eqs. 13–17) with the exponential parameters refitted to the exact term integrals on 0 ≤ r ≤ a₀/Z, or exact quadrature.</li>
+    <li>Electrons of the Z−1 atom; binding energies from the X-ray Data Booklet; Z* from Vogel (K: 0.975 Z, L: 0.95 Z − 2.5) for Na–Cl, from Akylas Fig. 2.11 for Fe (scaled by Z/26 for Tl, where Akylas does not list them).</li>
+    <li>Cascade: states (n, l, h) with h = number of K holes; K refilling h·Γ_K/ħ. L/M: constant population factor (Vogel pop(L) = 0.3), depletion without refilling (Akylas Fe), or full (Akylas Tl). Fine structure split statistically (Akylas Eq. A.6).</li>
+    <li>Muon level energies: MuDirac for every level (Fermi-2 nucleus, Uehling, reduced mass, screening by the neutral Z−1 electron configuration), stored in <code>data/levels/*_neutral.json</code>.</li>
+  </ul>`;
+  return h;
+}
+const fmtP = p => p == null ? "—" : p === 0 ? "< 10⁻³⁰⁰" : p >= 0.001 ? p.toFixed(3) : p.toExponential(1);
+const pcls = p => p == null ? "" : p >= 0.05 ? "g" : p >= 1e-3 ? "w" : "b";
+const link = (s, text) => s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${text ?? s.cite}</a>` : (text ?? s.cite);
+const ORDER = ["hartmann76", "hartmann82", "kaeser79na", "kaeser79p", "schellenberg", "mausner77", "backe72", "giffon81", "hauser98", "knight83", "kirch99"];
+const RUNS = [["tfit", "This code, per-target fit (a, p)", "tf"], ["refit", "This code, AV-form refit", "ref"], ["av_published", "AV fit as published (AV program)", "av"]];
+function statCell(st) {
+  if (!st) return `<td>—</td><td></td><td></td>`;
+  return `<td>${st.chi2_nu != null ? st.chi2_nu.toFixed(2) : "—"}</td><td>${st.nu}</td><td class="${pcls(st.p)}">${fmtP(st.p)}</td>`;
+}
+function pullChart(d) {
+  const rows = d.rows, has = k => rows.some(r => r[k] != null);
+  const ser = [["ref", "this code, AV-form refit", "var(--c1)"], ["av", "AV fit", "var(--c2)"], ["tf", "this code, per-target fit", "var(--c3)"]].filter(([k]) => has(k));
+  const W = Math.max(380, 16 * rows.length + 70), H = 170, x0 = 40, lim = 6, y = p => 10 + (lim - Math.max(-lim, Math.min(lim, p))) / (2 * lim) * (H - 40);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="pulls (model − measured)/error, ${d.title}">`;
+  s += `<rect x="${x0}" y="${y(1)}" width="${W - x0 - 8}" height="${y(-1) - y(1)}" fill="var(--band)"/>`;
+  for (const q of [-6, -3, 0, 3, 6]) s += `<line x1="${x0}" x2="${W - 8}" y1="${y(q)}" y2="${y(q)}" stroke="var(--line)" stroke-width="${q === 0 ? 1.5 : 1}"/><text x="${x0 - 4}" y="${y(q) + 3}" text-anchor="end">${q > 0 ? "+" + q : q}</text>`;
+  rows.forEach((r, i) => {
+    const cx = x0 + 12 + i * 16;
+    const tipt = `${r.label}${d.id.startsWith("ka_") || d.id === "gas_kn" ? "" : ""}: measured ${f2(r.m)} ± ${f2(r.e)}` + ser.map(([k, n]) => r[k] != null ? `; ${n} ${f2(r[k])} (pull ${((r[k] - r.m) / r.e).toFixed(1)})` : "").join("");
+    s += `<rect x="${cx - 8}" y="0" width="16" height="${H - 26}" fill="transparent" data-tip="${tipt}"/>`;
+    ser.forEach(([k, , c], j) => { if (r[k] == null) return; const p = (r[k] - r.m) / r.e, off = Math.abs(p) > lim;
+      s += `<circle cx="${cx + (j - (ser.length - 1) / 2) * 4}" cy="${y(p)}" r="4" fill="${off ? "var(--bg)" : c}" stroke="${off ? c : "var(--bg)"}" stroke-width="2" pointer-events="none"/>`; });
+    if (rows.length <= 30 || i % 2 === 0) s += `<text x="${cx}" y="${H - 12}" text-anchor="middle">${i + 1}</text>`;
+  });
+  s += `</svg><div class="muted" style="font-size:12px">${ser.map(([, n, c]) => `<span class="key" style="background:${c}"></span>${n}`).join(" &nbsp; ")}
+    &nbsp;·&nbsp; pull = (model − measured) / error, by row number; shaded band ±1; open circles are beyond ±${lim}.</div>`;
+  return s;
+}
+function rowsTable(d) {
+  const has = k => d.rows.some(r => r[k] != null), multiZ = new Set(d.rows.map(r => r.Z)).size > 1;
+  const cols = RUNS.filter(([, , k]) => has(k));
+  let h = `<table><tr><th>#</th><th>group</th><th>observable</th><th>measured</th>${cols.map(([, n]) => `<th>${n.replace("This code, ", "")}</th><th>pull</th>`).join("")}</tr>`;
+  d.rows.forEach((r, i) => {
+    h += `<tr><td>${i + 1}</td><td style="text-align:left" class="muted">${r.group}</td><td style="text-align:left">${r.label}</td><td>${f2(r.m)} ± ${f2(r.e)}</td>`;
+    for (const [, , k] of cols) { const p = r[k] != null ? (r[k] - r.m) / r.e : null;
+      h += `<td>${f2(r[k])}</td><td class="${p == null ? "" : Math.abs(p) < 2 ? "g" : Math.abs(p) < 4 ? "w" : "b"}">${p == null ? "" : p.toFixed(1)}</td>`; }
+    h += `</tr>`;
+  });
+  return h + `</table>`;
+}
+function refitLabel(d) {
+  const r = d.refit_params; if (!r) return "";
+  if (r.from) return `parameters of the ${r.from.toUpperCase()} refit (same spectra)`;
+  const [kind, c] = r.ldist, g = v => +v.toPrecision(3);
+  const form = kind === "vogel" ? `P(l) = ${g(c[0])} + ${g(c[1])} l + ${g(c[2])} l²` : kind === "quadratic" ? `P(l) ∝ 1 + ${g(c[0])} l + ${g(c[1])} l²` : `P(l) ∝ (2l+1) exp(${g(c[0])} l)`;
+  return `${form}${d.fit_k > c.length - (kind === "vogel" ? 1 : 0) ? `, Γ_K = ${g(r.gammaK)} eV${r.gammaK >= 9.99 || r.gammaK <= 0.0101 ? " (fit limit)" : ""}` : ""}`;
+}
+function statsTable(d) {
+  let h = `<table><tr><th>model</th><th>χ²</th><th>N</th><th>χ²/ν</th><th>ν</th><th>p-value</th></tr>`;
+  for (const [k, n] of RUNS) { const st = d.stats[k]; if (!st) continue;
+    h += `<tr><td>${k === "refit" ? `${n}<br><span class="muted" style="font-size:12px">${refitLabel(d)}</span>` : n}</td><td>${st.chi2.toFixed(1)}</td><td>${st.N}</td>${statCell(st)}</tr>`; }
+  h += `</table>`;
+  const pr = d.published_chi2_printed;
+  if (pr) h += `<div class="muted" style="font-size:12px">χ² printed by the AV authors: ${pr[0]} for ${pr[1]} ${d.id === "tl" || d.id === "fe" ? "points" : "degrees of freedom"}.</div>`;
+  return h;
+}
+function datasetBlock(B, d) {
+  const via = d.via ? ` Transcribed from ${d.via.replace(/^(Vogel 1980|Akylas 1978|Measday 2001)/, m => link(B.reviews[{"Vogel 1980": "vogel80", "Akylas 1978": "akylas78", "Measday 2001": "measday01"}[m]], m))}.` : "";
+  return `<section class="ds" id="ds-${d.id}"><h3>${d.title}${d.Z ? ` <span class="muted">(Z = ${d.Z})</span>` : ""}</h3>
+    <p class="muted">Unit: ${d.unit}.${d.norm ? " Normalized by the experimenters to 100 % over the measured Lyman lines; the model is normalized the same way (one degree of freedom less)." : ""}
+    ${d.note ? " " + d.note : ""}${d.fit_k ? ` The AV fit and the refit adjust ${d.fit_k} parameter${d.fit_k === 1 ? "" : "s"}, counted in ν.` : ""}${via}</p>
+    ${Object.keys(d.stats).length ? `${statsTable(d)}<div class="scroll">${pullChart(d)}</div>` : `<p class="muted">No fit: no AV fit to compare with, and the data lie outside the model (condensed target, L and M shells refilled). Data only.</p>`}<details><summary>All ${d.rows.length} values</summary><div class="scroll">${rowsTable(d)}</div></details></section>`;
+}
+function summaryTab(B) {
+  let h = `<h2>All data sets</h2><div class="scroll"><table><tr><th>data set</th><th style="text-align:left">source</th><th>N</th>${RUNS.map(([, n]) => `<th colspan="3" style="text-align:center">${n}<br><span style="font-weight:400">χ²/ν · ν · p</span></th>`).join("")}</tr>`;
+  for (const src of ORDER) for (const d of B.datasets.filter(x => x.source === src))
+    h += `<tr><td><a href="#${src}" data-ds="${d.id}">${d.title}</a></td><td style="text-align:left">${B.sources[src].cite.replace(/,.*\((\d{4})\)/, " $1")}</td><td>${d.rows.length}</td>${Object.keys(d.stats).length ? RUNS.map(([k]) => statCell(d.stats[k])).join("") : `<td colspan="${3 * RUNS.length}" class="muted" style="text-align:center">no fit (outside the model)</td>`}</tr>`;
+  h += `</table></div>
+  <h2>How to read the statistics</h2><ul>
+   <li>χ² = Σ ((model − measured) / error)², using the experimenters’ errors. χ²/ν is the reduced χ²; the <b>p-value</b> is the probability of a χ² at least this large if the model were exact and the errors Gaussian and independent (scipy <code>chi2.sf</code>). p ≥ 0.05 green, ≥ 10⁻³ amber, below red.</li>
+   <li><b>Degrees of freedom.</b> ν = N minus the adjusted parameters (3 for Vogel and Akylas Fe: two for the shape of the initial l distribution and Γ_K; 1 for Akylas Tl), minus 1 for data normalized to 100 %. The Fe ratio set uses the Fe refit and adjusts nothing itself.</li>
+   <li><b>AV-form refit</b> (only for the data the AV authors fitted): this code with the same adjustable parameters as the AV authors’ fit, minimizing χ² on the same points, all other settings as in their papers. Comparing this column with the AV one compares the two codes at equal freedom; evaluating this code at the AV authors’ fitted values would not, since those values were tuned to the AV program’s rates.</li>
+   <li>Several data sets reuse the same spectra (Fe intensities and Fe ratios; Mg and Al), and molecular gases are modelled as single atoms; the p-values are for each set alone.</li>
+   <li><b>Per-target fit (a, p)</b>: every target, including liquids and gases, fitted with one common model and two parameters (the slope a of the initial l distribution and the L/M population factor p); see the <a href="#params">Parameter space</a> tab. A target’s parameters are counted in ν of its data sets in proportion to its points there. The Hauser 1998 gas 2p→1s yields repeat Kirch 1999’s values and are evaluated but not fitted twice.</li>
+  </ul>`;
+  return h;
+}
+
+const PH = {solid: "var(--ph-solid)", liquid: "var(--ph-liquid)", gas: "var(--ph-gas)"};
+function marker(phase, cx, cy, filled, tip) {
+  const c = PH[phase], f = filled ? c : "var(--bg)", st = `stroke="${filled ? "var(--bg)" : c}" stroke-width="${filled ? 1.5 : 2}"`, t = tip ? ` data-tip="${tip}"` : "";
+  if (phase === "solid") return `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${f}" ${st}${t}/>`;
+  if (phase === "liquid") return `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="${f}" ${st}${t}/>`;
+  return `<path d="M${cx},${cy - 6.5} L${cx + 6},${cy + 4.5} L${cx - 6},${cy + 4.5} Z" fill="${f}" ${st}${t}/>`;
+}
+function phaseKey() {
+  return `<div class="muted" style="font-size:12px">${["solid", "liquid", "gas"].map(p => `<svg width="14" height="14" style="vertical-align:-2px">${marker(p, 7, 7.5, true)}</svg> ${p}`).join(" &nbsp; ")}
+   &nbsp;·&nbsp; open marker: a fitted with p fixed (single data point)</div>`;
+}
+function tTip(r) {
+  return `${r.label} — ${r.env} (Z = ${r.Z}, ${r.phase}): a = ${r.a}${r.a_err != null ? " ± " + r.a_err : ""}, p = ${r.p}${r.a_only ? " (fixed)" : r.p_err != null ? " ± " + r.p_err : ""}${r.p_at_bound ? " (at bound)" : ""}; ⟨l⟩ at n0 = ${r.mean_l}; χ² ${r.chi2} for ${r.N} points${r.nu > 0 ? `, ν = ${r.nu}` : ""}; data: ${r.datasets.join(", ")}`;
+}
+function vsZChart(P, name, lo, hi, ylab) {
+  const W = 660, H = 300, x0 = 52, x1 = W - 16, y0 = 14, y1 = H - 40;
+  const lz = z => Math.log(z), X = z => x0 + (lz(z) - lz(5)) / (lz(95) - lz(5)) * (x1 - x0), Y = v => y1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (y1 - y0);
+  let g = `<svg width="${W}" height="${H}" role="img" aria-label="${ylab} against Z for all benchmark targets">`;
+  const step = (hi - lo) / 4;
+  for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="${Math.abs(v) < 1e-9 ? 1.5 : 1}"/><text x="${x0 - 6}" y="${Y(v) + 3}" text-anchor="end">${+v.toFixed(2)}</text>`;
+  for (const z of [6, 10, 20, 40, 80]) g += `<line x1="${X(z)}" x2="${X(z)}" y1="${y0}" y2="${y1}" stroke="var(--line)"/><text x="${X(z)}" y="${y1 + 14}" text-anchor="middle">${z}</text>`;
+  g += `<text x="${(x0 + x1) / 2}" y="${H - 6}" text-anchor="middle">Z (log scale)</text><text x="12" y="${(y0 + y1) / 2}" transform="rotate(-90 12 ${(y0 + y1) / 2})" text-anchor="middle">${ylab}</text>`;
+  const T = P.trend[name];
+  if (T) {   // condensed-phase trend y = c0 + c1 Z with 1-sigma band
+    let up = [], dn = [], mid = [];
+    for (let i = 0; i <= 60; i++) { const z = Math.exp(lz(6) + i / 60 * (lz(81) - lz(6))), u = Math.log(z), y = T.c0 + T.c1 * u, v = T.cov[0][0] + 2 * u * T.cov[0][1] + u * u * T.cov[1][1], sd = Math.sqrt(Math.max(v, 0));
+      mid.push(`${X(z)},${Y(y)}`); up.push(`${X(z)},${Y(y + sd)}`); dn.unshift(`${X(z)},${Y(y - sd)}`); }
+    g += `<polygon points="${up.concat(dn).join(" ")}" fill="var(--band)" opacity="0.9"/><polyline points="${mid.join(" ")}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  }
+  const rows = P.targets.filter(r => name === "a" || !r.a_only), seen = {};
+  for (const r of rows) {
+    const j = (seen[r.Z] = (seen[r.Z] ?? -1) + 1), cx = X(r.Z) + (j ? (j % 2 ? 1 : -1) * Math.ceil(j / 2) * 9 : 0), v = r[name], e = r[name + "_err"], cy = Y(v);
+    if (e != null) g += `<line x1="${cx}" x2="${cx}" y1="${Y(v + e)}" y2="${Y(v - e)}" stroke="${PH[r.phase]}" stroke-width="1.5"/>`;
+    g += marker(r.phase, cx, cy, !r.a_only, tTip(r));
+    g += `<text x="${cx + 7}" y="${cy - 6}" style="font-size:9px">${r.label}</text>`;
+  }
+  return g + `</svg>`;
+}
+function planeChart(P) {
+  const W = 660, H = 300, x0 = 52, x1 = W - 16, y0 = 14, y1 = H - 40, [alo, ahi] = [-0.6, 0.6];
+  const X = a => x0 + (a - alo) / (ahi - alo) * (x1 - x0), Y = p => y1 - p * (y1 - y0);
+  let g = `<svg width="${W}" height="${H}" role="img" aria-label="fitted a against fitted p for each target">`;
+  for (const a of [-0.6, -0.3, 0, 0.3, 0.6]) g += `<line x1="${X(a)}" x2="${X(a)}" y1="${y0}" y2="${y1}" stroke="var(--line)" stroke-width="${a === 0 ? 1.5 : 1}"/><text x="${X(a)}" y="${y1 + 14}" text-anchor="middle">${a}</text>`;
+  for (const p of [0, 0.25, 0.5, 0.75, 1]) g += `<line x1="${x0}" x2="${x1}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${x0 - 6}" y="${Y(p) + 3}" text-anchor="end">${p}</text>`;
+  g += `<text x="${(x0 + x1) / 2}" y="${H - 6}" text-anchor="middle">a (slope of the initial l distribution)</text><text x="12" y="${(y0 + y1) / 2}" transform="rotate(-90 12 ${(y0 + y1) / 2})" text-anchor="middle">p (L/M population)</text>`;
+  for (const r of P.targets.filter(r => !r.a_only)) {
+    const cx = X(r.a), cy = Y(r.p);
+    if (r.a_err != null) g += `<line x1="${X(r.a - r.a_err)}" x2="${X(r.a + r.a_err)}" y1="${cy}" y2="${cy}" stroke="${PH[r.phase]}" stroke-width="1.5"/>`;
+    if (r.p_err != null) g += `<line x1="${cx}" x2="${cx}" y1="${Y(Math.min(1, r.p + r.p_err))}" y2="${Y(Math.max(0, r.p - r.p_err))}" stroke="${PH[r.phase]}" stroke-width="1.5"/>`;
+    g += marker(r.phase, cx, cy, true, tTip(r)) + (r.phase === "gas" ? "" : `<text x="${cx + 7}" y="${cy - 6}" style="font-size:9px">${r.label}</text>`);
+  }
+  return g + `</svg>`;
+}
+function paramTab(B) {
+  const P = B.param_space, T = P.trend, f = (v, d = 3) => v == null ? "—" : (+v).toFixed(d);
+  const tr = n => T[n] ? `${n}(Z) = ${T[n].c0.toFixed(3)} ${T[n].c1 < 0 ? "−" : "+"} ${Math.abs(T[n].c1).toFixed(3)} · ln Z  (χ² ${T[n].chi2} for ν = ${T[n].nu}; ${T[n].n} targets)` : `${n}: too few targets for a trend`;
+  let h = `<p>Every target in the benchmarks is fitted with one and the same cascade model; only two numbers are adjusted per target, so their values can be compared across elements and phases. ${P.model}. A target is one element in one environment (compound, phase, gas pressure); its points from all data sets are fitted together.</p>
+  <ul><li><b>a</b>: slope of the initial distribution P(l) ∝ (2l+1) e^{a l} at n₀ = ${P.n0} (a = 0 is statistical; a > 0 favours high l).</li>
+   <li><b>p</b>: constant factor on the L (and M) Auger rates, the effective fraction of L/M electrons present during the cascade (Vogel’s pop(L)); 1 = full shells, small p = depleted shells.</li>
+   <li>Errors: Δχ² = 1 from the χ² curvature, inflated by √(χ²/ν) where χ²/ν > 1. Targets with one data point (2p→1s yields of C, N, O compounds, Ti, Cu, Nb) take p interpolated in ln Z between the fitted solid and liquid targets (constant beyond the ends) and fit a only.</li></ul>
+  <h2>Initial l distribution: a against Z</h2><div class="scroll">${vsZChart(P, "a", -0.6, 0.6, "a")}</div>${phaseKey()}
+  <h2>L/M population: p against Z</h2><div class="scroll">${vsZChart(P, "p", 0, 1, "p")}</div>${phaseKey()}
+  <h2>Generalized condensed-phase parameters</h2>
+  <p>Straight-line fits in ln Z through the solid and liquid targets with both parameters fitted, excluding p values at a bound. Dashed line, shaded ±1σ, widened by √(χ²/ν) where the targets scatter more than their errors:</p>
+  <ul><li><code>${tr("a")}</code></li><li><code>${tr("p")}</code></li></ul>
+  <p class="muted">These give a and p for a solid or liquid target not in the list, with the band as their uncertainty. Gases are not included: there the L and M shells are not refilled between steps and the fitted p reflects that.</p>
+  <h2>Parameter plane</h2><div class="scroll">${planeChart(P)}</div>${phaseKey()}<p class="muted" style="font-size:12px">Gas targets are unlabelled here; hover for details.</p>
+  <h2>All targets</h2><div class="scroll"><table><tr><th style="text-align:left">target</th><th style="text-align:left">environment</th><th>Z</th><th>phase</th><th>a</th><th>p</th><th>⟨l⟩ at n₀</th><th>N</th><th>χ²/ν</th><th>p-value</th><th style="text-align:left">data sets</th></tr>`;
+  for (const r of P.targets) h += `<tr><td style="text-align:left">${r.label}</td><td style="text-align:left" class="muted">${r.env}</td><td>${r.Z}</td><td>${r.phase}</td>
+    <td>${f(r.a)}${r.a_err != null ? " ± " + f(r.a_err) : ""}</td><td>${f(r.p, 2)}${r.a_only ? " (fixed)" : r.p_err != null ? " ± " + f(r.p_err, 2) : ""}${r.p_at_bound ? " (bound)" : ""}</td><td>${f(r.mean_l, 1)}</td><td>${r.N}</td>
+    <td>${r.chi2_nu != null ? r.chi2_nu.toFixed(2) : "—"}</td><td class="${pcls(r.pval)}">${fmtP(r.pval)}</td><td style="text-align:left" class="muted">${r.datasets.join(", ")}</td></tr>`;
+  return h + `</table></div>`;
+}
+function sourceTab(B, src) {
+  const S = B.sources[src];
+  let h = `<h2>${S.title ? link(S, S.title) : S.cite}</h2><p>${link(S)} · ${S.what}${S.note ? `<br><span class="muted">${S.note}</span>` : ""}</p>`;
+  for (const d of B.datasets.filter(x => x.source === src)) h += datasetBlock(B, d);
+  return h;
+}
+(async () => {
+  const B = await (await fetch("data/benchmarks.json", {cache: "no-store"})).json();
+  $("gen").textContent = `Report generated ${B.generated}.`;
+  const tabs = [["summary", "Summary"], ...ORDER.filter(s => B.datasets.some(d => d.source === s)).map(s => [s, B.sources[s].cite.replace(/ et al\.,.*\((\d{4})\)/, " $1").replace(/^L\. (\w+), unpublished.*/, "$1 (unpubl.)")]), ["params", "Parameter space"], ["code", "Code vs AV code"]];
+  tabs.forEach(t => { if (tabs.filter(u => u[1] === t[1]).length > 1) t[1] += " · " + B.sources[t[0]].what.replace(/^muonic /, ""); });
+  $("tabs").innerHTML = tabs.map(([k, n]) => `<a href="#${k}" data-tab="${k}">${n}</a>`).join("");
+  const show = () => {
+    const k = (location.hash.slice(1) || "summary"), key = tabs.some(t => t[0] === k) ? k : "summary";
+    document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === key));
+    $("app").innerHTML = key === "summary" ? summaryTab(B) : key === "code" ? codeTab(B) : key === "params" ? paramTab(B) : sourceTab(B, key);
+    const want = sessionStorage.getItem("ds"); if (want) { sessionStorage.removeItem("ds"); document.getElementById("ds-" + want)?.scrollIntoView(); } else window.scrollTo(0, 0);
+  };
+  document.addEventListener("click", e => { const a = e.target.closest("a[data-ds]"); if (a) sessionStorage.setItem("ds", a.dataset.ds); });
+  window.addEventListener("hashchange", show); show();
+  const tip = $("tip");
+  document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]"); if (t) { tip.style.display = "block"; tip.textContent = t.dataset.tip; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY + 12 + "px"; } else tip.style.display = "none"; });
+})().catch(e => { $("app").textContent = "Could not load data/benchmarks.json: " + e.message; });
+</script>
+</body>
+</html>

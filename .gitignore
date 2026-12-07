@@ -2,3 +2,8 @@
 .claude/
 node_modules/
 __pycache__/
+data/cache/
+data/cache_old_levels/
+
+# Port of the CPC program AAMA_v1_0 (Akylas & Vogel 1978), CPC licence: kept local
+avref/

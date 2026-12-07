@@ -1,0 +1,5036 @@
+{
+ "generated": "2026-12-06 17:45",
+ "sources": {
+  "kaeser79na": {
+   "cite": "Kaeser et al., Helv. Phys. Acta 52, 304 (1979)",
+   "url": "https://doi.org/10.5169/seals-115033",
+   "title": "Muonic sodium X-ray intensities in different compounds",
+   "what": "muonic Na"
+  },
+  "kaeser79p": {
+   "cite": "Kaeser et al., Helv. Phys. Acta 52, 238 (1979)",
+   "url": "https://doi.org/10.5169/seals-115029",
+   "title": "Muonic X-ray intensities in phosphorus- and selenium modifications",
+   "what": "muonic P (red phosphorus)"
+  },
+  "schellenberg": {
+   "cite": "L. Schellenberg, unpublished (private communication to P. Vogel)",
+   "url": null,
+   "what": "muonic S in Na\u2082S",
+   "note": "Never published by the experimenters; the only source is Vogel, PRA 22, 1600 (1980), Table V."
+  },
+  "mausner77": {
+   "cite": "Mausner et al., Phys. Rev. A 15, 479 (1977)",
+   "url": "https://doi.org/10.1103/PhysRevA.15.479",
+   "title": "Negative-muon capture in ionic compounds and some related elements",
+   "what": "muonic Cl in CaCl\u2082"
+  },
+  "hartmann82": {
+   "cite": "Hartmann et al., Z. Phys. A 305, 189 (1982)",
+   "url": "https://doi.org/10.1007/BF01417434",
+   "title": "Measurement of the muonic x-ray cascade in Mg, Al, In, Ho, and Au",
+   "what": "muonic Mg and Al metal"
+  },
+  "hartmann76": {
+   "cite": "Hartmann et al., Phys. Rev. Lett. 37, 331 (1976)",
+   "url": "https://doi.org/10.1103/PhysRevLett.37.331",
+   "title": "Measurement of the muonic X-ray cascade in metallic iron",
+   "what": "muonic Fe metal"
+  },
+  "backe72": {
+   "cite": "Backe et al., Nucl. Phys. A 189, 472 (1972)",
+   "url": "https://doi.org/10.1016/0375-9474(72)90309-0",
+   "title": "Study of X-rays and nuclear \u03b3-rays in muonic thallium",
+   "what": "muonic Tl"
+  },
+  "giffon81": {
+   "cite": "Giffon et al., Phys. Rev. C 24, 241 (1981)",
+   "url": "https://doi.org/10.1103/PhysRevC.24.241",
+   "title": "\u03bc\u207b partial capture rates in \u00b9\u2070B, \u00b9\u00b2C, and \u00b9\u2074N",
+   "what": "2p\u21921s yields, solids",
+   "note": "Attribution of the solid-target yields as given in Measday 2001, Table 3.6."
+  },
+  "hauser98": {
+   "cite": "Hauser et al., Nucl. Instrum. Methods A 411, 389 (1998)",
+   "url": "https://doi.org/10.1016/S0168-9002(98)00355-6",
+   "title": "Absolute X-ray yields of light muonic atoms",
+   "what": "2p\u21921s yields, gases"
+  },
+  "knight83": {
+   "cite": "Knight et al., Phys. Rev. A 27, 2936 (1983)",
+   "url": "https://doi.org/10.1103/PhysRevA.27.2936",
+   "title": "Target-density effects in muonic-atom cascades",
+   "what": "liquid Ar, liquid and gaseous N\u2082, O\u2082"
+  },
+  "kirch99": {
+   "cite": "Kirch et al., Phys. Rev. A 59, 3375 (1999)",
+   "url": "https://doi.org/10.1103/PhysRevA.59.3375",
+   "title": "Muonic cascades in isolated low-Z atoms and molecules",
+   "what": "N\u2082, O\u2082, Ne, CH\u2084 gas"
+  }
+ },
+ "reviews": {
+  "vogel80": {
+   "cite": "P. Vogel, Phys. Rev. A 22, 1600 (1980)",
+   "url": "https://doi.org/10.1103/PhysRevA.22.1600",
+   "title": "Muonic cascade: general discussion and application to the third-row elements"
+  },
+  "akylas78": {
+   "cite": "V. R. Akylas, PhD thesis, California Institute of Technology (1978)",
+   "url": "https://doi.org/10.7907/7VND-MP91",
+   "title": "Cascade of negative muons in atoms"
+  },
+  "measday01": {
+   "cite": "D. F. Measday, Phys. Rep. 354, 243 (2001)",
+   "url": "https://doi.org/10.1016/S0370-1573(01)00012-6",
+   "title": "The nuclear physics of muon capture"
+  }
+ },
+ "datasets": [
+  {
+   "id": "na",
+   "source": "kaeser79na",
+   "title": "Muonic Na: Lyman series",
+   "Z": 11,
+   "A": 23,
+   "unit": "% of measured Lyman lines",
+   "note": null,
+   "via": "Vogel 1980, Table I",
+   "published_label": "Vogel 1980 parameters (fitted to these data)",
+   "fit_k": 3,
+   "norm": true,
+   "stats": {
+    "refit": {
+     "chi2": 1.59,
+     "N": 7,
+     "nu": 3,
+     "chi2_nu": 0.53,
+     "p": 0.662
+    },
+    "av_published": {
+     "chi2": 3.72,
+     "N": 7,
+     "nu": 3,
+     "chi2_nu": 1.24,
+     "p": 0.293
+    },
+    "tfit": {
+     "chi2": 9.02,
+     "N": 7,
+     "nu": 4.0,
+     "chi2_nu": 2.25,
+     "p": 0.0606
+    }
+   },
+   "published_params": {
+    "n0": 17,
+    "ldist": [
+     "vogel",
+     [
+      0.00455,
+      0.00268,
+      0.00037
+     ]
+    ],
+    "shells": [
+     "1s",
+     "2s",
+     "2p"
+    ],
+    "zstar": null,
+    "lmode": "const",
+    "pop": {
+     "2s": 0.3,
+     "2p": 0.3
+    },
+    "gammaK": 0.06,
+    "Lrad": 2,
+    "Laug": 2,
+    "penetration": true,
+    "pen_mode": "av",
+    "pen_ycut": 0.0
+   },
+   "refit_params": {
+    "ldist": [
+     "vogel",
+     [
+      0.010194,
+      0.0022705,
+      0.0003462
+     ]
+    ],
+    "gammaK": 0.1447
+   },
+   "published_chi2_printed": [
+    3.5,
+    4
+   ],
+   "rows": [
+    {
+     "label": "2 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 11,
+     "m": 79.2,
+     "e": 1.0,
+     "ref": 79.50026,
+     "av": 79.43682,
+     "tf": 79.63949
+    },
+    {
+     "label": "3 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 11,
+     "m": 8.52,
+     "e": 0.17,
+     "ref": 8.54029,
+     "av": 8.53793,
+     "tf": 8.36244
+    },
+    {
+     "label": "4 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 11,
+     "m": 5.74,
+     "e": 0.14,
+     "ref": 5.75711,
+     "av": 5.89237,
+     "tf": 5.95414
+    },
+    {
+     "label": "5 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 11,
+     "m": 3.74,
+     "e": 0.11,
+     "ref": 3.7124,
+     "av": 3.60758,
+     "tf": 3.78705
+    },
+    {
+     "label": "6 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 11,
+     "m": 1.61,
+     "e": 0.08,
+     "ref": 1.6479,
+     "av": 1.65347,
+     "tf": 1.55874
+    },
+    {
+     "label": "7 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 11,
+     "m": 0.66,
+     "e": 0.06,
+     "ref": 0.62027,
+     "av": 0.65137,
+     "tf": 0.52542
+    },
+    {
+     "label": "8 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 11,
+     "m": 0.17,
+     "e": 0.06,
+     "ref": 0.22177,
+     "av": 0.22046,
+     "tf": 0.17273
+    }
+   ],
+   "targets": [
+    "Na"
+   ]
+  },
+  {
+   "id": "p",
+   "source": "kaeser79p",
+   "title": "Muonic P: Lyman and Balmer series",
+   "Z": 15,
+   "A": 31,
+   "unit": "% per muon",
+   "note": "Absolute. Vogel enlarged the errors of the n = 7 and 8 lines; those values are used.",
+   "via": "Vogel 1980, Table IV",
+   "published_label": "Vogel 1980 parameters (fitted to these data)",
+   "fit_k": 3,
+   "norm": false,
+   "stats": {
+    "refit": {
+     "chi2": 45.15,
+     "N": 13,
+     "nu": 10,
+     "chi2_nu": 4.52,
+     "p": 2.04e-06
+    },
+    "av_published": {
+     "chi2": 46.52,
+     "N": 13,
+     "nu": 10,
+     "chi2_nu": 4.65,
+     "p": 1.16e-06
+    },
+    "tfit": {
+     "chi2": 52.81,
+     "N": 13,
+     "nu": 11.0,
+     "chi2_nu": 4.8,
+     "p": 1.94e-07
+    }
+   },
+   "published_params": {
+    "n0": 17,
+    "ldist": [
+     "vogel",
+     [
+      0.01035,
+      0.0054,
+      6e-05
+     ]
+    ],
+    "shells": [
+     "1s",
+     "2s",
+     "2p"
+    ],
+    "zstar": null,
+    "lmode": "const",
+    "pop": {
+     "2s": 0.3,
+     "2p": 0.3
+    },
+    "gammaK": 0.17,
+    "Lrad": 2,
+    "Laug": 2,
+    "penetration": true,
+    "pen_mode": "av",
+    "pen_ycut": 0.0
+   },
+   "refit_params": {
+    "ldist": [
+     "vogel",
+     [
+      0.0089724,
+      0.0068122,
+      -5.2803e-05
+     ]
+    ],
+    "gammaK": 0.242
+   },
+   "rows": [
+    {
+     "label": "2 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 15,
+     "m": 75.2,
+     "e": 1.9,
+     "ref": 79.13974,
+     "av": 79.16,
+     "tf": 78.9599
+    },
+    {
+     "label": "3 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 15,
+     "m": 7.25,
+     "e": 0.19,
+     "ref": 7.37653,
+     "av": 7.29,
+     "tf": 7.14772
+    },
+    {
+     "label": "4 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 15,
+     "m": 4.04,
+     "e": 0.11,
+     "ref": 4.02817,
+     "av": 4.15,
+     "tf": 4.17563
+    },
+    {
+     "label": "5 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 15,
+     "m": 3.85,
+     "e": 0.11,
+     "ref": 3.80269,
+     "av": 3.73,
+     "tf": 4.01983
+    },
+    {
+     "label": "6 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 15,
+     "m": 2.74,
+     "e": 0.08,
+     "ref": 2.74298,
+     "av": 2.71,
+     "tf": 2.81737
+    },
+    {
+     "label": "7 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 15,
+     "m": 1.49,
+     "e": 0.05,
+     "ref": 1.45758,
+     "av": 1.46,
+     "tf": 1.39973
+    },
+    {
+     "label": "8 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 15,
+     "m": 0.44,
+     "e": 0.05,
+     "ref": 0.62343,
+     "av": 0.63,
+     "tf": 0.56485
+    },
+    {
+     "label": "3 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 15,
+     "m": 54.5,
+     "e": 3.3,
+     "ref": 57.56794,
+     "av": 57.56,
+     "tf": 58.19857
+    },
+    {
+     "label": "4 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 15,
+     "m": 10.81,
+     "e": 0.31,
+     "ref": 10.9551,
+     "av": 10.99,
+     "tf": 10.28786
+    },
+    {
+     "label": "5 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 15,
+     "m": 4.67,
+     "e": 0.23,
+     "ref": 5.49535,
+     "av": 5.48,
+     "tf": 5.40085
+    },
+    {
+     "label": "6 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 15,
+     "m": 2.62,
+     "e": 0.1,
+     "ref": 2.52703,
+     "av": 2.53,
+     "tf": 2.4674
+    },
+    {
+     "label": "7 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 15,
+     "m": 1.2,
+     "e": 0.06,
+     "ref": 1.02131,
+     "av": 1.03,
+     "tf": 0.95283
+    },
+    {
+     "label": "8 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 15,
+     "m": 0.3,
+     "e": 0.05,
+     "ref": 0.38121,
+     "av": 0.38,
+     "tf": 0.34431
+    }
+   ],
+   "targets": [
+    "P"
+   ]
+  },
+  {
+   "id": "s",
+   "source": "schellenberg",
+   "title": "Muonic S in Na\u2082S: Lyman series",
+   "Z": 16,
+   "A": 32,
+   "unit": "% of measured Lyman lines",
+   "note": null,
+   "via": "Vogel 1980, Table V",
+   "published_label": "Vogel 1980 parameters (fitted to these data)",
+   "fit_k": 3,
+   "norm": true,
+   "stats": {
+    "refit": {
+     "chi2": 10.79,
+     "N": 10,
+     "nu": 6,
+     "chi2_nu": 1.8,
+     "p": 0.0952
+    },
+    "tfit": {
+     "chi2": 16.48,
+     "N": 10,
+     "nu": 7.0,
+     "chi2_nu": 2.35,
+     "p": 0.0211
+    }
+   },
+   "published_params": {
+    "n0": 17,
+    "ldist": [
+     "vogel",
+     [
+      0.0153,
+      0.00257,
+      0.00026
+     ]
+    ],
+    "shells": [
+     "1s",
+     "2s",
+     "2p"
+    ],
+    "zstar": null,
+    "lmode": "const",
+    "pop": {
+     "2s": 0.3,
+     "2p": 0.3
+    },
+    "gammaK": 0.22,
+    "Lrad": 2,
+    "Laug": 2,
+    "penetration": true,
+    "pen_mode": "av",
+    "pen_ycut": 0.0
+   },
+   "refit_params": {
+    "ldist": [
+     "vogel",
+     [
+      0.015258,
+      0.0021818,
+      0.00029672
+     ]
+    ],
+    "gammaK": 0.3131
+   },
+   "rows": [
+    {
+     "label": "2 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 80.7,
+     "e": 1.0,
+     "ref": 80.7762,
+     "av": null,
+     "tf": 80.84801
+    },
+    {
+     "label": "3 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 6.86,
+     "e": 0.2,
+     "ref": 7.05285,
+     "av": null,
+     "tf": 6.94156
+    },
+    {
+     "label": "4 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 3.31,
+     "e": 0.16,
+     "ref": 3.38316,
+     "av": null,
+     "tf": 3.48938
+    },
+    {
+     "label": "5 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 3.31,
+     "e": 0.16,
+     "ref": 3.18446,
+     "av": null,
+     "tf": 3.33946
+    },
+    {
+     "label": "6 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 2.58,
+     "e": 0.16,
+     "ref": 2.47643,
+     "av": null,
+     "tf": 2.50673
+    },
+    {
+     "label": "7 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 1.45,
+     "e": 0.12,
+     "ref": 1.4348,
+     "av": null,
+     "tf": 1.34503
+    },
+    {
+     "label": "8 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 0.62,
+     "e": 0.06,
+     "ref": 0.6599,
+     "av": null,
+     "tf": 0.57719
+    },
+    {
+     "label": "9 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 0.33,
+     "e": 0.06,
+     "ref": 0.17681,
+     "av": null,
+     "tf": 0.16476
+    },
+    {
+     "label": "10 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 0.3,
+     "e": 0.07,
+     "ref": 0.27089,
+     "av": null,
+     "tf": 0.17351
+    },
+    {
+     "label": "\u03a3 n\u226511 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 16,
+     "m": 0.5,
+     "e": 0.07,
+     "ref": 0.5845,
+     "av": null,
+     "tf": 0.61437
+    }
+   ],
+   "targets": [
+    "S_Na2S"
+   ]
+  },
+  {
+   "id": "cl",
+   "source": "mausner77",
+   "title": "Muonic Cl in CaCl\u2082: Lyman and Balmer series",
+   "Z": 17,
+   "A": 35,
+   "unit": "% of measured Lyman lines",
+   "note": "Balmer intensities as derived by Vogel from the measured ratios.",
+   "via": "Vogel 1980, Table VI",
+   "published_label": "Vogel 1980 parameters (fitted to these data)",
+   "fit_k": 3,
+   "norm": true,
+   "stats": {
+    "refit": {
+     "chi2": 3.17,
+     "N": 11,
+     "nu": 7,
+     "chi2_nu": 0.45,
+     "p": 0.869
+    },
+    "av_published": {
+     "chi2": 7.84,
+     "N": 11,
+     "nu": 7,
+     "chi2_nu": 1.12,
+     "p": 0.347
+    },
+    "tfit": {
+     "chi2": 8.0,
+     "N": 11,
+     "nu": 8.0,
+     "chi2_nu": 1.0,
+     "p": 0.433
+    }
+   },
+   "published_params": {
+    "n0": 17,
+    "ldist": [
+     "vogel",
+     [
+      0.00702,
+      0.00085,
+      0.00051
+     ]
+    ],
+    "shells": [
+     "1s",
+     "2s",
+     "2p"
+    ],
+    "zstar": null,
+    "lmode": "const",
+    "pop": {
+     "2s": 0.3,
+     "2p": 0.3
+    },
+    "gammaK": 0.4,
+    "Lrad": 2,
+    "Laug": 2,
+    "penetration": true,
+    "pen_mode": "av",
+    "pen_ycut": 0.0
+   },
+   "refit_params": {
+    "ldist": [
+     "vogel",
+     [
+      0.020081,
+      -0.0045863,
+      0.00085719
+     ]
+    ],
+    "gammaK": 10.0
+   },
+   "rows": [
+    {
+     "label": "2 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 17,
+     "m": 85.8,
+     "e": 1.0,
+     "ref": 85.8201,
+     "av": 86.13891,
+     "tf": 86.07471
+    },
+    {
+     "label": "3 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 17,
+     "m": 6.27,
+     "e": 0.26,
+     "ref": 6.27008,
+     "av": 6.19755,
+     "tf": 6.30094
+    },
+    {
+     "label": "4 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 17,
+     "m": 2.66,
+     "e": 0.17,
+     "ref": 2.71462,
+     "av": 2.69942,
+     "tf": 2.62557
+    },
+    {
+     "label": "5 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 17,
+     "m": 2.4,
+     "e": 0.17,
+     "ref": 2.39602,
+     "av": 2.28491,
+     "tf": 2.31037
+    },
+    {
+     "label": "6 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 17,
+     "m": 1.97,
+     "e": 0.17,
+     "ref": 1.80219,
+     "av": 1.71873,
+     "tf": 1.73407
+    },
+    {
+     "label": "7 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 17,
+     "m": 0.86,
+     "e": 0.17,
+     "ref": 0.99699,
+     "av": 0.96047,
+     "tf": 0.95434
+    },
+    {
+     "label": "3 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 17,
+     "m": 67.6,
+     "e": 1.7,
+     "ref": 67.26276,
+     "av": 67.16207,
+     "tf": 66.98519
+    },
+    {
+     "label": "4 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 17,
+     "m": 10.1,
+     "e": 1.5,
+     "ref": 10.3423,
+     "av": 10.16075,
+     "tf": 10.139
+    },
+    {
+     "label": "5 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 17,
+     "m": 5.13,
+     "e": 0.74,
+     "ref": 4.37777,
+     "av": 4.62036,
+     "tf": 4.6643
+    },
+    {
+     "label": "6 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 17,
+     "m": 1.76,
+     "e": 0.27,
+     "ref": 1.84339,
+     "av": 2.10292,
+     "tf": 2.14779
+    },
+    {
+     "label": "7 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 17,
+     "m": 0.61,
+     "e": 0.14,
+     "ref": 0.67927,
+     "av": 0.82904,
+     "tf": 0.84296
+    }
+   ],
+   "targets": [
+    "Cl_CaCl2"
+   ]
+  },
+  {
+   "id": "mg",
+   "source": "hartmann82",
+   "title": "Muonic Mg metal: Lyman, Balmer and M series",
+   "Z": 12,
+   "A": 24,
+   "unit": "% per muon",
+   "note": null,
+   "via": null,
+   "published_label": "Vogel 1980 parameters (fitted to a preliminary version of these data)",
+   "fit_k": 3,
+   "norm": false,
+   "stats": {
+    "refit": {
+     "chi2": 24.91,
+     "N": 23,
+     "nu": 20,
+     "chi2_nu": 1.25,
+     "p": 0.205
+    },
+    "av_published": {
+     "chi2": 25.21,
+     "N": 23,
+     "nu": 20,
+     "chi2_nu": 1.26,
+     "p": 0.194
+    },
+    "tfit": {
+     "chi2": 43.1,
+     "N": 23,
+     "nu": 21.0,
+     "chi2_nu": 2.05,
+     "p": 0.00305
+    }
+   },
+   "published_params": {
+    "n0": 17,
+    "ldist": [
+     "vogel",
+     [
+      0.0112,
+      0.00076,
+      0.00047
+     ]
+    ],
+    "shells": [
+     "1s",
+     "2s",
+     "2p"
+    ],
+    "zstar": null,
+    "lmode": "const",
+    "pop": {
+     "2s": 0.3,
+     "2p": 0.3
+    },
+    "gammaK": 0.1,
+    "Lrad": 2,
+    "Laug": 2,
+    "penetration": true,
+    "pen_mode": "av",
+    "pen_ycut": 0.0
+   },
+   "refit_params": {
+    "ldist": [
+     "vogel",
+     [
+      0.0087856,
+      0.0036773,
+      0.00023431
+     ]
+    ],
+    "gammaK": 0.1391
+   },
+   "rows": [
+    {
+     "label": "2 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 79.58,
+     "e": 0.65,
+     "ref": 79.69107,
+     "av": 79.61,
+     "tf": 79.22966
+    },
+    {
+     "label": "3 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 7.79,
+     "e": 0.27,
+     "ref": 7.89084,
+     "av": 7.86,
+     "tf": 7.75292
+    },
+    {
+     "label": "4 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 5.3,
+     "e": 0.25,
+     "ref": 5.15806,
+     "av": 5.39,
+     "tf": 5.56338
+    },
+    {
+     "label": "5 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 3.73,
+     "e": 0.19,
+     "ref": 3.80907,
+     "av": 3.73,
+     "tf": 4.12399
+    },
+    {
+     "label": "6 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 2.12,
+     "e": 0.14,
+     "ref": 1.97721,
+     "av": 1.94,
+     "tf": 1.99397
+    },
+    {
+     "label": "7 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 0.86,
+     "e": 0.05,
+     "ref": 0.82578,
+     "av": 0.82,
+     "tf": 0.74031
+    },
+    {
+     "label": "8 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 0.29,
+     "e": 0.03,
+     "ref": 0.30954,
+     "av": 0.31,
+     "tf": 0.25414
+    },
+    {
+     "label": "9 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 0.09,
+     "e": 0.03,
+     "ref": 0.0666,
+     "av": 0.06,
+     "tf": 0.04979
+    },
+    {
+     "label": "10 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 0.09,
+     "e": 0.03,
+     "ref": 0.13067,
+     "av": 0.13,
+     "tf": 0.13643
+    },
+    {
+     "label": "11 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 0.055,
+     "e": 0.016,
+     "ref": 0.04961,
+     "av": 0.053,
+     "tf": 0.04449
+    },
+    {
+     "label": "12 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 0.038,
+     "e": 0.013,
+     "ref": 0.01973,
+     "av": 0.022,
+     "tf": 0.0286
+    },
+    {
+     "label": "13 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 12,
+     "m": 0.021,
+     "e": 0.012,
+     "ref": 0.01231,
+     "av": 0.011,
+     "tf": 0.0032
+    },
+    {
+     "label": "3 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 12,
+     "m": 62.5,
+     "e": 1.87,
+     "ref": 60.5551,
+     "av": 60.3,
+     "tf": 60.84838
+    },
+    {
+     "label": "4 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 12,
+     "m": 10.42,
+     "e": 1.3,
+     "ref": 11.06783,
+     "av": 11.28,
+     "tf": 10.34803
+    },
+    {
+     "label": "5 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 12,
+     "m": 4.26,
+     "e": 0.36,
+     "ref": 4.05929,
+     "av": 4.12,
+     "tf": 3.98271
+    },
+    {
+     "label": "6 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 12,
+     "m": 1.16,
+     "e": 0.3,
+     "ref": 1.39904,
+     "av": 1.4,
+     "tf": 1.33028
+    },
+    {
+     "label": "7 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 12,
+     "m": 0.3,
+     "e": 0.07,
+     "ref": 0.48909,
+     "av": 0.49,
+     "tf": 0.43002
+    },
+    {
+     "label": "8 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 12,
+     "m": 0.17,
+     "e": 0.06,
+     "ref": 0.16953,
+     "av": 0.1,
+     "tf": 0.14154
+    },
+    {
+     "label": "4 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 12,
+     "m": 36.03,
+     "e": 5.62,
+     "ref": 35.24681,
+     "av": 35.77,
+     "tf": 34.18143
+    },
+    {
+     "label": "5 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 12,
+     "m": 4.9,
+     "e": 0.4,
+     "ref": 4.43425,
+     "av": 4.66,
+     "tf": 3.84779
+    },
+    {
+     "label": "6 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 12,
+     "m": 1.81,
+     "e": 0.3,
+     "ref": 1.12109,
+     "av": 1.16,
+     "tf": 0.98373
+    },
+    {
+     "label": "7 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 12,
+     "m": 0.47,
+     "e": 0.12,
+     "ref": 0.35248,
+     "av": 0.36,
+     "tf": 0.29706
+    },
+    {
+     "label": "8 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 12,
+     "m": 0.1,
+     "e": 0.06,
+     "ref": 0.11636,
+     "av": 0.11,
+     "tf": 0.09579
+    }
+   ],
+   "targets": [
+    "Mg"
+   ]
+  },
+  {
+   "id": "al",
+   "source": "hartmann82",
+   "title": "Muonic Al metal: Lyman, Balmer and M series",
+   "Z": 13,
+   "A": 27,
+   "unit": "% per muon",
+   "note": "Al 4\u21923 carries a 15 % target-absorption uncertainty.",
+   "via": null,
+   "published_label": "Vogel 1980 parameters (fitted to a preliminary version of these data)",
+   "fit_k": 3,
+   "norm": false,
+   "stats": {
+    "refit": {
+     "chi2": 20.01,
+     "N": 22,
+     "nu": 19,
+     "chi2_nu": 1.05,
+     "p": 0.394
+    },
+    "av_published": {
+     "chi2": 19.34,
+     "N": 22,
+     "nu": 19,
+     "chi2_nu": 1.02,
+     "p": 0.435
+    },
+    "tfit": {
+     "chi2": 50.56,
+     "N": 22,
+     "nu": 20.0,
+     "chi2_nu": 2.53,
+     "p": 0.000184
+    }
+   },
+   "published_params": {
+    "n0": 17,
+    "ldist": [
+     "vogel",
+     [
+      0.014,
+      0.00096,
+      0.00042
+     ]
+    ],
+    "shells": [
+     "1s",
+     "2s",
+     "2p"
+    ],
+    "zstar": null,
+    "lmode": "const",
+    "pop": {
+     "2s": 0.3,
+     "2p": 0.3
+    },
+    "gammaK": 0.1,
+    "Lrad": 2,
+    "Laug": 2,
+    "penetration": true,
+    "pen_mode": "av",
+    "pen_ycut": 0.0
+   },
+   "refit_params": {
+    "ldist": [
+     "vogel",
+     [
+      0.010904,
+      0.0035061,
+      0.0002258
+     ]
+    ],
+    "gammaK": 0.1368
+   },
+   "rows": [
+    {
+     "label": "2 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 79.65,
+     "e": 0.6,
+     "ref": 79.76435,
+     "av": 79.74,
+     "tf": 79.40745
+    },
+    {
+     "label": "3 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 7.43,
+     "e": 0.29,
+     "ref": 7.46588,
+     "av": 7.37,
+     "tf": 7.15992
+    },
+    {
+     "label": "4 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 4.72,
+     "e": 0.2,
+     "ref": 4.5851,
+     "av": 4.76,
+     "tf": 4.97966
+    },
+    {
+     "label": "5 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 3.89,
+     "e": 0.17,
+     "ref": 3.81352,
+     "av": 3.74,
+     "tf": 4.21163
+    },
+    {
+     "label": "6 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 2.35,
+     "e": 0.11,
+     "ref": 2.32004,
+     "av": 2.3,
+     "tf": 2.37426
+    },
+    {
+     "label": "7 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 1.13,
+     "e": 0.08,
+     "ref": 1.10193,
+     "av": 1.12,
+     "tf": 0.98026
+    },
+    {
+     "label": "8 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 0.37,
+     "e": 0.08,
+     "ref": 0.44629,
+     "av": 0.45,
+     "tf": 0.35494
+    },
+    {
+     "label": "9 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 0.18,
+     "e": 0.08,
+     "ref": 0.10096,
+     "av": 0.1,
+     "tf": 0.0713
+    },
+    {
+     "label": "10 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 0.12,
+     "e": 0.08,
+     "ref": 0.18116,
+     "av": 0.2,
+     "tf": 0.20001
+    },
+    {
+     "label": "11 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 13,
+     "m": 0.08,
+     "e": 0.08,
+     "ref": 0.0812,
+     "av": 0.08,
+     "tf": 0.06886
+    },
+    {
+     "label": "3 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 13,
+     "m": 62.5,
+     "e": 1.8,
+     "ref": 59.86741,
+     "av": 59.86,
+     "tf": 60.77237
+    },
+    {
+     "label": "4 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 13,
+     "m": 9.7,
+     "e": 1.9,
+     "ref": 11.03562,
+     "av": 11.09,
+     "tf": 9.98381
+    },
+    {
+     "label": "5 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 13,
+     "m": 4.23,
+     "e": 0.32,
+     "ref": 4.62162,
+     "av": 4.61,
+     "tf": 4.45864
+    },
+    {
+     "label": "6 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 13,
+     "m": 1.44,
+     "e": 0.19,
+     "ref": 1.80673,
+     "av": 1.79,
+     "tf": 1.69208
+    },
+    {
+     "label": "7 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 13,
+     "m": 0.65,
+     "e": 0.07,
+     "ref": 0.68549,
+     "av": 0.68,
+     "tf": 0.58561
+    },
+    {
+     "label": "8 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 13,
+     "m": 0.21,
+     "e": 0.06,
+     "ref": 0.24938,
+     "av": 0.24,
+     "tf": 0.1996
+    },
+    {
+     "label": "9 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 13,
+     "m": 0.21,
+     "e": 0.15,
+     "ref": 0.05327,
+     "av": 0.05,
+     "tf": 0.03925
+    },
+    {
+     "label": "4 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 13,
+     "m": 33.5,
+     "e": 5.3,
+     "ref": 38.55964,
+     "av": 39.08,
+     "tf": 37.89073
+    },
+    {
+     "label": "5 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 13,
+     "m": 6.07,
+     "e": 0.7,
+     "ref": 5.43606,
+     "av": 5.59,
+     "tf": 4.4908
+    },
+    {
+     "label": "6 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 13,
+     "m": 1.98,
+     "e": 0.51,
+     "ref": 1.50108,
+     "av": 1.52,
+     "tf": 1.26162
+    },
+    {
+     "label": "7 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 13,
+     "m": 0.55,
+     "e": 0.03,
+     "ref": 0.50016,
+     "av": 0.5,
+     "tf": 0.40134
+    },
+    {
+     "label": "8 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 13,
+     "m": 0.12,
+     "e": 0.04,
+     "ref": 0.17104,
+     "av": 0.16,
+     "tf": 0.13345
+    }
+   ],
+   "targets": [
+    "Al"
+   ]
+  },
+  {
+   "id": "fe",
+   "source": "hartmann76",
+   "title": "Muonic Fe metal: 60 series intensities",
+   "Z": 26,
+   "A": 56,
+   "unit": "% per muon",
+   "note": null,
+   "via": "Akylas 1978, Table 4.2",
+   "published_label": "Akylas 1978 best-fit parameters",
+   "fit_k": 3,
+   "norm": false,
+   "stats": {
+    "refit": {
+     "chi2": 206.2,
+     "N": 60,
+     "nu": 57,
+     "chi2_nu": 3.62,
+     "p": 9.18e-19
+    },
+    "av_published": {
+     "chi2": 261.03,
+     "N": 60,
+     "nu": 57,
+     "chi2_nu": 4.58,
+     "p": 6.95e-28
+    },
+    "tfit": {
+     "chi2": 404.42,
+     "N": 60,
+     "nu": 58.42,
+     "chi2_nu": 6.92,
+     "p": 3.19e-53
+    }
+   },
+   "published_params": {
+    "n0": 18,
+    "ldist": [
+     "quadratic",
+     [
+      0.032,
+      -0.0025
+     ]
+    ],
+    "shells": [
+     "1s",
+     "2s",
+     "2p",
+     "3s",
+     "3p",
+     "3d"
+    ],
+    "zstar": {
+     "1s": 25.7,
+     "2s": 22.5,
+     "2p": 23.0,
+     "3s": 15.0,
+     "3p": 19.8,
+     "3d": 16.0
+    },
+    "lmode": "deplete",
+    "pop": {},
+    "gammaK": 0.25,
+    "Lrad": 2,
+    "Laug": 2,
+    "penetration": true,
+    "pen_mode": "av",
+    "pen_ycut": 1.0
+   },
+   "refit_params": {
+    "ldist": [
+     "quadratic",
+     [
+      0.015258,
+      -0.0012303
+     ]
+    ],
+    "gammaK": 0.2426
+   },
+   "published_chi2_printed": [
+    259.9,
+    60
+   ],
+   "rows": [
+    {
+     "label": "2 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 71.61,
+     "e": 1.65,
+     "ref": 73.27483,
+     "av": 73.2,
+     "tf": 72.69447
+    },
+    {
+     "label": "3 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 8.17,
+     "e": 0.25,
+     "ref": 7.80315,
+     "av": 7.69,
+     "tf": 8.68918
+    },
+    {
+     "label": "4 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 2.82,
+     "e": 0.12,
+     "ref": 2.66626,
+     "av": 2.67,
+     "tf": 3.03094
+    },
+    {
+     "label": "5 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 1.75,
+     "e": 0.12,
+     "ref": 1.78883,
+     "av": 1.83,
+     "tf": 2.10555
+    },
+    {
+     "label": "6 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 2.24,
+     "e": 0.11,
+     "ref": 1.93479,
+     "av": 1.95,
+     "tf": 2.31506
+    },
+    {
+     "label": "7 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 2.1,
+     "e": 0.08,
+     "ref": 2.24935,
+     "av": 2.3,
+     "tf": 2.32218
+    },
+    {
+     "label": "8 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 1.54,
+     "e": 0.07,
+     "ref": 1.40068,
+     "av": 1.34,
+     "tf": 1.25937
+    },
+    {
+     "label": "9 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 2.03,
+     "e": 0.09,
+     "ref": 2.26536,
+     "av": 2.19,
+     "tf": 1.97081
+    },
+    {
+     "label": "10 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 1.44,
+     "e": 0.07,
+     "ref": 1.46009,
+     "av": 1.44,
+     "tf": 1.25262
+    },
+    {
+     "label": "11 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 1.37,
+     "e": 0.07,
+     "ref": 1.15449,
+     "av": 1.09,
+     "tf": 0.96922
+    },
+    {
+     "label": "12 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 1.38,
+     "e": 0.07,
+     "ref": 1.20508,
+     "av": 1.16,
+     "tf": 0.94942
+    },
+    {
+     "label": "13 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 0.58,
+     "e": 0.06,
+     "ref": 0.90414,
+     "av": 0.91,
+     "tf": 0.71196
+    },
+    {
+     "label": "14 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 0.64,
+     "e": 0.06,
+     "ref": 0.67731,
+     "av": 0.75,
+     "tf": 0.56269
+    },
+    {
+     "label": "15 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 0.4,
+     "e": 0.06,
+     "ref": 0.4298,
+     "av": 0.5,
+     "tf": 0.37475
+    },
+    {
+     "label": "16 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 0.21,
+     "e": 0.06,
+     "ref": 0.28493,
+     "av": 0.32,
+     "tf": 0.25498
+    },
+    {
+     "label": "17 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 0.21,
+     "e": 0.06,
+     "ref": 0.115,
+     "av": 0.11,
+     "tf": 0.10627
+    },
+    {
+     "label": "18 \u2192 1",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 26,
+     "m": 0.26,
+     "e": 0.06,
+     "ref": 0.38539,
+     "av": 0.55,
+     "tf": 0.42987
+    },
+    {
+     "label": "3 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 46.6,
+     "e": 1.32,
+     "ref": 46.9296,
+     "av": 45.95,
+     "tf": 43.56428
+    },
+    {
+     "label": "4 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 7.87,
+     "e": 0.29,
+     "ref": 8.06654,
+     "av": 8.23,
+     "tf": 9.05755
+    },
+    {
+     "label": "5 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 3.73,
+     "e": 0.17,
+     "ref": 3.94273,
+     "av": 4.12,
+     "tf": 4.91015
+    },
+    {
+     "label": "6 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 3.42,
+     "e": 0.13,
+     "ref": 3.35426,
+     "av": 3.48,
+     "tf": 4.15893
+    },
+    {
+     "label": "7 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 2.78,
+     "e": 0.1,
+     "ref": 2.88524,
+     "av": 2.89,
+     "tf": 3.12191
+    },
+    {
+     "label": "8 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 1.59,
+     "e": 0.06,
+     "ref": 1.29201,
+     "av": 1.27,
+     "tf": 1.27529
+    },
+    {
+     "label": "9 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 2.28,
+     "e": 0.08,
+     "ref": 2.2956,
+     "av": 2.36,
+     "tf": 2.21521
+    },
+    {
+     "label": "10 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 1.07,
+     "e": 0.08,
+     "ref": 1.18195,
+     "av": 1.23,
+     "tf": 1.15379
+    },
+    {
+     "label": "11 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 0.97,
+     "e": 0.07,
+     "ref": 0.81595,
+     "av": 0.81,
+     "tf": 0.77817
+    },
+    {
+     "label": "12 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 0.7,
+     "e": 0.07,
+     "ref": 0.82945,
+     "av": 0.85,
+     "tf": 0.73322
+    },
+    {
+     "label": "13 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 0.52,
+     "e": 0.07,
+     "ref": 0.56502,
+     "av": 0.61,
+     "tf": 0.50541
+    },
+    {
+     "label": "14 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 0.41,
+     "e": 0.07,
+     "ref": 0.39966,
+     "av": 0.47,
+     "tf": 0.38547
+    },
+    {
+     "label": "15 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 0.41,
+     "e": 0.06,
+     "ref": 0.24072,
+     "av": 0.3,
+     "tf": 0.24932
+    },
+    {
+     "label": "16 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 0.33,
+     "e": 0.06,
+     "ref": 0.14727,
+     "av": 0.18,
+     "tf": 0.16252
+    },
+    {
+     "label": "17 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 0.16,
+     "e": 0.06,
+     "ref": 0.05677,
+     "av": 0.06,
+     "tf": 0.06807
+    },
+    {
+     "label": "18 \u2192 2",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 26,
+     "m": 0.3,
+     "e": 0.06,
+     "ref": 0.21211,
+     "av": 0.32,
+     "tf": 0.28052
+    },
+    {
+     "label": "4 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 33.21,
+     "e": 1.17,
+     "ref": 32.55075,
+     "av": 31.21,
+     "tf": 28.12295
+    },
+    {
+     "label": "5 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 7.8,
+     "e": 0.46,
+     "ref": 8.03053,
+     "av": 8.03,
+     "tf": 8.86088
+    },
+    {
+     "label": "6 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 4.57,
+     "e": 0.37,
+     "ref": 4.55434,
+     "av": 4.58,
+     "tf": 5.18944
+    },
+    {
+     "label": "7 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 2.55,
+     "e": 0.2,
+     "ref": 2.84615,
+     "av": 2.79,
+     "tf": 2.9724
+    },
+    {
+     "label": "8 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 1.19,
+     "e": 0.1,
+     "ref": 1.01174,
+     "av": 0.98,
+     "tf": 1.01981
+    },
+    {
+     "label": "9 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 1.93,
+     "e": 0.19,
+     "ref": 1.80533,
+     "av": 1.87,
+     "tf": 1.828
+    },
+    {
+     "label": "10 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 1.07,
+     "e": 0.17,
+     "ref": 0.81342,
+     "av": 0.85,
+     "tf": 0.84631
+    },
+    {
+     "label": "11 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 0.68,
+     "e": 0.13,
+     "ref": 0.52643,
+     "av": 0.52,
+     "tf": 0.53579
+    },
+    {
+     "label": "12 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 0.34,
+     "e": 0.06,
+     "ref": 0.52194,
+     "av": 0.53,
+     "tf": 0.49395
+    },
+    {
+     "label": "13 \u2192 3",
+     "group": "\u2192 n = 3",
+     "Z": 26,
+     "m": 0.23,
+     "e": 0.15,
+     "ref": 0.34011,
+     "av": 0.37,
+     "tf": 0.32858
+    },
+    {
+     "label": "5 \u2192 4",
+     "group": "\u2192 n = 4",
+     "Z": 26,
+     "m": 25.66,
+     "e": 1.75,
+     "ref": 22.71685,
+     "av": 21.67,
+     "tf": 18.53479
+    },
+    {
+     "label": "6 \u2192 4",
+     "group": "\u2192 n = 4",
+     "Z": 26,
+     "m": 5.63,
+     "e": 0.85,
+     "ref": 6.23497,
+     "av": 6.13,
+     "tf": 6.17246
+    },
+    {
+     "label": "7 \u2192 4",
+     "group": "\u2192 n = 4",
+     "Z": 26,
+     "m": 2.63,
+     "e": 0.14,
+     "ref": 2.81026,
+     "av": 2.72,
+     "tf": 2.74787
+    },
+    {
+     "label": "8 \u2192 4",
+     "group": "\u2192 n = 4",
+     "Z": 26,
+     "m": 1.54,
+     "e": 0.43,
+     "ref": 0.83193,
+     "av": 0.81,
+     "tf": 0.83163
+    },
+    {
+     "label": "9 \u2192 4",
+     "group": "\u2192 n = 4",
+     "Z": 26,
+     "m": 0.9,
+     "e": 0.22,
+     "ref": 1.45699,
+     "av": 1.52,
+     "tf": 1.49815
+    },
+    {
+     "label": "10 \u2192 4",
+     "group": "\u2192 n = 4",
+     "Z": 26,
+     "m": 0.82,
+     "e": 0.13,
+     "ref": 0.59787,
+     "av": 0.63,
+     "tf": 0.64103
+    },
+    {
+     "label": "11 \u2192 4",
+     "group": "\u2192 n = 4",
+     "Z": 26,
+     "m": 0.24,
+     "e": 0.1,
+     "ref": 0.3704,
+     "av": 0.37,
+     "tf": 0.39035
+    },
+    {
+     "label": "12 \u2192 4",
+     "group": "\u2192 n = 4",
+     "Z": 26,
+     "m": 0.26,
+     "e": 0.1,
+     "ref": 0.35904,
+     "av": 0.37,
+     "tf": 0.35398
+    },
+    {
+     "label": "13 \u2192 4",
+     "group": "\u2192 n = 4",
+     "Z": 26,
+     "m": 0.15,
+     "e": 0.03,
+     "ref": 0.22741,
+     "av": 0.25,
+     "tf": 0.23027
+    },
+    {
+     "label": "6 \u2192 5",
+     "group": "\u2192 n = 5",
+     "Z": 26,
+     "m": 9.9,
+     "e": 5.0,
+     "ref": 12.15428,
+     "av": 11.56,
+     "tf": 8.97252
+    },
+    {
+     "label": "7 \u2192 5",
+     "group": "\u2192 n = 5",
+     "Z": 26,
+     "m": 2.62,
+     "e": 0.28,
+     "ref": 3.08151,
+     "av": 2.96,
+     "tf": 2.72748
+    },
+    {
+     "label": "8 \u2192 5",
+     "group": "\u2192 n = 5",
+     "Z": 26,
+     "m": 0.73,
+     "e": 0.06,
+     "ref": 0.74293,
+     "av": 0.72,
+     "tf": 0.72248
+    },
+    {
+     "label": "9 \u2192 5",
+     "group": "\u2192 n = 5",
+     "Z": 26,
+     "m": 1.14,
+     "e": 0.16,
+     "ref": 1.25518,
+     "av": 1.32,
+     "tf": 1.28338
+    },
+    {
+     "label": "10 \u2192 5",
+     "group": "\u2192 n = 5",
+     "Z": 26,
+     "m": 0.48,
+     "e": 0.06,
+     "ref": 0.47297,
+     "av": 0.5,
+     "tf": 0.51227
+    },
+    {
+     "label": "11 \u2192 5",
+     "group": "\u2192 n = 5",
+     "Z": 26,
+     "m": 0.45,
+     "e": 0.06,
+     "ref": 0.28182,
+     "av": 0.29,
+     "tf": 0.30188
+    },
+    {
+     "label": "12 \u2192 5",
+     "group": "\u2192 n = 5",
+     "Z": 26,
+     "m": 0.41,
+     "e": 0.06,
+     "ref": 0.26672,
+     "av": 0.28,
+     "tf": 0.26915
+    },
+    {
+     "label": "13 \u2192 5",
+     "group": "\u2192 n = 5",
+     "Z": 26,
+     "m": 0.24,
+     "e": 0.08,
+     "ref": 0.16491,
+     "av": 0.18,
+     "tf": 0.17176
+    }
+   ],
+   "targets": [
+    "Fe"
+   ]
+  },
+  {
+   "id": "fe_np",
+   "source": "hartmann76",
+   "title": "Muonic Fe: (np\u21921s)/(np\u21922s)",
+   "Z": 26,
+   "A": 56,
+   "unit": "ratio",
+   "note": "Both lines leave the same np level, so the initial distribution and all Auger rates cancel: this tests the radiative branching only. Uses the same spectra as the Fe intensities, so it is not independent of them. Akylas: \u03c7\u00b2 = 67.7 for 15 points.",
+   "via": "Akylas 1978, Table 4.1 (ratios and errors)",
+   "published_label": "Akylas 1978 best-fit parameters",
+   "fit_k": 0,
+   "norm": false,
+   "stats": {
+    "refit": {
+     "chi2": 65.74,
+     "N": 15,
+     "nu": 15,
+     "chi2_nu": 4.38,
+     "p": 2.53e-08
+    },
+    "tfit": {
+     "chi2": 65.74,
+     "N": 15,
+     "nu": 14.61,
+     "chi2_nu": 4.5,
+     "p": 1.85e-08
+    }
+   },
+   "published_params": {
+    "n0": 18,
+    "ldist": [
+     "quadratic",
+     [
+      0.032,
+      -0.0025
+     ]
+    ],
+    "shells": [
+     "1s",
+     "2s",
+     "2p",
+     "3s",
+     "3p",
+     "3d"
+    ],
+    "zstar": {
+     "1s": 25.7,
+     "2s": 22.5,
+     "2p": 23.0,
+     "3s": 15.0,
+     "3p": 19.8,
+     "3d": 16.0
+    },
+    "lmode": "deplete",
+    "pop": {},
+    "gammaK": 0.25,
+    "Lrad": 2,
+    "Laug": 2,
+    "penetration": true,
+    "pen_mode": "av",
+    "pen_ycut": 1.0
+   },
+   "refit_params": {
+    "ldist": [
+     "quadratic",
+     [
+      0.015258,
+      -0.0012303
+     ]
+    ],
+    "gammaK": 0.2426,
+    "from": "fe"
+   },
+   "rows": [
+    {
+     "label": "3p\u21921s / 3p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 6.75,
+     "e": 0.6,
+     "ref": 6.90005,
+     "av": null,
+     "tf": 6.90005
+    },
+    {
+     "label": "4p\u21921s / 4p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 6.13,
+     "e": 0.84,
+     "ref": 6.2073,
+     "av": null,
+     "tf": 6.2073
+    },
+    {
+     "label": "5p\u21921s / 5p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 4.86,
+     "e": 0.63,
+     "ref": 6.03734,
+     "av": null,
+     "tf": 6.03734
+    },
+    {
+     "label": "6p\u21921s / 6p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 5.21,
+     "e": 0.55,
+     "ref": 5.96846,
+     "av": null,
+     "tf": 5.96846
+    },
+    {
+     "label": "7p\u21921s / 7p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 6.18,
+     "e": 0.76,
+     "ref": 5.93378,
+     "av": null,
+     "tf": 5.93378
+    },
+    {
+     "label": "8p\u21921s / 8p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 5.31,
+     "e": 0.77,
+     "ref": 5.91422,
+     "av": null,
+     "tf": 5.91422
+    },
+    {
+     "label": "9p\u21921s / 9p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 4.83,
+     "e": 0.41,
+     "ref": 5.90253,
+     "av": null,
+     "tf": 5.90253
+    },
+    {
+     "label": "10p\u21921s / 10p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 8.47,
+     "e": 1.55,
+     "ref": 5.89536,
+     "av": null,
+     "tf": 5.89536
+    },
+    {
+     "label": "11p\u21921s / 11p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 4.15,
+     "e": 0.43,
+     "ref": 5.89101,
+     "av": null,
+     "tf": 5.89101
+    },
+    {
+     "label": "13p\u21921s / 13p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 3.22,
+     "e": 0.63,
+     "ref": 5.88713,
+     "av": null,
+     "tf": 5.88713
+    },
+    {
+     "label": "14p\u21921s / 14p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 4.0,
+     "e": 0.84,
+     "ref": 5.88659,
+     "av": null,
+     "tf": 5.88659
+    },
+    {
+     "label": "15p\u21921s / 15p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 5.0,
+     "e": 2.02,
+     "ref": 5.8866,
+     "av": null,
+     "tf": 5.8866
+    },
+    {
+     "label": "16p\u21921s / 16p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 3.0,
+     "e": 1.55,
+     "ref": 5.88698,
+     "av": null,
+     "tf": 5.88698
+    },
+    {
+     "label": "17p\u21921s / 17p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 4.2,
+     "e": 2.79,
+     "ref": 5.88761,
+     "av": null,
+     "tf": 5.88761
+    },
+    {
+     "label": "18p\u21921s / 18p\u21922s",
+     "group": "np\u21921s / np\u21922s",
+     "Z": 26,
+     "m": 2.89,
+     "e": 1.17,
+     "ref": 5.88844,
+     "av": null,
+     "tf": 5.88844
+    }
+   ],
+   "targets": [
+    "Fe"
+   ]
+  },
+  {
+   "id": "tl",
+   "source": "backe72",
+   "title": "Muonic Tl: 40 line groups",
+   "Z": 81,
+   "A": 205,
+   "unit": "relative intensity (Akylas' units)",
+   "note": null,
+   "via": "Akylas 1978, Table 4.3",
+   "published_label": "Akylas 1978 best-fit parameters",
+   "fit_k": 1,
+   "norm": false,
+   "stats": {
+    "refit": {
+     "chi2": 54.63,
+     "N": 40,
+     "nu": 39,
+     "chi2_nu": 1.4,
+     "p": 0.0494
+    },
+    "av_published": {
+     "chi2": 47.67,
+     "N": 40,
+     "nu": 39,
+     "chi2_nu": 1.22,
+     "p": 0.161
+    },
+    "tfit": {
+     "chi2": 54.89,
+     "N": 40,
+     "nu": 38.0,
+     "chi2_nu": 1.44,
+     "p": 0.0374
+    }
+   },
+   "published_params": {
+    "n0": 18,
+    "ldist": [
+     "modstat",
+     [
+      0.044
+     ]
+    ],
+    "shells": [
+     "1s",
+     "2s",
+     "2p",
+     "3s",
+     "3p",
+     "3d"
+    ],
+    "zstar": {
+     "1s": 80.0653846153846,
+     "2s": 70.09615384615384,
+     "2p": 71.65384615384616,
+     "3s": 46.73076923076923,
+     "3p": 61.684615384615384,
+     "3d": 49.84615384615385
+    },
+    "lmode": "full",
+    "pop": {},
+    "gammaK": 1.0,
+    "Lrad": 2,
+    "Laug": 2,
+    "penetration": true,
+    "pen_mode": "av",
+    "pen_ycut": 1.0
+   },
+   "refit_params": {
+    "ldist": [
+     "modstat",
+     [
+      0.010448
+     ]
+    ],
+    "gammaK": 1.0
+   },
+   "published_chi2_printed": [
+    47.66,
+    40
+   ],
+   "rows": [
+    {
+     "label": "n=7->6 + n=11->8",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 45.5,
+     "e": 7.0,
+     "ref": 50.49527,
+     "av": 50.93,
+     "tf": 50.05952
+    },
+    {
+     "label": "n=9->7",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 8.0,
+     "e": 1.2,
+     "ref": 8.57131,
+     "av": 8.66,
+     "tf": 8.52161
+    },
+    {
+     "label": "n=12->8",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.3,
+     "e": 0.2,
+     "ref": 1.59556,
+     "av": 1.59,
+     "tf": 1.57431
+    },
+    {
+     "label": "n=13->8",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.95,
+     "e": 0.15,
+     "ref": 0.87542,
+     "av": 0.87,
+     "tf": 0.85353
+    },
+    {
+     "label": "n=10->7",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 3.7,
+     "e": 0.3,
+     "ref": 3.22159,
+     "av": 3.27,
+     "tf": 3.21168
+    },
+    {
+     "label": "n=8->6 + n=11->7",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 9.0,
+     "e": 1.4,
+     "ref": 9.56197,
+     "av": 9.65,
+     "tf": 9.51889
+    },
+    {
+     "label": "n=6->5",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 60.0,
+     "e": 8.0,
+     "ref": 57.41458,
+     "av": 58.04,
+     "tf": 57.33112
+    },
+    {
+     "label": "n=12->7",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.9,
+     "e": 0.15,
+     "ref": 1.00526,
+     "av": 1.02,
+     "tf": 1.00253
+    },
+    {
+     "label": "n=13->7",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.7,
+     "e": 0.09,
+     "ref": 0.625,
+     "av": 0.63,
+     "tf": 0.61572
+    },
+    {
+     "label": "n=9->6",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 3.15,
+     "e": 0.34,
+     "ref": 3.13104,
+     "av": 3.17,
+     "tf": 3.11929
+    },
+    {
+     "label": "n=10->6",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.9,
+     "e": 0.3,
+     "ref": 1.52791,
+     "av": 1.56,
+     "tf": 1.5314
+    },
+    {
+     "label": "n=11->6",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.0,
+     "e": 0.1,
+     "ref": 0.96163,
+     "av": 0.99,
+     "tf": 0.96887
+    },
+    {
+     "label": "n=7->5",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 10.4,
+     "e": 0.9,
+     "ref": 9.23378,
+     "av": 9.31,
+     "tf": 9.16296
+    },
+    {
+     "label": "n=12->6",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.57,
+     "e": 0.16,
+     "ref": 0.63517,
+     "av": 0.66,
+     "tf": 0.64085
+    },
+    {
+     "label": "5g7/2->4f7/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.62,
+     "e": 0.26,
+     "ref": 1.00023,
+     "av": 1.02,
+     "tf": 0.99889
+    },
+    {
+     "label": "5g9/2->4f7/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 36.6,
+     "e": 5.7,
+     "ref": 35.00809,
+     "av": 35.62,
+     "tf": 34.96108
+    },
+    {
+     "label": "5g7/2->4f5/2 + 5f7/2->4d5/2 + 5f5/2->4d5/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 30.2,
+     "e": 4.5,
+     "ref": 29.1438,
+     "av": 29.54,
+     "tf": 29.10634
+    },
+    {
+     "label": "5f5/2->4d3/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.17,
+     "e": 0.26,
+     "ref": 1.42504,
+     "av": 1.38,
+     "tf": 1.42424
+    },
+    {
+     "label": "n=8->5",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 2.8,
+     "e": 0.3,
+     "ref": 2.61752,
+     "av": 2.63,
+     "tf": 2.61005
+    },
+    {
+     "label": "n=9->5",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 2.6,
+     "e": 0.7,
+     "ref": 1.29768,
+     "av": 1.31,
+     "tf": 1.29854
+    },
+    {
+     "label": "9f7/2->5d5/2 + 9g7/2->5f5/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.5,
+     "e": 0.5,
+     "ref": 0.17782,
+     "av": 0.18,
+     "tf": 0.17891
+    },
+    {
+     "label": "6g9/2->4f7/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 3.9,
+     "e": 0.8,
+     "ref": 3.93364,
+     "av": 4.0,
+     "tf": 3.92559
+    },
+    {
+     "label": "6g7/2->4f5/2 + 6f7/2->4d5/2 + 6f5/2->4d3/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 3.8,
+     "e": 0.8,
+     "ref": 3.87715,
+     "av": 3.91,
+     "tf": 3.8743
+    },
+    {
+     "label": "7g9/2->4f7/2 + 7g7/2->4f7/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.2,
+     "e": 0.3,
+     "ref": 1.08014,
+     "av": 1.09,
+     "tf": 1.07765
+    },
+    {
+     "label": "7g7/2->4f5/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.3,
+     "e": 0.3,
+     "ref": 0.81011,
+     "av": 0.82,
+     "tf": 0.80824
+    },
+    {
+     "label": "4d5/2->3p3/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.0,
+     "e": 0.3,
+     "ref": 0.90614,
+     "av": 0.87,
+     "tf": 0.90806
+    },
+    {
+     "label": "4d3/2->3p1/2 + 4d3/2->3p3/2 + 4f5/2->3d5/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 2.5,
+     "e": 0.5,
+     "ref": 2.71685,
+     "av": 2.72,
+     "tf": 2.71599
+    },
+    {
+     "label": "4f7/2->3d5/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 38.7,
+     "e": 7.8,
+     "ref": 42.25506,
+     "av": 42.71,
+     "tf": 42.21241
+    },
+    {
+     "label": "4f5/2->3d3/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 29.2,
+     "e": 6.0,
+     "ref": 29.57854,
+     "av": 29.9,
+     "tf": 29.54868
+    },
+    {
+     "label": "2s-2p1/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.55,
+     "e": 0.22,
+     "ref": 0.86745,
+     "av": 0.78,
+     "tf": 0.87186
+    },
+    {
+     "label": "5g9/2->3d5/2 (E2)",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.8,
+     "e": 0.2,
+     "ref": 0.68465,
+     "av": 0.64,
+     "tf": 0.68373
+    },
+    {
+     "label": "5f7/2->3d5/2 + 5f5/2->3d5/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 3.8,
+     "e": 0.8,
+     "ref": 3.63353,
+     "av": 3.64,
+     "tf": 3.63149
+    },
+    {
+     "label": "5f5/2->3d3/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 2.1,
+     "e": 0.4,
+     "ref": 2.42235,
+     "av": 2.42,
+     "tf": 2.421
+    },
+    {
+     "label": "5g7/2->3d3/2 (E2)",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.4,
+     "e": 0.1,
+     "ref": 0.49295,
+     "av": 0.46,
+     "tf": 0.49228
+    },
+    {
+     "label": "3p1/2->2s1/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.71,
+     "e": 0.18,
+     "ref": 0.14821,
+     "av": 0.44,
+     "tf": 0.1488
+    },
+    {
+     "label": "3p3/2->2s1/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.54,
+     "e": 0.19,
+     "ref": 0.29642,
+     "av": 0.88,
+     "tf": 0.29759
+    },
+    {
+     "label": "4d3/2->2p3/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.3,
+     "e": 0.2,
+     "ref": 0.29794,
+     "av": 0.28,
+     "tf": 0.29857
+    },
+    {
+     "label": "4f5/2->2p3/2 (E2) + 4d5/2->2p3/2",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.5,
+     "e": 0.6,
+     "ref": 2.85762,
+     "av": 2.77,
+     "tf": 2.86312
+    },
+    {
+     "label": "4f7/2->2p3/2 (E2)",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 1.1,
+     "e": 0.3,
+     "ref": 1.05701,
+     "av": 1.26,
+     "tf": 1.05595
+    },
+    {
+     "label": "4f5/2->2p1/2 (E2)",
+     "group": "Tl lines",
+     "Z": 81,
+     "m": 0.3,
+     "e": 0.2,
+     "ref": 0.61659,
+     "av": 0.73,
+     "tf": 0.61597
+    }
+   ],
+   "targets": [
+    "Tl"
+   ]
+  },
+  {
+   "id": "ka_solid",
+   "source": "giffon81",
+   "title": "2p\u21921s yield per muon, solids",
+   "Z": null,
+   "A": null,
+   "unit": "% per muon",
+   "note": "Each point is a different element; B (Z = 5) omitted.",
+   "via": "Measday 2001, Table 3.6",
+   "published_label": null,
+   "fit_k": null,
+   "norm": false,
+   "stats": {
+    "tfit": {
+     "chi2": 2.44,
+     "N": 7,
+     "nu": 0.97,
+     "chi2_nu": 2.51,
+     "p": 0.114
+    }
+   },
+   "rows": [
+    {
+     "label": "C 2p\u21921s",
+     "group": "solids",
+     "Z": 6,
+     "m": 68.4,
+     "e": 0.7,
+     "ref": null,
+     "av": null,
+     "tf": 68.39641
+    },
+    {
+     "label": "N (melamine) 2p\u21921s",
+     "group": "solids",
+     "Z": 7,
+     "m": 57.8,
+     "e": 1.0,
+     "ref": null,
+     "av": null,
+     "tf": 57.80303
+    },
+    {
+     "label": "O (solid compound) 2p\u21921s",
+     "group": "solids",
+     "Z": 8,
+     "m": 57.3,
+     "e": 0.5,
+     "ref": null,
+     "av": null,
+     "tf": 57.30089
+    },
+    {
+     "label": "Ti 2p\u21921s",
+     "group": "solids",
+     "Z": 22,
+     "m": 75.0,
+     "e": 1.0,
+     "ref": null,
+     "av": null,
+     "tf": 75.0069
+    },
+    {
+     "label": "Fe 2p\u21921s",
+     "group": "solids",
+     "Z": 26,
+     "m": 71.6,
+     "e": 0.7,
+     "ref": null,
+     "av": null,
+     "tf": 72.69447
+    },
+    {
+     "label": "Cu 2p\u21921s",
+     "group": "solids",
+     "Z": 29,
+     "m": 78.0,
+     "e": 1.0,
+     "ref": null,
+     "av": null,
+     "tf": 77.99897
+    },
+    {
+     "label": "Nb 2p\u21921s",
+     "group": "solids",
+     "Z": 41,
+     "m": 84.7,
+     "e": 0.9,
+     "ref": null,
+     "av": null,
+     "tf": 84.70061
+    }
+   ],
+   "targets": [
+    "C",
+    "Cu",
+    "Fe",
+    "N_mel",
+    "Nb",
+    "O_cmp",
+    "Ti"
+   ]
+  },
+  {
+   "id": "ka_gas",
+   "source": "hauser98",
+   "title": "2p\u21921s yield per muon, gases",
+   "Z": null,
+   "A": null,
+   "unit": "% per muon",
+   "note": "The model is the AV cascade of one muonic atom with the electrons of the neutral Z\u22121 atom and the recommended (condensed-matter) electron settings; molecular structure and the absence of refilling in a dilute gas are not modelled.",
+   "via": "Measday 2001, Table 3.6",
+   "published_label": null,
+   "fit_k": null,
+   "norm": false,
+   "stats": {
+    "tfit": {
+     "chi2": 7.96,
+     "N": 3,
+     "nu": 3.0,
+     "chi2_nu": 2.65,
+     "p": 0.0468
+    }
+   },
+   "rows": [
+    {
+     "label": "N\u2082 2p\u21921s",
+     "group": "gases",
+     "Z": 7,
+     "m": 92.7,
+     "e": 0.8,
+     "ref": null,
+     "av": null,
+     "tf": 91.54398
+    },
+    {
+     "label": "O\u2082 2p\u21921s",
+     "group": "gases",
+     "Z": 8,
+     "m": 88.8,
+     "e": 1.0,
+     "ref": null,
+     "av": null,
+     "tf": 90.98233
+    },
+    {
+     "label": "Ne 2p\u21921s",
+     "group": "gases",
+     "Z": 10,
+     "m": 93.8,
+     "e": 1.0,
+     "ref": null,
+     "av": null,
+     "tf": 94.85267
+    }
+   ],
+   "targets": [
+    "N2_gas",
+    "Ne_gas",
+    "O2_gas"
+   ]
+  },
+  {
+   "id": "ar_liq",
+   "source": "knight83",
+   "title": "Liquid Ar: Lyman and Balmer relative to 2p\u21921s",
+   "Z": 18,
+   "A": 40,
+   "unit": "\u00d7 10\u207b\u00b3 of 2p\u21921s",
+   "note": "Table I. The 7p and 8p ratios may contain unaccounted background (authors).",
+   "via": null,
+   "published_label": null,
+   "fit_k": null,
+   "norm": false,
+   "stats": {
+    "tfit": {
+     "chi2": 136.25,
+     "N": 11,
+     "nu": 9.0,
+     "chi2_nu": 15.14,
+     "p": 6.13e-25
+    }
+   },
+   "rows": [
+    {
+     "label": "3p\u21921s / 2p\u21921s",
+     "group": "Lyman / K\u03b1",
+     "Z": 18,
+     "m": 73.7,
+     "e": 1.5,
+     "ref": null,
+     "av": null,
+     "tf": 65.64765
+    },
+    {
+     "label": "4p\u21921s / 2p\u21921s",
+     "group": "Lyman / K\u03b1",
+     "Z": 18,
+     "m": 26.4,
+     "e": 1.1,
+     "ref": null,
+     "av": null,
+     "tf": 24.3502
+    },
+    {
+     "label": "5p\u21921s / 2p\u21921s",
+     "group": "Lyman / K\u03b1",
+     "Z": 18,
+     "m": 22.6,
+     "e": 1.0,
+     "ref": null,
+     "av": null,
+     "tf": 20.47562
+    },
+    {
+     "label": "6p\u21921s / 2p\u21921s",
+     "group": "Lyman / K\u03b1",
+     "Z": 18,
+     "m": 15.0,
+     "e": 1.0,
+     "ref": null,
+     "av": null,
+     "tf": 15.82661
+    },
+    {
+     "label": "7p\u21921s / 2p\u21921s",
+     "group": "Lyman / K\u03b1",
+     "Z": 18,
+     "m": 11.1,
+     "e": 1.0,
+     "ref": null,
+     "av": null,
+     "tf": 9.12867
+    },
+    {
+     "label": "8p\u21921s / 2p\u21921s",
+     "group": "Lyman / K\u03b1",
+     "Z": 18,
+     "m": 4.6,
+     "e": 1.0,
+     "ref": null,
+     "av": null,
+     "tf": 4.11148
+    },
+    {
+     "label": "3\u21922 / 2p\u21921s",
+     "group": "Balmer / K\u03b1",
+     "Z": 18,
+     "m": 722,
+     "e": 30,
+     "ref": null,
+     "av": null,
+     "tf": 793.11035
+    },
+    {
+     "label": "4\u21922 / 2p\u21921s",
+     "group": "Balmer / K\u03b1",
+     "Z": 18,
+     "m": 101,
+     "e": 5,
+     "ref": null,
+     "av": null,
+     "tf": 111.70549
+    },
+    {
+     "label": "5\u21922 / 2p\u21921s",
+     "group": "Balmer / K\u03b1",
+     "Z": 18,
+     "m": 32.7,
+     "e": 2.0,
+     "ref": null,
+     "av": null,
+     "tf": 49.56418
+    },
+    {
+     "label": "6\u21922 / 2p\u21921s",
+     "group": "Balmer / K\u03b1",
+     "Z": 18,
+     "m": 19.6,
+     "e": 2.0,
+     "ref": null,
+     "av": null,
+     "tf": 23.15547
+    },
+    {
+     "label": "7\u21922 / 2p\u21921s",
+     "group": "Balmer / K\u03b1",
+     "Z": 18,
+     "m": 7.0,
+     "e": 0.7,
+     "ref": null,
+     "av": null,
+     "tf": 9.23264
+    }
+   ],
+   "targets": [
+    "Ar_liq"
+   ]
+  },
+  {
+   "id": "n2_liq",
+   "source": "knight83",
+   "title": "Liquid N\u2082: Lyman relative to 2p\u21921s",
+   "Z": 7,
+   "A": 14,
+   "unit": "\u00d7 10\u207b\u00b3 of 2p\u21921s",
+   "note": "Table III.",
+   "via": null,
+   "published_label": null,
+   "fit_k": null,
+   "norm": false,
+   "stats": {
+    "tfit": {
+     "chi2": 1.04,
+     "N": 3,
+     "nu": 1.0,
+     "chi2_nu": 1.04,
+     "p": 0.308
+    }
+   },
+   "rows": [
+    {
+     "label": "3p\u21921s / 2p\u21921s",
+     "group": "Lyman / K\u03b1",
+     "Z": 7,
+     "m": 202,
+     "e": 5,
+     "ref": null,
+     "av": null,
+     "tf": 201.22791
+    },
+    {
+     "label": "4p\u21921s / 2p\u21921s",
+     "group": "Lyman / K\u03b1",
+     "Z": 7,
+     "m": 109,
+     "e": 5,
+     "ref": null,
+     "av": null,
+     "tf": 112.30675
+    },
+    {
+     "label": "5p\u21921s / 2p\u21921s",
+     "group": "Lyman / K\u03b1",
+     "Z": 7,
+     "m": 38,
+     "e": 3,
+     "ref": null,
+     "av": null,
+     "tf": 35.72169
+    }
+   ],
+   "targets": [
+    "N2_liq"
+   ]
+  },
+  {
+   "id": "gas_kn",
+   "source": "knight83",
+   "title": "Gaseous N\u2082 and O\u2082: Lyman relative to 2p\u21921s",
+   "Z": null,
+   "A": null,
+   "unit": "\u00d7 10\u207b\u00b3 of 2p\u21921s",
+   "note": "Tables III\u2013IV. The model has no pressure dependence. The model is the AV cascade of one muonic atom with the electrons of the neutral Z\u22121 atom and the recommended (condensed-matter) electron settings; molecular structure and the absence of refilling in a dilute gas are not modelled.",
+   "via": null,
+   "published_label": null,
+   "fit_k": null,
+   "norm": false,
+   "stats": {
+    "tfit": {
+     "chi2": 129.51,
+     "N": 15,
+     "nu": 7.0,
+     "chi2_nu": 18.5,
+     "p": 7.96e-25
+    }
+   },
+   "rows": [
+    {
+     "label": "3p\u21921s / 2p\u21921s",
+     "group": "N\u2082 0.77 atm",
+     "Z": 7,
+     "m": 47.9,
+     "e": 1.3,
+     "ref": null,
+     "av": null,
+     "tf": 48.27871
+    },
+    {
+     "label": "4p\u21921s / 2p\u21921s",
+     "group": "N\u2082 0.77 atm",
+     "Z": 7,
+     "m": 27.1,
+     "e": 6.0,
+     "ref": null,
+     "av": null,
+     "tf": 17.22158
+    },
+    {
+     "label": "5p\u21921s / 2p\u21921s",
+     "group": "N\u2082 0.77 atm",
+     "Z": 7,
+     "m": 19.1,
+     "e": 6.0,
+     "ref": null,
+     "av": null,
+     "tf": 4.29211
+    },
+    {
+     "label": "3p\u21921s / 2p\u21921s",
+     "group": "N\u2082 5 atm",
+     "Z": 7,
+     "m": 64.2,
+     "e": 3.6,
+     "ref": null,
+     "av": null,
+     "tf": 66.68453
+    },
+    {
+     "label": "4p\u21921s / 2p\u21921s",
+     "group": "N\u2082 5 atm",
+     "Z": 7,
+     "m": 33.2,
+     "e": 5.4,
+     "ref": null,
+     "av": null,
+     "tf": 28.05115
+    },
+    {
+     "label": "5p\u21921s / 2p\u21921s",
+     "group": "N\u2082 5 atm",
+     "Z": 7,
+     "m": 19.3,
+     "e": 5.8,
+     "ref": null,
+     "av": null,
+     "tf": 7.54666
+    },
+    {
+     "label": "6p\u21921s / 2p\u21921s",
+     "group": "N\u2082 5 atm",
+     "Z": 7,
+     "m": 16.2,
+     "e": 6.4,
+     "ref": null,
+     "av": null,
+     "tf": 1.67648
+    },
+    {
+     "label": "3p\u21921s / 2p\u21921s",
+     "group": "N\u2082 20 atm",
+     "Z": 7,
+     "m": 101.7,
+     "e": 3.0,
+     "ref": null,
+     "av": null,
+     "tf": 104.476
+    },
+    {
+     "label": "4p\u21921s / 2p\u21921s",
+     "group": "N\u2082 20 atm",
+     "Z": 7,
+     "m": 51.8,
+     "e": 3.1,
+     "ref": null,
+     "av": null,
+     "tf": 52.74483
+    },
+    {
+     "label": "5p\u21921s / 2p\u21921s",
+     "group": "N\u2082 20 atm",
+     "Z": 7,
+     "m": 27.2,
+     "e": 2.8,
+     "ref": null,
+     "av": null,
+     "tf": 15.62984
+    },
+    {
+     "label": "6p\u21921s / 2p\u21921s",
+     "group": "N\u2082 20 atm",
+     "Z": 7,
+     "m": 16.5,
+     "e": 5.0,
+     "ref": null,
+     "av": null,
+     "tf": 3.74735
+    },
+    {
+     "label": "3p\u21921s / 2p\u21921s",
+     "group": "O\u2082 20 atm",
+     "Z": 8,
+     "m": 83.2,
+     "e": 10.2,
+     "ref": null,
+     "av": null,
+     "tf": 77.12132
+    },
+    {
+     "label": "4p\u21921s / 2p\u21921s",
+     "group": "O\u2082 20 atm",
+     "Z": 8,
+     "m": 40.7,
+     "e": 2.2,
+     "ref": null,
+     "av": null,
+     "tf": 47.37243
+    },
+    {
+     "label": "5p\u21921s / 2p\u21921s",
+     "group": "O\u2082 20 atm",
+     "Z": 8,
+     "m": 26.8,
+     "e": 2.0,
+     "ref": null,
+     "av": null,
+     "tf": 18.69172
+    },
+    {
+     "label": "6p\u21921s / 2p\u21921s",
+     "group": "O\u2082 20 atm",
+     "Z": 8,
+     "m": 26.1,
+     "e": 2.7,
+     "ref": null,
+     "av": null,
+     "tf": 5.28026
+    }
+   ],
+   "targets": [
+    "N2_077",
+    "N2_20",
+    "N2_5",
+    "O2_20"
+   ]
+  },
+  {
+   "id": "kirch_N\u2082",
+   "source": "kirch99",
+   "title": "N\u2082 gas: absolute yields",
+   "Z": 7,
+   "A": 14,
+   "unit": "per muon",
+   "note": "Tables I\u2013II. The model is the AV cascade of one muonic atom with the electrons of the neutral Z\u22121 atom and the recommended (condensed-matter) electron settings; molecular structure and the absence of refilling in a dilute gas are not modelled.",
+   "via": null,
+   "published_label": null,
+   "fit_k": null,
+   "norm": false,
+   "stats": {
+    "tfit": {
+     "chi2": 1860.63,
+     "N": 18,
+     "nu": 16.0,
+     "chi2_nu": 116.29,
+     "p": 0.0
+    }
+   },
+   "rows": [
+    {
+     "label": "6\u21925",
+     "group": "\u2192 n = 5",
+     "Z": 7,
+     "m": 0.621,
+     "e": 0.056,
+     "ref": null,
+     "av": null,
+     "tf": 0.00427
+    },
+    {
+     "label": "7\u21925",
+     "group": "\u2192 n = 5",
+     "Z": 7,
+     "m": 0.09,
+     "e": 0.012,
+     "ref": null,
+     "av": null,
+     "tf": 0.00018
+    },
+    {
+     "label": "5\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 7,
+     "m": 0.708,
+     "e": 0.035,
+     "ref": null,
+     "av": null,
+     "tf": 0.01738
+    },
+    {
+     "label": "6\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 7,
+     "m": 0.069,
+     "e": 0.01,
+     "ref": null,
+     "av": null,
+     "tf": 0.00064
+    },
+    {
+     "label": "7\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 7,
+     "m": 0.038,
+     "e": 0.007,
+     "ref": null,
+     "av": null,
+     "tf": 9e-05
+    },
+    {
+     "label": "4\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 7,
+     "m": 0.766,
+     "e": 0.025,
+     "ref": null,
+     "av": null,
+     "tf": 0.11678
+    },
+    {
+     "label": "5\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 7,
+     "m": 0.044,
+     "e": 0.008,
+     "ref": null,
+     "av": null,
+     "tf": 0.00333
+    },
+    {
+     "label": "6\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 7,
+     "m": 0.019,
+     "e": 0.006,
+     "ref": null,
+     "av": null,
+     "tf": 0.00036
+    },
+    {
+     "label": "7\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 7,
+     "m": 0.02,
+     "e": 0.006,
+     "ref": null,
+     "av": null,
+     "tf": 7e-05
+    },
+    {
+     "label": "8\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 7,
+     "m": 0.009,
+     "e": 0.004,
+     "ref": null,
+     "av": null,
+     "tf": 2e-05
+    },
+    {
+     "label": "3\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 7,
+     "m": 0.834,
+     "e": 0.009,
+     "ref": null,
+     "av": null,
+     "tf": 0.69647
+    },
+    {
+     "label": "4\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 7,
+     "m": 0.037,
+     "e": 0.001,
+     "ref": null,
+     "av": null,
+     "tf": 0.02648
+    },
+    {
+     "label": "5\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 7,
+     "m": 0.012,
+     "e": 0.001,
+     "ref": null,
+     "av": null,
+     "tf": 0.00228
+    },
+    {
+     "label": "6\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 7,
+     "m": 0.003,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.00033
+    },
+    {
+     "label": "2p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 7,
+     "m": 0.927,
+     "e": 0.008,
+     "ref": null,
+     "av": null,
+     "tf": 0.91544
+    },
+    {
+     "label": "3p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 7,
+     "m": 0.027,
+     "e": 0.007,
+     "ref": null,
+     "av": null,
+     "tf": 0.06523
+    },
+    {
+     "label": "4p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 7,
+     "m": 0.012,
+     "e": 0.001,
+     "ref": null,
+     "av": null,
+     "tf": 0.01488
+    },
+    {
+     "label": "5p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 7,
+     "m": 0.006,
+     "e": 0.001,
+     "ref": null,
+     "av": null,
+     "tf": 0.00263
+    }
+   ],
+   "targets": [
+    "N2_gas"
+   ]
+  },
+  {
+   "id": "kirch_O\u2082",
+   "source": "kirch99",
+   "title": "O\u2082 gas: absolute yields",
+   "Z": 8,
+   "A": 16,
+   "unit": "per muon",
+   "note": "Tables I\u2013II. The model is the AV cascade of one muonic atom with the electrons of the neutral Z\u22121 atom and the recommended (condensed-matter) electron settings; molecular structure and the absence of refilling in a dilute gas are not modelled.",
+   "via": null,
+   "published_label": null,
+   "fit_k": null,
+   "norm": false,
+   "stats": {
+    "tfit": {
+     "chi2": 1316.96,
+     "N": 18,
+     "nu": 16.0,
+     "chi2_nu": 82.31,
+     "p": 1.14e-270
+    }
+   },
+   "rows": [
+    {
+     "label": "6\u21925",
+     "group": "\u2192 n = 5",
+     "Z": 8,
+     "m": 0.654,
+     "e": 0.05,
+     "ref": null,
+     "av": null,
+     "tf": 0.00759
+    },
+    {
+     "label": "7\u21925",
+     "group": "\u2192 n = 5",
+     "Z": 8,
+     "m": 0.08,
+     "e": 0.011,
+     "ref": null,
+     "av": null,
+     "tf": 0.00031
+    },
+    {
+     "label": "5\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 8,
+     "m": 0.661,
+     "e": 0.033,
+     "ref": null,
+     "av": null,
+     "tf": 0.0298
+    },
+    {
+     "label": "6\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 8,
+     "m": 0.079,
+     "e": 0.009,
+     "ref": null,
+     "av": null,
+     "tf": 0.00107
+    },
+    {
+     "label": "7\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 8,
+     "m": 0.05,
+     "e": 0.007,
+     "ref": null,
+     "av": null,
+     "tf": 0.00028
+    },
+    {
+     "label": "4\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 8,
+     "m": 0.74,
+     "e": 0.025,
+     "ref": null,
+     "av": null,
+     "tf": 0.18293
+    },
+    {
+     "label": "5\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 8,
+     "m": 0.044,
+     "e": 0.007,
+     "ref": null,
+     "av": null,
+     "tf": 0.00514
+    },
+    {
+     "label": "6\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 8,
+     "m": 0.024,
+     "e": 0.007,
+     "ref": null,
+     "av": null,
+     "tf": 0.00109
+    },
+    {
+     "label": "7\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 8,
+     "m": 0.024,
+     "e": 0.007,
+     "ref": null,
+     "av": null,
+     "tf": 0.00031
+    },
+    {
+     "label": "8\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 8,
+     "m": 0.008,
+     "e": 0.005,
+     "ref": null,
+     "av": null,
+     "tf": 0.0001
+    },
+    {
+     "label": "3\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 8,
+     "m": 0.801,
+     "e": 0.024,
+     "ref": null,
+     "av": null,
+     "tf": 0.75833
+    },
+    {
+     "label": "4\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 8,
+     "m": 0.029,
+     "e": 0.021,
+     "ref": null,
+     "av": null,
+     "tf": 0.02995
+    },
+    {
+     "label": "5\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 8,
+     "m": 0.017,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.00613
+    },
+    {
+     "label": "6\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 8,
+     "m": 0.012,
+     "e": 0.003,
+     "ref": null,
+     "av": null,
+     "tf": 0.00148
+    },
+    {
+     "label": "2p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 8,
+     "m": 0.888,
+     "e": 0.01,
+     "ref": null,
+     "av": null,
+     "tf": 0.90982
+    },
+    {
+     "label": "3p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 8,
+     "m": 0.04,
+     "e": 0.007,
+     "ref": null,
+     "av": null,
+     "tf": 0.04916
+    },
+    {
+     "label": "4p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 8,
+     "m": 0.022,
+     "e": 0.003,
+     "ref": null,
+     "av": null,
+     "tf": 0.02644
+    },
+    {
+     "label": "5p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 8,
+     "m": 0.011,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.00976
+    }
+   ],
+   "targets": [
+    "O2_gas"
+   ]
+  },
+  {
+   "id": "kirch_Ne",
+   "source": "kirch99",
+   "title": "Ne gas: absolute yields",
+   "Z": 10,
+   "A": 20,
+   "unit": "per muon",
+   "note": "Tables I\u2013II. The model is the AV cascade of one muonic atom with the electrons of the neutral Z\u22121 atom and the recommended (condensed-matter) electron settings; molecular structure and the absence of refilling in a dilute gas are not modelled.",
+   "via": null,
+   "published_label": null,
+   "fit_k": null,
+   "norm": false,
+   "stats": {
+    "tfit": {
+     "chi2": 1221.1,
+     "N": 18,
+     "nu": 16.0,
+     "chi2_nu": 76.32,
+     "p": 4.41e-250
+    }
+   },
+   "rows": [
+    {
+     "label": "6\u21925",
+     "group": "\u2192 n = 5",
+     "Z": 10,
+     "m": 0.689,
+     "e": 0.044,
+     "ref": null,
+     "av": null,
+     "tf": 0.01889
+    },
+    {
+     "label": "7\u21925",
+     "group": "\u2192 n = 5",
+     "Z": 10,
+     "m": 0.044,
+     "e": 0.008,
+     "ref": null,
+     "av": null,
+     "tf": 0.0005
+    },
+    {
+     "label": "5\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 10,
+     "m": 0.775,
+     "e": 0.03,
+     "ref": null,
+     "av": null,
+     "tf": 0.07174
+    },
+    {
+     "label": "6\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 10,
+     "m": 0.042,
+     "e": 0.004,
+     "ref": null,
+     "av": null,
+     "tf": 0.00168
+    },
+    {
+     "label": "7\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 10,
+     "m": 0.022,
+     "e": 0.006,
+     "ref": null,
+     "av": null,
+     "tf": 0.00041
+    },
+    {
+     "label": "4\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 10,
+     "m": 0.82,
+     "e": 0.03,
+     "ref": null,
+     "av": null,
+     "tf": 0.3636
+    },
+    {
+     "label": "5\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 10,
+     "m": 0.031,
+     "e": 0.007,
+     "ref": null,
+     "av": null,
+     "tf": 0.00728
+    },
+    {
+     "label": "6\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 10,
+     "m": 0.019,
+     "e": 0.005,
+     "ref": null,
+     "av": null,
+     "tf": 0.0015
+    },
+    {
+     "label": "7\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 10,
+     "m": 0.011,
+     "e": 0.003,
+     "ref": null,
+     "av": null,
+     "tf": 0.00043
+    },
+    {
+     "label": "8\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 10,
+     "m": 0.003,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.00013
+    },
+    {
+     "label": "3\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 10,
+     "m": 0.872,
+     "e": 0.013,
+     "ref": null,
+     "av": null,
+     "tf": 0.8633
+    },
+    {
+     "label": "4\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 10,
+     "m": 0.028,
+     "e": 0.005,
+     "ref": null,
+     "av": null,
+     "tf": 0.02812
+    },
+    {
+     "label": "5\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 10,
+     "m": 0.01,
+     "e": 0.004,
+     "ref": null,
+     "av": null,
+     "tf": 0.00668
+    },
+    {
+     "label": "6\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 10,
+     "m": 0.011,
+     "e": 0.004,
+     "ref": null,
+     "av": null,
+     "tf": 0.0018
+    },
+    {
+     "label": "2p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 10,
+     "m": 0.938,
+     "e": 0.004,
+     "ref": null,
+     "av": null,
+     "tf": 0.94853
+    },
+    {
+     "label": "3p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 10,
+     "m": 0.024,
+     "e": 0.003,
+     "ref": null,
+     "av": null,
+     "tf": 0.02572
+    },
+    {
+     "label": "4p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 10,
+     "m": 0.007,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.01376
+    },
+    {
+     "label": "5p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 10,
+     "m": 0.008,
+     "e": 0.001,
+     "ref": null,
+     "av": null,
+     "tf": 0.00713
+    }
+   ],
+   "targets": [
+    "Ne_gas"
+   ]
+  },
+  {
+   "id": "kirch_CH\u2084",
+   "source": "kirch99",
+   "title": "CH\u2084 gas: absolute yields",
+   "Z": 6,
+   "A": 12,
+   "unit": "per muon",
+   "note": "Tables I\u2013II. The model is the AV cascade of one muonic atom with the electrons of the neutral Z\u22121 atom and the recommended (condensed-matter) electron settings; molecular structure and the absence of refilling in a dilute gas are not modelled.",
+   "via": null,
+   "published_label": null,
+   "fit_k": null,
+   "norm": false,
+   "stats": {
+    "tfit": {
+     "chi2": 9846.13,
+     "N": 14,
+     "nu": 12.0,
+     "chi2_nu": 820.51,
+     "p": 0.0
+    }
+   },
+   "rows": [
+    {
+     "label": "5\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 6,
+     "m": 0.501,
+     "e": 0.011,
+     "ref": null,
+     "av": null,
+     "tf": 0.00943
+    },
+    {
+     "label": "6\u21924",
+     "group": "\u2192 n = 4",
+     "Z": 6,
+     "m": 0.07,
+     "e": 0.005,
+     "ref": null,
+     "av": null,
+     "tf": 0.00047
+    },
+    {
+     "label": "4\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 6,
+     "m": 0.571,
+     "e": 0.007,
+     "ref": null,
+     "av": null,
+     "tf": 0.06564
+    },
+    {
+     "label": "5\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 6,
+     "m": 0.066,
+     "e": 0.003,
+     "ref": null,
+     "av": null,
+     "tf": 0.00247
+    },
+    {
+     "label": "6\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 6,
+     "m": 0.042,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.00049
+    },
+    {
+     "label": "7\u21923",
+     "group": "\u2192 n = 3",
+     "Z": 6,
+     "m": 0.033,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.00014
+    },
+    {
+     "label": "3\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 6,
+     "m": 0.665,
+     "e": 0.008,
+     "ref": null,
+     "av": null,
+     "tf": 0.56075
+    },
+    {
+     "label": "4\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 6,
+     "m": 0.065,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.02097
+    },
+    {
+     "label": "5\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 6,
+     "m": 0.029,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.00325
+    },
+    {
+     "label": "6\u21922",
+     "group": "Balmer (\u2192 n = 2)",
+     "Z": 6,
+     "m": 0.026,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.00069
+    },
+    {
+     "label": "2p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 6,
+     "m": 0.842,
+     "e": 0.003,
+     "ref": null,
+     "av": null,
+     "tf": 0.87521
+    },
+    {
+     "label": "3p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 6,
+     "m": 0.061,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.08412
+    },
+    {
+     "label": "4p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 6,
+     "m": 0.02,
+     "e": 0.002,
+     "ref": null,
+     "av": null,
+     "tf": 0.03045
+    },
+    {
+     "label": "5p\u21921s",
+     "group": "Lyman (\u2192 1s)",
+     "Z": 6,
+     "m": 0.012,
+     "e": 0.001,
+     "ref": null,
+     "av": null,
+     "tf": 0.00648
+    }
+   ],
+   "targets": [
+    "CH4_gas"
+   ]
+  }
+ ],
+ "fig4": {
+  "ours": {
+   "av_nopen": {
+    "by_dl": {
+     "-2": 8.85,
+     "-1": 18.92,
+     "0": 25.37,
+     "1": 10.37,
+     "2": 8.57
+    },
+    "E0": 15.7
+   },
+   "av_pen": {
+    "by_dl": {
+     "-2": 1.57,
+     "-1": 13.14,
+     "0": 17.26,
+     "1": 7.34,
+     "2": 1.03
+    },
+    "E0": 15.7
+   },
+   "exact_nopen": {
+    "by_dl": {
+     "-2": 8.85,
+     "-1": 18.92,
+     "0": 27.03,
+     "1": 10.37,
+     "2": 8.57
+    },
+    "E0": 17.35
+   },
+   "exact_pen": {
+    "by_dl": {
+     "-2": 1.45,
+     "-1": 13.22,
+     "0": 18.79,
+     "1": 7.49,
+     "2": 0.93
+    },
+    "E0": 17.35
+   }
+  },
+  "vogel": {
+   "no_pen": {
+    "-2": 8.5,
+    "-1": 18.0,
+    "0": 18.0,
+    "1": 9.5,
+    "2": 8.0
+   },
+   "pen": {
+    "-2": 2.3,
+    "-1": 11.5,
+    "0": 12.0,
+    "1": 5.0,
+    "2": 2.0
+   }
+  }
+ },
+ "table21": [
+  {
+   "L": 1,
+   "subshell": "2s",
+   "l_cont": 1,
+   "ours": 0.03663,
+   "akylas": 0.0367
+  },
+  {
+   "L": 1,
+   "subshell": "2p",
+   "l_cont": null,
+   "ours": 0.1007,
+   "akylas": 0.101
+  },
+  {
+   "L": 1,
+   "subshell": "3s",
+   "l_cont": 1,
+   "ours": 0.005479,
+   "akylas": 0.00548
+  },
+  {
+   "L": 1,
+   "subshell": "3p",
+   "l_cont": null,
+   "ours": 0.017,
+   "akylas": 0.017
+  },
+  {
+   "L": 1,
+   "subshell": "3d",
+   "l_cont": null,
+   "ours": 0.01968,
+   "akylas": 0.0197
+  },
+  {
+   "L": 2,
+   "subshell": "2s",
+   "l_cont": 2,
+   "ours": 0.005079,
+   "akylas": 0.0535
+  },
+  {
+   "L": 2,
+   "subshell": "2p",
+   "l_cont": 1,
+   "ours": 2.634,
+   "akylas": 2.63
+  },
+  {
+   "L": 2,
+   "subshell": "2p",
+   "l_cont": 3,
+   "ours": 0.03736,
+   "akylas": 0.0374
+  },
+  {
+   "L": 2,
+   "subshell": "3s",
+   "l_cont": 2,
+   "ours": 0.0009448,
+   "akylas": 0.000315
+  },
+  {
+   "L": 2,
+   "subshell": "3p",
+   "l_cont": 1,
+   "ours": 0.8771,
+   "akylas": 0.877
+  },
+  {
+   "L": 2,
+   "subshell": "3p",
+   "l_cont": 3,
+   "ours": 0.0001197,
+   "akylas": 0.00012
+  },
+  {
+   "L": 2,
+   "subshell": "3d",
+   "l_cont": 0,
+   "ours": 3.064e-05,
+   "akylas": 1.62e-07
+  },
+  {
+   "L": 2,
+   "subshell": "3d",
+   "l_cont": 2,
+   "ours": 0.02741,
+   "akylas": 0.0274
+  },
+  {
+   "L": 2,
+   "subshell": "3d",
+   "l_cont": 4,
+   "ours": 0.003969,
+   "akylas": 0.00397
+  },
+  {
+   "L": 3,
+   "subshell": "2s",
+   "l_cont": 3,
+   "ours": 0.06694,
+   "akylas": 0.0669
+  },
+  {
+   "L": 3,
+   "subshell": "2p",
+   "l_cont": 2,
+   "ours": 25.83,
+   "akylas": 25.8
+  },
+  {
+   "L": 3,
+   "subshell": "2p",
+   "l_cont": 4,
+   "ours": 0.01811,
+   "akylas": 0.0181
+  },
+  {
+   "L": 3,
+   "subshell": "3s",
+   "l_cont": 3,
+   "ours": 0.001136,
+   "akylas": 0.00114
+  },
+  {
+   "L": 3,
+   "subshell": "3p",
+   "l_cont": 2,
+   "ours": 6.648,
+   "akylas": 6.65
+  },
+  {
+   "L": 3,
+   "subshell": "3p",
+   "l_cont": 4,
+   "ours": 0.000951,
+   "akylas": 8.33e-09
+  },
+  {
+   "L": 3,
+   "subshell": "3d",
+   "l_cont": 1,
+   "ours": 2.926,
+   "akylas": 0.732
+  },
+  {
+   "L": 3,
+   "subshell": "3d",
+   "l_cont": 3,
+   "ours": 0.104,
+   "akylas": 0.026
+  },
+  {
+   "L": 3,
+   "subshell": "3d",
+   "l_cont": 5,
+   "ours": 0.001486,
+   "akylas": 0.00029
+  }
+ ],
+ "param_space": {
+  "targets": [
+   {
+    "key": "C",
+    "label": "C",
+    "Z": 6,
+    "A": 12,
+    "phase": "solid",
+    "env": "graphite",
+    "a": -0.1216,
+    "a_err": 0.0066,
+    "p": 0.1347,
+    "p_err": null,
+    "a_only": true,
+    "p_at_bound": false,
+    "mean_l": 9.069,
+    "chi2": 0.0,
+    "N": 1,
+    "nu": 0,
+    "chi2_nu": null,
+    "pval": null,
+    "datasets": [
+     "ka_solid"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "N_mel",
+    "label": "N",
+    "Z": 7,
+    "A": 14,
+    "phase": "solid",
+    "env": "melamine",
+    "a": -0.202,
+    "a_err": 0.0099,
+    "p": 0.1347,
+    "p_err": null,
+    "a_only": true,
+    "p_at_bound": false,
+    "mean_l": 7.42,
+    "chi2": 0.0,
+    "N": 1,
+    "nu": 0,
+    "chi2_nu": null,
+    "pval": null,
+    "datasets": [
+     "ka_solid"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "O_cmp",
+    "label": "O",
+    "Z": 8,
+    "A": 16,
+    "phase": "solid",
+    "env": "solid compound",
+    "a": -0.2139,
+    "a_err": 0.0048,
+    "p": 0.1302,
+    "p_err": null,
+    "a_only": true,
+    "p_at_bound": false,
+    "mean_l": 7.19,
+    "chi2": 0.0,
+    "N": 1,
+    "nu": 0,
+    "chi2_nu": null,
+    "pval": null,
+    "datasets": [
+     "ka_solid"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "Na",
+    "label": "Na",
+    "Z": 11,
+    "A": 23,
+    "phase": "solid",
+    "env": "Na target (Kaeser)",
+    "a": -0.0118,
+    "a_err": 0.0128,
+    "p": 0.1193,
+    "p_err": 0.0395,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 11.275,
+    "chi2": 9.02,
+    "N": 7,
+    "nu": 4,
+    "chi2_nu": 2.25,
+    "pval": 0.0606,
+    "datasets": [
+     "na"
+    ],
+    "gammaK": 0.24
+   },
+   {
+    "key": "Mg",
+    "label": "Mg",
+    "Z": 12,
+    "A": 24,
+    "phase": "solid",
+    "env": "metal",
+    "a": -0.0348,
+    "a_err": 0.0129,
+    "p": 0.0927,
+    "p_err": 0.0363,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 10.841,
+    "chi2": 43.1,
+    "N": 23,
+    "nu": 21,
+    "chi2_nu": 2.05,
+    "pval": 0.00305,
+    "datasets": [
+     "mg"
+    ],
+    "gammaK": 0.28
+   },
+   {
+    "key": "Al",
+    "label": "Al",
+    "Z": 13,
+    "A": 27,
+    "phase": "solid",
+    "env": "metal",
+    "a": -0.0658,
+    "a_err": 0.0127,
+    "p": 0.0366,
+    "p_err": 0.019,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 10.225,
+    "chi2": 50.56,
+    "N": 22,
+    "nu": 20,
+    "chi2_nu": 2.53,
+    "pval": 0.000184,
+    "datasets": [
+     "al"
+    ],
+    "gammaK": 0.33
+   },
+   {
+    "key": "P",
+    "label": "P",
+    "Z": 15,
+    "A": 31,
+    "phase": "solid",
+    "env": "red phosphorus",
+    "a": -0.0725,
+    "a_err": 0.0162,
+    "p": 0.0719,
+    "p_err": 0.0378,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 10.09,
+    "chi2": 52.81,
+    "N": 13,
+    "nu": 11,
+    "chi2_nu": 4.8,
+    "pval": 1.94e-07,
+    "datasets": [
+     "p"
+    ],
+    "gammaK": 0.43
+   },
+   {
+    "key": "S_Na2S",
+    "label": "S",
+    "Z": 16,
+    "A": 32,
+    "phase": "solid",
+    "env": "Na\u2082S",
+    "a": -0.0567,
+    "a_err": 0.0146,
+    "p": 0.0777,
+    "p_err": 0.0316,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 10.408,
+    "chi2": 16.48,
+    "N": 10,
+    "nu": 7,
+    "chi2_nu": 2.35,
+    "pval": 0.0211,
+    "datasets": [
+     "s"
+    ],
+    "gammaK": 0.47
+   },
+   {
+    "key": "Cl_CaCl2",
+    "label": "Cl",
+    "Z": 17,
+    "A": 35,
+    "phase": "solid",
+    "env": "CaCl\u2082",
+    "a": 0.0129,
+    "a_err": 0.0246,
+    "p": 0.1368,
+    "p_err": 0.063,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 11.718,
+    "chi2": 8.0,
+    "N": 11,
+    "nu": 8,
+    "chi2_nu": 1.0,
+    "pval": 0.433,
+    "datasets": [
+     "cl"
+    ],
+    "gammaK": 0.52
+   },
+   {
+    "key": "Ti",
+    "label": "Ti",
+    "Z": 22,
+    "A": 48,
+    "phase": "solid",
+    "env": "metal",
+    "a": -0.1137,
+    "a_err": 0.0117,
+    "p": 0.4506,
+    "p_err": null,
+    "a_only": true,
+    "p_at_bound": false,
+    "mean_l": 9.233,
+    "chi2": 0.0,
+    "N": 1,
+    "nu": 0,
+    "chi2_nu": null,
+    "pval": null,
+    "datasets": [
+     "ka_solid"
+    ],
+    "gammaK": 0.83
+   },
+   {
+    "key": "Fe",
+    "label": "Fe",
+    "Z": 26,
+    "A": 56,
+    "phase": "solid",
+    "env": "metal",
+    "a": -0.1786,
+    "a_err": 0.0099,
+    "p": 0.6693,
+    "p_err": 0.0856,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 7.887,
+    "chi2": 472.61,
+    "N": 76,
+    "nu": 74,
+    "chi2_nu": 6.39,
+    "pval": 2.09e-59,
+    "datasets": [
+     "fe",
+     "fe_np",
+     "ka_solid"
+    ],
+    "gammaK": 1.11
+   },
+   {
+    "key": "Cu",
+    "label": "Cu",
+    "Z": 29,
+    "A": 63,
+    "phase": "solid",
+    "env": "metal",
+    "a": -0.1362,
+    "a_err": 0.0129,
+    "p": 0.7011,
+    "p_err": null,
+    "a_only": true,
+    "p_at_bound": false,
+    "mean_l": 8.763,
+    "chi2": 0.0,
+    "N": 1,
+    "nu": 0,
+    "chi2_nu": null,
+    "pval": null,
+    "datasets": [
+     "ka_solid"
+    ],
+    "gammaK": 1.39
+   },
+   {
+    "key": "Nb",
+    "label": "Nb",
+    "Z": 41,
+    "A": 93,
+    "phase": "solid",
+    "env": "metal",
+    "a": -0.1174,
+    "a_err": 0.0142,
+    "p": 0.8019,
+    "p_err": null,
+    "a_only": true,
+    "p_at_bound": false,
+    "mean_l": 9.156,
+    "chi2": 0.0,
+    "N": 1,
+    "nu": 0,
+    "chi2_nu": null,
+    "pval": null,
+    "datasets": [
+     "ka_solid"
+    ],
+    "gammaK": 3.83
+   },
+   {
+    "key": "Tl",
+    "label": "Tl",
+    "Z": 81,
+    "A": 205,
+    "phase": "solid",
+    "env": "metal",
+    "a": 0.0102,
+    "a_err": 0.0178,
+    "p": 1.0,
+    "p_err": 0.09,
+    "a_only": false,
+    "p_at_bound": true,
+    "mean_l": 11.671,
+    "chi2": 54.89,
+    "N": 40,
+    "nu": 38,
+    "chi2_nu": 1.44,
+    "pval": 0.0374,
+    "datasets": [
+     "tl"
+    ],
+    "gammaK": 54.8
+   },
+   {
+    "key": "N2_liq",
+    "label": "N",
+    "Z": 7,
+    "A": 14,
+    "phase": "liquid",
+    "env": "liquid N\u2082",
+    "a": -0.0595,
+    "a_err": 0.0143,
+    "p": 0.1347,
+    "p_err": 0.0938,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 10.352,
+    "chi2": 1.04,
+    "N": 3,
+    "nu": 1,
+    "chi2_nu": 1.04,
+    "pval": 0.308,
+    "datasets": [
+     "n2_liq"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "Ar_liq",
+    "label": "Ar",
+    "Z": 18,
+    "A": 40,
+    "phase": "liquid",
+    "env": "liquid Ar",
+    "a": 0.0493,
+    "a_err": 0.0602,
+    "p": 0.188,
+    "p_err": 0.1802,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 12.321,
+    "chi2": 136.25,
+    "N": 11,
+    "nu": 9,
+    "chi2_nu": 15.14,
+    "pval": 6.13e-25,
+    "datasets": [
+     "ar_liq"
+    ],
+    "gammaK": 0.57
+   },
+   {
+    "key": "CH4_gas",
+    "label": "C",
+    "Z": 6,
+    "A": 12,
+    "phase": "gas",
+    "env": "CH\u2084 (Kirch)",
+    "a": 0.0671,
+    "a_err": 0.095,
+    "p": 0.0,
+    "p_err": 0.3006,
+    "a_only": false,
+    "p_at_bound": true,
+    "mean_l": 12.591,
+    "chi2": 9846.13,
+    "N": 14,
+    "nu": 12,
+    "chi2_nu": 820.51,
+    "pval": 0.0,
+    "datasets": [
+     "kirch_CH\u2084"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "N2_077",
+    "label": "N",
+    "Z": 7,
+    "A": 14,
+    "phase": "gas",
+    "env": "N\u2082 0.77 atm (Knight)",
+    "a": 0.1737,
+    "a_err": 0.0217,
+    "p": 0.0,
+    "p_err": 0.0304,
+    "a_only": false,
+    "p_at_bound": true,
+    "mean_l": 13.896,
+    "chi2": 8.89,
+    "N": 3,
+    "nu": 1,
+    "chi2_nu": 8.89,
+    "pval": 0.00287,
+    "datasets": [
+     "gas_kn"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "N2_20",
+    "label": "N",
+    "Z": 7,
+    "A": 14,
+    "phase": "gas",
+    "env": "N\u2082 20 atm (Knight)",
+    "a": 0.03,
+    "a_err": 0.0177,
+    "p": 0.0,
+    "p_err": 0.041,
+    "a_only": false,
+    "p_at_bound": true,
+    "mean_l": 12.009,
+    "chi2": 24.53,
+    "N": 4,
+    "nu": 2,
+    "chi2_nu": 12.26,
+    "pval": 4.72e-06,
+    "datasets": [
+     "gas_kn"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "N2_5",
+    "label": "N",
+    "Z": 7,
+    "A": 14,
+    "phase": "gas",
+    "env": "N\u2082 5 atm (Knight)",
+    "a": 0.1125,
+    "a_err": 0.0256,
+    "p": 0.0,
+    "p_err": 0.0397,
+    "a_only": false,
+    "p_at_bound": true,
+    "mean_l": 13.211,
+    "chi2": 10.64,
+    "N": 4,
+    "nu": 2,
+    "chi2_nu": 5.32,
+    "pval": 0.00489,
+    "datasets": [
+     "gas_kn"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "N2_gas",
+    "label": "N",
+    "Z": 7,
+    "A": 14,
+    "phase": "gas",
+    "env": "N\u2082 (Kirch)",
+    "a": 0.2793,
+    "a_err": 0.2078,
+    "p": 0.572,
+    "p_err": 1.3029,
+    "a_only": false,
+    "p_at_bound": false,
+    "mean_l": 14.744,
+    "chi2": 1860.63,
+    "N": 18,
+    "nu": 16,
+    "chi2_nu": 116.29,
+    "pval": 0.0,
+    "datasets": [
+     "ka_gas",
+     "kirch_N\u2082"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "O2_20",
+    "label": "O",
+    "Z": 8,
+    "A": 16,
+    "phase": "gas",
+    "env": "O\u2082 20 atm (Knight)",
+    "a": 0.0222,
+    "a_err": 0.0417,
+    "p": 0.0,
+    "p_err": 0.0794,
+    "a_only": false,
+    "p_at_bound": true,
+    "mean_l": 11.879,
+    "chi2": 85.45,
+    "N": 4,
+    "nu": 2,
+    "chi2_nu": 42.72,
+    "pval": 2.79e-19,
+    "datasets": [
+     "gas_kn"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "O2_gas",
+    "label": "O",
+    "Z": 8,
+    "A": 16,
+    "phase": "gas",
+    "env": "O\u2082 (Kirch)",
+    "a": 0.0841,
+    "a_err": 0.0978,
+    "p": 0.0,
+    "p_err": 0.1285,
+    "a_only": false,
+    "p_at_bound": true,
+    "mean_l": 12.835,
+    "chi2": 1316.96,
+    "N": 18,
+    "nu": 16,
+    "chi2_nu": 82.31,
+    "pval": 1.14e-270,
+    "datasets": [
+     "ka_gas",
+     "kirch_O\u2082"
+    ],
+    "gammaK": 0.1
+   },
+   {
+    "key": "Ne_gas",
+    "label": "Ne",
+    "Z": 10,
+    "A": 20,
+    "phase": "gas",
+    "env": "Ne (Kirch)",
+    "a": 0.1458,
+    "a_err": 0.0897,
+    "p": 0.0,
+    "p_err": 0.0635,
+    "a_only": false,
+    "p_at_bound": true,
+    "mean_l": 13.604,
+    "chi2": 1221.1,
+    "N": 18,
+    "nu": 16,
+    "chi2_nu": 76.32,
+    "pval": 4.41e-250,
+    "datasets": [
+     "ka_gas",
+     "kirch_Ne"
+    ],
+    "gammaK": 0.1
+   }
+  ],
+  "trend": {
+   "a": {
+    "c0": -0.00642646666240055,
+    "c1": -0.022730250521781546,
+    "cov": [
+     [
+      0.011442175902115055,
+      -0.003938119553473468
+     ],
+     [
+      -0.003938119553473468,
+      0.0014137187547018308
+     ]
+    ],
+    "chi2": 177.43,
+    "nu": 8,
+    "n": 10,
+    "targets": [
+     "Na",
+     "Mg",
+     "Al",
+     "P",
+     "S_Na2S",
+     "Cl_CaCl2",
+     "Fe",
+     "Tl",
+     "N2_liq",
+     "Ar_liq"
+    ]
+   },
+   "p": {
+    "c0": -0.5655370286246986,
+    "c1": 0.24867501039698017,
+    "cov": [
+     [
+      0.2063972989790416,
+      -0.07893264173769793
+     ],
+     [
+      -0.07893264173769793,
+      0.030326543557325725
+     ]
+    ],
+    "chi2": 42.8,
+    "nu": 7,
+    "n": 9,
+    "targets": [
+     "Na",
+     "Mg",
+     "Al",
+     "P",
+     "S_Na2S",
+     "Cl_CaCl2",
+     "Fe",
+     "Tl",
+     "N2_liq",
+     "Ar_liq"
+    ]
+   }
+  },
+  "n0": 18,
+  "model": "P(l) ~ (2l+1) exp(a l) at n0 = 18; K refilling at the natural K width; L/M Auger x p; exact penetration",
+  "a_bounds": [
+   -0.6,
+   0.6
+  ],
+  "p_bounds": [
+   0.0,
+   1.0
+  ]
+ },
+ "seconds": 40742.0
+}

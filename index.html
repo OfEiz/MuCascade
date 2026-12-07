@@ -1,72 +1,656 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muonic Cascade Workbench</title>
-<meta name="description" content="Interactive muonic-atom cascade intensities (n, l, j) for experiment design and spectrum analysis, with MuDirac level energies.">
-<link rel="stylesheet" href="css/style.css">
-<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<title>Muonic cascade (Akylas–Vogel, Python)</title>
+<style>
+:root {
+  --ink:#191919; --muted:#666; --line:#e7e7e7; --axis:#c2c2c2; --bg:#f9f9f9; --surface:#fff; --soft:#f2f2f4; --accent:#257de0;
+  --rad:#257de0; --augK:#f47230; --augLM:#00b894; --M:#f2a600; --lvl:#191919;
+  --lg0:#257de0; --lg1:#f47230; --lg2:#00b894; --lg3:#6a4ce2; --lg4:#f2a600; --bgfill:#dcdcdc;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --ink:#efefef; --muted:#9c9c9c; --line:#303030; --axis:#474747; --bg:#0b0b0b; --surface:#191919; --soft:#232326; --accent:#338ced;
+  --rad:#338ced; --augK:#e76624; --augLM:#00a888; --M:#d28e05; --lvl:#efefef;
+  --lg0:#338ced; --lg1:#e76624; --lg2:#00a888; --lg3:#9887ef; --lg4:#d28e05; --bgfill:#3a3a3a;
+} }
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.45 -apple-system, system-ui, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+header { padding:12px 24px; border-bottom:1px solid var(--line); display:flex; gap:24px; align-items:baseline; background:var(--surface); }
+header h1 { font-size:17px; margin:0; font-weight:600; }
+a { color:var(--accent); text-decoration:none; }
+main { display:grid; grid-template-columns:360px minmax(0,1fr); gap:24px; padding:20px 24px; }
+@media (max-width:1000px) { main { grid-template-columns:1fr; } }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:12px; }
+details.card > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; font-weight:600; }
+details.card > summary::-webkit-details-marker { display:none; }
+details.card > summary::before { content:"▸"; color:var(--muted); font-size:11px; width:10px; }
+details.card[open] > summary::before { content:"▾"; }
+details.card[open] > summary { margin-bottom:8px; }
+.sumtxt { font-weight:400; color:var(--muted); font-size:12px; margin-left:auto; text-align:right; }
+.badge { font-size:11px; font-weight:500; border:1px solid var(--line); border-radius:999px; padding:0 7px; color:var(--muted); white-space:nowrap; }
+.badge.rec::before { content:"✓ "; }
+.badge.mod { border-style:dashed; }
+label { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:5px 0; }
+input, select { font:inherit; color:inherit; background:var(--soft); border:1px solid var(--line); border-radius:5px; padding:3px 6px; width:130px; }
+input[type=checkbox] { width:auto; }
+button { font:inherit; border:1px solid var(--line); background:var(--soft); color:inherit; border-radius:6px; padding:5px 10px; cursor:pointer; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; width:100%; padding:8px; }
+button.link { border:none; background:none; color:var(--accent); padding:0; font-size:12px; }
+.info { border:1px solid var(--line); border-radius:50%; width:18px; height:18px; padding:0; font-size:11px; line-height:16px; color:var(--muted); background:none; flex:none; font-style:italic; font-family:Georgia, serif; }
+.infotext { display:none; font-size:12px; color:var(--muted); background:var(--soft); border-radius:6px; padding:8px 10px; margin:4px 0 8px; }
+.infotext.show { display:block; }
+.rec-why { font-size:12px; color:var(--muted); margin:6px 0; }
+.muted { color:var(--muted); }
+.note { color:var(--muted); font-size:12px; }
+.shell { display:grid; grid-template-columns:22px 28px 1fr 1fr; gap:6px; align-items:center; margin:3px 0; font-size:13px; }
+.shell input[type=number] { width:100%; }
+.shellhead { font-size:11px; color:var(--muted); }
+#status { margin:8px 0; color:var(--muted); min-height:20px; }
+table { border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th, td { padding:3px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+th { color:var(--muted); font-weight:500; }
+td:first-child, th:first-child { text-align:left; }
+.scroll { overflow:auto; max-height:420px; }
+h2 { font-size:15px; margin:0 0 4px; }
+.sub { color:var(--muted); font-size:12.5px; margin:0 0 10px; max-width:880px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; margin-bottom:12px; }
+.tile { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.tile .v { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; }
+.tile .k { color:var(--muted); font-size:12px; }
+.legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); align-items:center; }
+.legend svg { vertical-align:middle; }
+.toolbar { display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:12.5px; margin:6px 0 8px; }
+.toolbar label { margin:0; gap:5px; }
+.toolbar select { width:auto; }
+#tip { position:fixed; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:8px;
+       padding:7px 9px; font-size:12px; box-shadow:0 4px 14px rgba(0,0,0,.15); display:none; z-index:10; max-width:320px; }
+#tip b { font-weight:600; }
+svg text { fill:var(--muted); font-size:11px; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(380px,1fr)); gap:12px; }
+.empty { color:var(--muted); padding:40px 0; text-align:center; }
+</style>
 </head>
 <body>
-<header class="top">
-  <h1>Muonic Cascade Workbench <small>(n, l, j) radiative + Auger cascade, Z = 6–41</small></h1>
-  <nav class="tabs" id="tabs">
-    <button data-view="cascade" class="on">Cascade</button>
-    <button data-view="design">Lines &amp; design</button>
-    <button data-view="spectrum">Spectrum</button>
-    <button data-view="compare">Measured intensities</button>
-    <button data-view="levels">Levels / MuDirac</button>
-    <button data-view="bench">Benchmarks</button>
-    <button data-view="docs">Model</button>
-  </nav>
-  <div class="spacer"></div>
-  <span class="status" id="status">loading…</span>
+<header>
+  <h1>Muonic X-ray cascade <span class="muted">· Akylas–Vogel model, Python</span></h1>
+  <nav><a href="benchmarks.html">Benchmarks</a></nav>
 </header>
-<div class="layout">
-<aside class="side" id="side">
-  <h3>Target</h3>
-  <label class="f"><span>Element</span> <select id="inZ"></select></label>
-  <label class="f"><span>Mass number A</span> <input id="inA" type="number" min="1" max="300"></label>
-  <label class="f wide"><span>Level energies</span> <select id="inLev">
-      <option value="mudirac">MuDirac table (n ≤ 7) + hybrid above</option>
-      <option value="point-screened">Point Dirac + 1s² screening</option>
-      <option value="point-bare">Point Dirac, bare</option>
-      <option value="user">User table (Levels tab)</option>
-    </select>
-    <span class="h" id="levNote"></span>
-  </label>
-  <h3>Regime / parameters</h3>
-  <label class="f wide"><span>Preset</span> <select id="inPreset"></select><span class="h" id="presetNote"></span></label>
-  <div id="v2params">
-    <label class="f"><span>Initial n₀</span> <input id="inN0" type="number" min="5" max="20" step="1"></label>
-    <label class="f"><span>Initial l form</span> <select id="inForm"><option value="poly">1 + a·l + b·l²</option><option value="stat">(2l+1)·e^{αl}</option></select></label>
-    <label class="f" id="rowA"><span>a</span> <input id="inAa" type="number" step="0.001"></label>
-    <label class="f" id="rowB"><span>b</span> <input id="inBb" type="number" step="0.0001"></label>
-    <label class="f" id="rowAl"><span>α</span> <input id="inAl" type="number" step="0.005"></label>
-    <label class="f"><span>f<sub>K</sub> (K availability)</span> <input id="inFK" type="number" step="0.01" min="0"></label>
-    <label class="f"><span>f<sub>O</sub> (outer shells)</span> <input id="inFO" type="number" step="0.01" min="0"></label>
-  </div>
-  <div id="isoparams" hidden>
-    <label class="f"><span>Initial n₀</span> <input id="inN0i" type="number" min="5" max="20" step="1"></label>
-    <label class="f"><span>Electrons n<sub>e</sub> at n₀</span> <input id="inNe" type="number" step="0.1" min="0"></label>
-    <label class="f"><span>α in (2l+1)e^{αl}</span> <input id="inAli" type="number" step="0.005"></label>
-  </div>
-  <p class="note" id="paramNote"></p>
-  <div class="row"><button class="btn" id="btnShare" title="Copy a link that restores these settings">Copy link to these settings</button></div>
-  <h3>Quick results</h3>
-  <div id="quick" class="note"></div>
-</aside>
 <main>
-  <section class="view on" id="view-cascade"></section>
-  <section class="view" id="view-design"></section>
-  <section class="view" id="view-spectrum"></section>
-  <section class="view" id="view-compare"></section>
-  <section class="view" id="view-levels"></section>
-  <section class="view" id="view-bench"></section>
-  <section class="view" id="view-docs"></section>
+<section id="controls">
+  <div class="card">
+    <label><b>Muonic atom</b> <select id="el" style="width:200px"></select></label>
+    <div class="note" id="elnote"></div>
+    <div style="display:flex; gap:6px; align-items:flex-start; margin-top:6px">
+      <div class="note" style="flex:1">Level energies: <b>MuDirac</b> (Dirac equation, Fermi-2 nucleus, Uehling vacuum polarization,
+        reduced mass, screening by the full neutral electron configuration of the Z−1 atom).</div>
+      <button class="info" data-info="i_levels" aria-label="About the level energies">i</button>
+    </div>
+    <div class="infotext" id="i_levels">MuDirac (Sturniolo &amp; Hillier) solves the Dirac equation for the muon in the field of an extended
+      (Fermi) nucleus plus the Uehling potential; its level energies are good to about 10 eV for most levels and isotopes.
+      The electrons enter as the static charge cloud of the neutral Z−1 atom (the muon screens one unit of nuclear charge),
+      because it is not known which electron configuration (gas, liquid or solid; 0, 1 or ≥ 2 K electrons) applies in a given
+      experiment. Every level is a converged MuDirac eigenvalue, checked by the node count of its wavefunction. The tables are stored in
+      <code>data/levels</code>; a new isotope is computed once (about a minute).</div>
+  </div>
+
+  <details class="card" id="sec_init">
+    <summary>Initial distribution <span class="sumtxt" id="sum_init"></span></summary>
+    <p class="rec-why">Where the muon is when the cascade starts: principal number n₀ and a distribution over l.
+      Capture happens around n ≈ √(m_μ/m_e) ≈ 14 and above; the l distribution is not known from first principles and is normally
+      adjusted to the measured intensities.</p>
+    <label>n₀ <input id="n0" type="number" min="2" max="20"></label>
+    <label>P(l) <select id="lkind">
+      <option value="modstat">∝ (2l+1) e^(a l)</option><option value="statistical">∝ 2l+1 (statistical)</option>
+      <option value="vogel">a + b l + c l² (Vogel)</option><option value="quadratic">∝ 1 + a l + b l² (Akylas)</option></select></label>
+    <label>coefficients <input id="lcoef" style="width:170px"></label>
+    <svg id="plprev" width="100%" height="110" role="img" aria-label="Initial l distribution preview"></svg>
+    <div class="rec-why" id="why_init"></div>
+    <button class="link" data-reset="init">Reset to recommended</button>
+  </details>
+
+  <details class="card" id="sec_el">
+    <summary>Electrons <span class="sumtxt" id="sum_el"></span></summary>
+    <p class="rec-why">Electrons of the Z−1 atom that the muon can eject (Auger effect): hydrogenic wavefunctions with effective charge Z*.</p>
+    <div class="shell shellhead"><span></span><span></span><span>Z*</span><span>population factor</span></div>
+    <div id="shells"></div>
+    <div style="display:flex; gap:6px; align-items:center">
+      <label style="flex:1">L/M treatment <select id="lmode" style="width:170px"><option value="const">constant × factor (Vogel)</option><option value="deplete">depletion, no refill (Akylas)</option><option value="full">always full</option></select></label>
+      <button class="info" data-info="i_lm" aria-label="About the L/M treatment">i</button>
+    </div>
+    <div class="infotext" id="i_lm">Each Auger transition removes an electron. How many L and M electrons are there when the muon arrives at a given level?
+      <br>• <b>constant × factor</b> (Vogel 1980): every L/M Auger rate is multiplied by a fixed population factor (Vogel: 0.3), an effective
+      description of a shell that the cascade partly empties and that is partly refilled from outside (neighbouring atoms, conduction electrons).
+      <br>• <b>depletion</b> (Akylas 1978): the mean number of electrons in each subshell is carried along the cascade and reduced by one on each
+      Auger emission; nothing refills it.
+      <br>• <b>always full</b>: instant refilling (upper limit of the Auger rate).
+      <br>The K shell is always treated explicitly: the number of K holes (0, 1, 2) is tracked, see Γ_K.</div>
+    <div style="display:flex; gap:6px; align-items:center">
+      <label style="flex:1">K refilling Γ_K (eV) <input id="gammaK" type="number" step="0.01"></label>
+      <button class="info" data-info="i_gk" aria-label="About K refilling">i</button>
+    </div>
+    <div class="infotext" id="i_gk">After a K Auger electron is emitted the atom has a K hole. The hole is filled by an outer electron
+      (with a K X-ray or another Auger electron) at the rate Γ_K/ħ; only a filled K shell offers electrons for the next K Auger transition.
+      The cascade tracks the number of K holes (0, 1, 2) at every muon level: the K Auger rate is (2 − holes) × the one-electron rate,
+      and refilling competes with the muon's own transitions. Γ_K = 0.66 eV means a refill time of 1 fs. A large Γ_K keeps the K shell
+      full; Γ_K → 0 lets the cascade empty it.</div>
+    <div class="rec-why" id="why_el"></div>
+    <button class="link" data-reset="el">Reset to recommended</button>
+  </details>
+
+  <details class="card" id="sec_rates">
+    <summary>Rates <span class="sumtxt" id="sum_rates"></span></summary>
+    <label>Radiative up to <select id="Lrad"><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option></select></label>
+    <label>Auger up to <select id="Laug"><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option></select></label>
+    <div style="display:flex; gap:6px; align-items:center">
+      <label style="flex:1">Penetration <input id="pen" type="checkbox"></label>
+      <button class="info" data-info="i_pen" aria-label="About penetration">i</button>
+    </div>
+    <div class="infotext" id="i_pen">The ejected electron's wavefunction overlaps the muon orbit. Inside the orbit the multipole expansion of the
+      muon–electron interaction changes; this penetration term reduces the dipole Auger rates and is the only source of monopole (E0, Δl = 0)
+      Auger transitions. AV evaluated it with a threshold expansion (fast); exact quadrature computes the same integral numerically.
+      A y-cut applies penetration only above y = ν/n (Akylas used 1 for Fe and Tl).</div>
+    <label>Penetration integral <select id="pen_mode"><option value="exact">exact quadrature</option><option value="av">AV approximation</option></select></label>
+    <label>Penetration only for y ≥ <input id="pen_ycut" type="number" step="0.1"></label>
+    <label>Count P(2s) in 2→1 <input id="count2s" type="checkbox" checked></label>
+    <div class="rec-why" id="why_rates"></div>
+    <button class="link" data-reset="rates">Reset to recommended</button>
+  </details>
+
+  <details class="card">
+    <summary>Published AV setups</summary>
+    <p class="rec-why">The settings of the published Akylas–Vogel calculations, with their fitted initial distributions and Γ_K.</p>
+    <div style="display:flex; gap:6px; flex-wrap:wrap">
+      <button data-preset="vogel_al">Vogel 1980: Al</button>
+      <button data-preset="akylas_fe">Akylas: Fe</button>
+      <button data-preset="akylas_tl">Akylas: Tl</button>
+    </div>
+  </details>
+
+  <button class="primary" id="run">Run cascade</button>
+  <div id="status"></div>
+</section>
+
+<section id="out">
+  <div id="results"><div class="card empty">Choose an atom and press <b>Run cascade</b>. The recommended settings are preselected.</div></div>
+</section>
 </main>
-</div>
-<script type="module" src="js/app.js"></script>
+<div id="tip"></div>
+<script>
+const SH = ["1s","2s","2p","3s","3p","3d"];
+const LL = "spdfghiklmnoqrtuvwxyz";
+const $ = id => document.getElementById(id);
+const CH = { rad:{name:"Radiative (X-ray)", short:"X-ray", v:"--rad", dash:""}, augK:{name:"Auger, K electron", short:"K Auger", v:"--augK", dash:"5 3"},
+             augLM:{name:"Auger, L/M electron", short:"L/M Auger", v:"--augLM", dash:"1.5 2.5"} };
+const AKFE = {"1s":25.7,"2s":22.5,"2p":23.0,"3s":15.0,"3p":19.8,"3d":16.0};
+const PRESETS = {
+  vogel_al: {el:"13,27", n0:17, lkind:"vogel", lcoef:"0.014, 0.00096, 0.00042", gammaK:0.10, lmode:"const", shells:{"1s":1,"2s":0.3,"2p":0.3}, Lrad:2, Laug:2, pen:true, pen_mode:"av", pen_ycut:0, zs:"rec"},
+  akylas_fe: {el:"26,56", n0:18, lkind:"quadratic", lcoef:"0.032, -0.0025", gammaK:0.25, lmode:"deplete", shells:{"1s":1,"2s":1,"2p":1,"3s":1,"3p":1,"3d":1}, Lrad:2, Laug:2, pen:true, pen_mode:"av", pen_ycut:1, zs:AKFE},
+  akylas_tl: {el:"81,205", n0:18, lkind:"modstat", lcoef:"0.044", gammaK:1.0, lmode:"full", shells:{"1s":1,"2s":1,"2p":1,"3s":1,"3p":1,"3d":1}, Lrad:2, Laug:2, pen:true, pen_mode:"av", pen_ycut:1, zs:"akfe"},
+};
+let ELS = [], DEF = null, REC = null, LAST = null, FOCUS = null;
+
+// ---------------------------------------------------------------- tooltip and info toggles
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function hideTip() { tip.style.display = "none"; }
+function bindTips(el) { el.querySelectorAll("[data-tip]").forEach(q => { q.onmousemove = e => showTip(e, q.dataset.tip); q.onmouseleave = hideTip; }); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-info]"); if (b) $(b.dataset.info).classList.toggle("show"); });
+
+// ---------------------------------------------------------------- initial distribution (same formulas as avcascade.cascade.initial_l)
+function initialL(n0, kind, c) {
+  const P = [];
+  for (let l = 0; l < n0; l++) {
+    const p = kind === "vogel" ? c[0] + c[1]*l + c[2]*l*l : kind === "quadratic" ? 1 + c[0]*l + c[1]*l*l
+            : kind === "modstat" ? (2*l+1)*Math.exp(c[0]*l) : 2*l+1;
+    P.push(Math.max(p, 0) || 0);
+  }
+  const s = P.reduce((a,b) => a+b, 0) || 1; return P.map(p => p/s);
+}
+const coefs = () => $("lcoef").value.split(/[,\s]+/).filter(Boolean).map(Number);
+const curEl = () => ELS.find(e => `${e.Z},${e.A}` === $("el").value) || {nmax:20, stored:true};
+
+// ---------------------------------------------------------------- settings, recommended marks
+function shellRows() {
+  $("shells").innerHTML = SH.map(s => `<div class="shell"><input type="checkbox" id="use_${s}" aria-label="include ${s}"><span>${s}</span>
+     <input type="number" step="0.01" id="zs_${s}" aria-label="Z* ${s}"><input type="number" step="0.05" id="pop_${s}" aria-label="population factor ${s}"></div>
+     <div class="note" id="info_${s}" style="margin:-2px 0 4px 56px"></div>`).join("");
+}
+function setRecommended(which) {
+  const r = REC;
+  if (which === "init" || which === "all") { $("n0").value = Math.min(r.n0, curEl().nmax); $("lkind").value = r.ldist.kind; $("lcoef").value = r.ldist.coef.join(", "); }
+  if (which === "el" || which === "all") {
+    for (const s of SH) { $(`use_${s}`).checked = r.shells.includes(s);
+      $(`zs_${s}`).value = r.zstar[s] ?? DEF.subshells[s].zstar; $(`pop_${s}`).value = s === "1s" ? 1 : (r.pop[s] ?? 1); }
+    $("lmode").value = r.lmode; $("gammaK").value = r.gammaK;
+  }
+  if (which === "rates" || which === "all") { $("Lrad").value = r.Lrad; $("Laug").value = r.Laug; $("pen").checked = r.penetration;
+    $("pen_mode").value = r.pen_mode; $("pen_ycut").value = r.pen_ycut; }
+  refreshBadges();
+}
+const near = (a, b) => Math.abs(+a - +b) < 1e-9 * Math.max(1, Math.abs(+b));
+function isRec(which) {
+  const r = REC; if (!r) return false;
+  if (which === "init") return +$("n0").value === Math.min(r.n0, curEl().nmax) && $("lkind").value === r.ldist.kind &&
+     coefs().length === r.ldist.coef.length && coefs().every((c, i) => near(c, r.ldist.coef[i]));
+  if (which === "el") return $("lmode").value === r.lmode && near($("gammaK").value, r.gammaK) &&
+     SH.every(s => $(`use_${s}`).checked === r.shells.includes(s) && (!r.shells.includes(s) ||
+       (near($(`zs_${s}`).value, r.zstar[s]) && (s === "1s" || near($(`pop_${s}`).value, r.pop[s] ?? 1)))));
+  return +$("Lrad").value === r.Lrad && +$("Laug").value === r.Laug && $("pen").checked === r.penetration &&
+         $("pen_mode").value === r.pen_mode && near($("pen_ycut").value, r.pen_ycut);
+}
+const badge = ok => ok ? `<span class="badge rec">recommended</span>` : `<span class="badge mod">modified</span>`;
+function refreshBadges() {
+  if (!REC) return;
+  const kindTxt = {modstat:`(2l+1)e^(${coefs()[0] ?? "?"}·l)`, statistical:"2l+1", vogel:"a+bl+cl²", quadratic:"1+al+bl²"}[$("lkind").value];
+  $("sum_init").innerHTML = `n₀ ${$("n0").value}, ${kindTxt} ${badge(isRec("init"))}`;
+  const used = SH.filter(s => $(`use_${s}`).checked);
+  const lm = {const:"L/M ×" + ($("pop_2p").value), deplete:"depleting", full:"full"}[$("lmode").value];
+  $("sum_el").innerHTML = `${used.length === 6 ? "K L M" : used.length === 3 ? "K L" : used.join(" ")}, ${lm}, Γ_K ${$("gammaK").value} eV ${badge(isRec("el"))}`;
+  $("sum_rates").innerHTML = `E${$("Lrad").value}/E${$("Laug").value}, ${$("pen").checked ? "penetration" : "no penetration"} ${badge(isRec("rates"))}`;
+  drawPl();
+}
+function drawPl() {
+  const svg = $("plprev"), W = svg.clientWidth || 320, H = 110, n0 = +$("n0").value || 1;
+  const P = initialL(n0, $("lkind").value, coefs()), mx = Math.max(...P, 1e-9), bw = (W - 30) / n0;
+  const lbar = P.reduce((a, p, l) => a + p*l, 0), lstat = initialL(n0, "statistical", []).reduce((a, p, l) => a + p*l, 0);
+  let h = `<line x1="24" x2="${W}" y1="${H-16}" y2="${H-16}" stroke="var(--axis)"/>`;
+  P.forEach((p, l) => { const bh = (H - 30) * p / mx, x = 26 + l * bw;
+    h += `<rect x="${x}" y="${H-16-bh}" width="${Math.max(bw-2, 1)}" height="${bh}" rx="2" fill="var(--rad)" data-tip="l = ${l} (${LL[l]}): ${(100*p).toFixed(2)} %"/>`;
+    if (l % 2 === 0 || n0 <= 12) h += `<text x="${x + bw/2 - 1}" y="${H-3}" text-anchor="middle">${l}</text>`; });
+  h += `<text x="0" y="10">P(l)</text><text x="${W}" y="10" text-anchor="end">mean l ${lbar.toFixed(2)} (statistical ${lstat.toFixed(2)})</text>`;
+  svg.innerHTML = h; bindTips(svg);
+}
+function loadElNote() { const e = curEl();
+  $("elnote").textContent = e.stored ? `MuDirac levels stored for n ≤ ${e.nmax}.` : "MuDirac levels not computed yet: the first run computes and stores them (about a minute)."; }
+async function loadElement() {
+  const e = curEl(); $("n0").max = e.nmax; loadElNote();
+  DEF = await (await fetch(`/api/defaults?Z=${e.Z}`)).json(); REC = DEF.recommended;
+  for (const s of SH) { const d = DEF.subshells[s];
+    $(`info_${s}`).textContent = d.occupancy ? `${d.occupancy} e⁻, binding ${d.B_keV == null ? "not tabulated" : (1000*d.B_keV).toFixed(1) + " eV"}` : "empty in the Z−1 atom"; }
+  $("why_init").innerHTML = `<b>Recommended.</b> ${REC.why.n0} ${REC.why.ldist}`;
+  $("why_el").innerHTML = `<b>Recommended.</b> ${REC.why.shells} ${REC.why.zstar} ${REC.why.lmode} ${REC.why.gammaK}`;
+  $("why_rates").innerHTML = `<b>Recommended.</b> ${REC.why.rates}`;
+  setRecommended("all");
+}
+async function applyPreset(k) {
+  const p = PRESETS[k];
+  $("el").value = p.el; await loadElement();
+  for (const f of ["n0","lkind","lcoef","gammaK","lmode","Lrad","Laug","pen_mode","pen_ycut"]) $(f).value = p[f];
+  $("pen").checked = p.pen;
+  const Z = +p.el.split(",")[0];
+  for (const s of SH) { $(`use_${s}`).checked = s in p.shells; $(`pop_${s}`).value = p.shells[s] ?? 1;
+    $(`zs_${s}`).value = typeof p.zs === "object" ? p.zs[s] : p.zs === "akfe" ? (AKFE[s] * Z / 26).toFixed(2) : (REC.zstar[s] ?? DEF.subshells[s].zstar); }
+  refreshBadges();
+}
+function params() {
+  const [Z, A] = $("el").value.split(",").map(Number), shells = SH.filter(s => $(`use_${s}`).checked);
+  return {Z, A, n0:+$("n0").value, ldist:{kind:$("lkind").value, coef:coefs()}, shells,
+    zstar:Object.fromEntries(shells.map(s => [s, +$(`zs_${s}`).value])), pop:Object.fromEntries(shells.map(s => [s, +$(`pop_${s}`).value])),
+    lmode:$("lmode").value, gammaK:+$("gammaK").value, Lrad:+$("Lrad").value, Laug:+$("Laug").value,
+    penetration:$("pen").checked, pen_mode:$("pen_mode").value, pen_ycut:+$("pen_ycut").value, count_2s:$("count2s").checked};
+}
+
+// ---------------------------------------------------------------- results
+const fmt = x => x >= 10 ? x.toFixed(1) : x >= 1 ? x.toFixed(2) : x >= 0.01 ? x.toFixed(3) : x.toExponential(1);
+const nl = (n, l) => `${n}${LL[l]}`;
+const keV = E => Math.abs(E) >= 1 ? E.toFixed(3) + " keV" : (1000*E).toFixed(1) + " eV";
+const SERIES = {1:"→ 1 (Lyman)", 2:"→ 2 (Balmer)", 3:"→ 3", 4:"→ 4", 5:"→ 5"};
+
+function render(r) {
+  LAST = r;
+  const augK = r.nAuger["1s"] ?? 0, augLM = Object.entries(r.nAuger).filter(([s]) => s !== "1s").reduce((a, [, v]) => a + v, 0);
+  let h = `<div class="tiles">
+    <div class="tile"><div class="v">${r.nRad.toFixed(2)}</div><div class="k">X-rays per muon</div></div>
+    <div class="tile"><div class="v">${augK.toFixed(2)}</div><div class="k">K Auger electrons per muon</div></div>
+    <div class="tile"><div class="v">${augLM.toFixed(2)}</div><div class="k">L/M Auger electrons per muon</div></div>
+    <div class="tile"><div class="v">${r.nRefill.toFixed(2)}</div><div class="k">K holes refilled during the cascade</div></div>
+    <div class="tile"><div class="v">${r.series[1][2].toFixed(1)} %</div><div class="k">2 → 1 (K<sub>α</sub>) per muon</div></div>
+  </div>`;
+  h += `<div class="card"><h2>The cascade on the level diagram</h2>
+    <p class="sub">Each short bar is a muon level (n, l); its thickness and darkness show how many muons pass through it. Each arrow is a
+    transition, its width the probability per stopped muon. <b>Read from the top:</b> the muon starts at n₀, mostly at high l, and first loses energy
+    by ejecting electrons (Auger, dashed and dotted: small steps in n, Δl = ±1). Lower down it emits X-rays (solid, Δl = ±1, often large Δn), and the
+    flux funnels onto the circular states l = n − 1, which can only decay to n − 1. Hover a level or an arrow for the numbers;
+    click a level to see only its transitions.</p>
+    <div class="toolbar">
+      <span class="legend">${Object.entries(CH).map(([k, c]) => `<label><input type="checkbox" class="chk" value="${k}" checked>
+        <svg width="26" height="8"><line x1="0" x2="26" y1="4" y2="4" stroke="var(${c.v})" stroke-width="3" stroke-dasharray="${c.dash}"/></svg>${c.name}</label>`).join("")}</span>
+      <label>show transitions ≥ <select id="thr"><option value="0.002">0.2 %</option><option value="0.005" selected>0.5 %</option><option value="0.01">1 %</option><option value="0.03">3 %</option></select> per muon</label>
+    </div>
+    <div id="ld"></div></div>`;
+  h += `<div class="grid2">
+    <div class="card"><h2>From Auger to X-rays</h2><p class="sub">How the transitions leaving each n split between the processes. Auger wins at high n,
+      where the level spacing is small; radiation wins further down because its rate grows as ΔE³.</p><div id="mix"></div></div>
+    <div class="card"><h2>Electrons left in the atom</h2><p class="sub">Mean number of electrons when the muon reaches the circular level (n, n−1).
+      K Auger emission empties the K shell and Γ_K refills it; the L/M treatment sets the other curves.</p><div id="elec"></div></div>
+  </div>`;
+  h += `<div class="card"><h2>Spectrum</h2><p class="sub">The X-ray lines of this cascade folded with a Gaussian detector response,
+    on top of a background you set, both in X-rays per muon per keV (bins of at most a fifth of the FWHM, shown below the plot).
+    Lines closer than the grouping distance are merged into one peak first. Hover for the composition at any energy.</p>
+    <div class="toolbar" id="spctl">
+      <label>E from <input id="sp_e0" type="number" step="any" style="width:80px"></label>
+      <label>to <input id="sp_e1" type="number" step="any" style="width:80px"> keV</label>
+      <span class="legend" id="sp_series"></span>
+    </div>
+    <div class="toolbar">
+      <label title="FWHM(E) = sqrt(F0² + (r·E)²)">FWHM F₀ <input id="sp_f0" type="number" step="any" min="0" style="width:70px"> keV</label>
+      <label>+ <input id="sp_fr" type="number" step="any" min="0" style="width:60px"> % of E</label>
+      <label title="Lines whose energies differ by less than this are summed into one peak">group lines within <input id="sp_d" type="number" step="any" min="0" style="width:70px"> keV</label>
+      <label title="B(E) = B0 · exp(−E / E_b); leave E_b empty for a flat background">background B₀ <input id="sp_b0" type="number" step="any" min="0" style="width:80px"></label>
+      <label>× exp(−E / <input id="sp_eb" type="number" step="any" min="0" placeholder="flat" style="width:60px"> keV)</label>
+    </div>
+    <div class="toolbar">
+      <label>split by l <select id="sp_lg"><option value="off">no</option><option value="up">initial l (upper level)</option><option value="lo">final l (lower level)</option></select></label>
+      <label><input type="checkbox" id="sp_log"> log scale</label>
+      <label><input type="checkbox" id="sp_lab" checked> label peaks</label>
+    </div>
+    <div id="spec"></div></div>`;
+  const n2s = Object.keys(r.series).map(Number);
+  h += `<div class="grid2"><div class="card"><h2>X-ray series (% per muon)</h2><p class="sub">Intensity of n → n′ summed over l; the Lyman series sums to 100 %.</p>
+    <div class="scroll"><table><tr><th>n</th>${n2s.map(m => `<th>${SERIES[m] ?? "→ " + m}</th>`).join("")}</tr>`;
+  for (let n = 2; n <= r.n0; n++) h += `<tr><td>${n}</td>${n2s.map(m => n > m ? `<td>${fmt(r.series[m][n])}</td>` : "<td></td>").join("")}</tr>`;
+  h += `</table></div></div><div class="card"><h2>Peaks in the spectrum window</h2><p class="sub">Transitions closer than the grouping
+    distance are summed into one peak (intensity-weighted mean energy). With grouping 0 this is the list of fine-structure lines;
+    energies from MuDirac, j populated statistically.</p><div class="scroll" id="peaktab"></div></div></div>`;
+  h += `<div class="card"><h2>Inputs used</h2><p class="sub">Levels: ${r.levels_note}. Rates ${r.seconds.rates} s (cached afterwards), total ${r.seconds.total} s.
+    P(2s) = ${(100*r.P2s).toFixed(2)} %${$("count2s").checked ? ", counted in 2 → 1" : ""}.</p>
+    <table><tr><th>subshell</th><th>Z*</th><th>binding (keV)</th><th>source</th></tr>${Object.entries(r.info.shells).map(([s, d]) =>
+      `<tr><td>${s}</td><td>${d.zstar}</td><td>${d.B_keV.toFixed(4)}</td><td>${d.B_note}</td></tr>`).join("")}</table></div>`;
+  $("results").innerHTML = h;
+  document.querySelectorAll(".chk").forEach(c => c.onchange = drawDiagram);
+  $("thr").onchange = drawDiagram;
+  drawDiagram(); drawMix(); drawElec(); initSpectrum();
+}
+
+// level diagram: columns l, rows n (n = 1 at the bottom)
+function drawDiagram() {
+  const r = LAST, n0 = r.n0, el = $("ld");
+  const W = Math.max(el.clientWidth, 560), padL = 46, padR = 14, padT = 14, padB = 34;
+  const cw = (W - padL - padR) / n0, rh = Math.min(34, Math.max(22, cw * 0.9)), H = padT + padB + rh * (n0 - 1);
+  const X = l => padL + cw * (l + 0.5), Y = n => padT + (n0 - n) * rh, bar = Math.min(cw * 0.62, 26);
+  const thr = +$("thr").value, on = new Set([...document.querySelectorAll(".chk")].filter(c => c.checked).map(c => c.value));
+  const P = Object.fromEntries(Object.entries(r.states).map(([k, v]) => [k, v.P])), pmax = Math.max(...Object.values(P));
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Level diagram with cascade transitions">`;
+  for (let n = 1; n <= n0; n++) s += `<line x1="${padL}" x2="${W-padR}" y1="${Y(n)}" y2="${Y(n)}" stroke="var(--line)" stroke-width="0.6"/>
+      <text x="${padL-8}" y="${Y(n)+4}" text-anchor="end">${n}</text>`;
+  for (let l = 0; l < n0; l++) s += `<text x="${X(l)}" y="${H-padB+18}" text-anchor="middle">${LL[l]}</text>`;
+  s += `<text x="4" y="${padT+4}">n</text><text x="${W-padR}" y="${H-3}" text-anchor="end">l</text>`;
+  s += `<line x1="${X(0)}" y1="${Y(1)}" x2="${X(n0-1)}" y2="${Y(n0)}" stroke="var(--axis)" stroke-dasharray="3 4"/>
+        <text x="${X(Math.round(n0*0.6)) + 12}" y="${Y(Math.round(n0*0.6) + 1) + 16}" font-style="italic">circular states, l = n − 1 (no levels to the right)</text>`;
+  s += `<defs>${Object.entries(CH).map(([k, c]) => `<marker id="ah_${k}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(${c.v})"/></marker>`).join("")}</defs>`;
+  const fmax = Math.max(...r.flows.map(f => f[3])), off = {rad: 1, augK: -1, augLM: -2};
+  const fl = r.flows.map((f, i) => [f, i]).filter(([f]) => f[3] >= thr && on.has(f[2]) && (!FOCUS || f[0] === FOCUS || f[1] === FOCUS)).sort((a, b) => a[0][3] - b[0][3]);
+  for (const [f, i] of fl) {
+    const a = f[0].split(",").map(Number), b = f[1].split(",").map(Number);
+    const x1 = X(a[1]), y1 = Y(a[0]) + 3, x2 = X(b[1]), y2 = Y(b[0]) - 4, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+    const k = off[f[2]] * Math.min(16, 0.15 * len), cx = (x1+x2)/2 - dy/len * k, cy = (y1+y2)/2 + dx/len * k, w = 0.7 + 7 * Math.sqrt(f[3] / fmax);
+    const d = `M${x1.toFixed(1)},${y1.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+    s += `<path d="${d}" fill="none" stroke="var(${CH[f[2]].v})" stroke-width="${w.toFixed(2)}" stroke-dasharray="${CH[f[2]].dash}" opacity="0.85" marker-end="url(#ah_${f[2]})"/>
+          <path d="${d}" fill="none" stroke="transparent" stroke-width="${Math.max(w + 6, 9).toFixed(1)}" data-f="${i}" style="cursor:help"/>`;
+  }
+  for (let n = 1; n <= n0; n++) for (let l = 0; l < n; l++) {
+    const key = `${n},${l}`, t = Math.sqrt((P[key] ?? 0) / pmax);
+    s += `<line x1="${X(l)-bar/2}" x2="${X(l)+bar/2}" y1="${Y(n)}" y2="${Y(n)}" stroke="var(--lvl)" stroke-width="${(1.2 + 6*t).toFixed(1)}" opacity="${(0.2 + 0.8*t).toFixed(2)}" stroke-linecap="round"/>
+          <rect x="${X(l)-cw/2}" y="${Y(n)-rh/2}" width="${cw}" height="${rh}" fill="transparent" data-s="${key}" style="cursor:pointer"${FOCUS === key ? ' stroke="var(--accent)" stroke-width="1.5" rx="4"' : ""}/>`;
+  }
+  s += `</svg>`;
+  el.innerHTML = s + (FOCUS ? `<div class="note">Transitions into and out of ${nl(...FOCUS.split(",").map(Number))} (all sizes above the threshold). <button class="link" id="unfocus">Show all</button></div>`
+                             : `<div class="note">${fl.length} transitions of ≥ ${(100*thr).toFixed(1)} % per muon shown.</div>`);
+  if (FOCUS) $("unfocus").onclick = () => { FOCUS = null; drawDiagram(); };
+  el.querySelectorAll("[data-s]").forEach(q => {
+    q.onmousemove = e => showTip(e, stateTip(q.dataset.s)); q.onmouseleave = hideTip;
+    q.onclick = () => { FOCUS = FOCUS === q.dataset.s ? null : q.dataset.s; hideTip(); drawDiagram(); };
+  });
+  el.querySelectorAll("[data-f]").forEach(q => { q.onmousemove = e => showTip(e, flowTip(r.flows[+q.dataset.f])); q.onmouseleave = hideTip; });
+}
+function stateTip(key) {
+  const r = LAST, [n, l] = key.split(",").map(Number), st = r.states[key];
+  const out = r.flows.filter(f => f[0] === key), tot = out.reduce((a, f) => a + f[3], 0);
+  const by = k => out.filter(f => f[2] === k).reduce((a, f) => a + f[3], 0);
+  let h = `<b>${nl(n, l)}</b> (n = ${n}, l = ${l})<br>muons passing: ${st ? (100*st.P).toFixed(2) + " %" : "none"}`;
+  if (st && n > 1) h += `<br>K electrons present on arrival: ${st.NK.toFixed(2)} (mean)`;
+  if (tot > 0) h += `<br>leaves by: ${Object.entries(CH).map(([k, c]) => `${c.short} ${(100*by(k)/tot).toFixed(0)} %`).join(", ")}`;
+  if (r.levels_keV[key] !== undefined) h += `<br>E = ${keV(r.levels_keV[key])} (MuDirac, j-averaged)`;
+  return h;
+}
+function flowTip(f) {
+  const r = LAST, a = f[0].split(",").map(Number), b = f[1].split(",").map(Number), dE = r.levels_keV[f[0]] - r.levels_keV[f[1]];
+  return `<b>${nl(...a)} → ${nl(...b)}</b> · ${CH[f[2]].name}<br>${(100*f[3]).toFixed(2)} % per muon<br>ΔE = ${keV(dE)}` +
+         (f[2] === "rad" ? " (X-ray energy)" : `<br>electron leaves with ΔE − its binding energy`);
+}
+
+// stacked 100 % bars: process mix of the transitions leaving each n
+function drawMix() {
+  const r = LAST, el = $("mix"), W = Math.max(el.clientWidth, 340), H = 200, pl = 36, pb = 28, pt = 8;
+  const agg = {}; for (const f of r.flows) { const n = +f[0].split(",")[0]; (agg[n] ??= {rad: 0, augK: 0, augLM: 0})[f[2]] += f[3]; }
+  const ns = Object.keys(agg).map(Number).sort((a, b) => b - a), bw = (W - pl - 4) / ns.length;
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Share of radiative and Auger transitions per n">`;
+  for (const v of [0, 0.5, 1]) { const y = pt + (H-pt-pb) * (1 - v);
+    s += `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-4}" y="${y+4}" text-anchor="end">${100*v} %</text>`; }
+  ns.forEach((n, i) => {
+    const a = agg[n], t = a.rad + a.augK + a.augLM, x = pl + 2 + i * bw; let y = H - pb;
+    for (const k of ["rad", "augK", "augLM"]) { const hh = (H-pt-pb) * a[k] / t; if (hh <= 0.2) continue;
+      s += `<rect x="${x}" y="${(y-hh).toFixed(1)}" width="${Math.max(bw-2, 1)}" height="${Math.max(hh-2, 0.5).toFixed(1)}" rx="2" fill="var(${CH[k].v})"
+        data-tip="n = ${n}: ${CH[k].short} ${(100*a[k]/t).toFixed(1)} % of the transitions leaving n (${(100*a[k]).toFixed(1)} % per muon)"/>`; y -= hh; }
+    if (ns.length <= 14 || i % 2 === 0) s += `<text x="${x + bw/2 - 1}" y="${H-pb+14}" text-anchor="middle">${n}</text>`;
+  });
+  s += `<text x="${W}" y="${H-2}" text-anchor="end">n, in cascade order →</text></svg>`;
+  el.innerHTML = s + `<div class="legend">${Object.values(CH).map(c => `<span><svg width="10" height="10"><rect width="10" height="10" rx="2" fill="var(${c.v})"/></svg> ${c.name}</span>`).join("")}</div>`;
+  bindTips(el);
+}
+// mean electron numbers along the circular path
+function drawElec() {
+  const r = LAST, el = $("elec"), W = Math.max(el.clientWidth, 340), H = 200, pl = 36, pb = 28, pt = 8;
+  const ns = Object.keys(r.circular).map(Number).sort((a, b) => b - a), first = r.circular[ns[0]];
+  const occ = Object.fromEntries(Object.entries(DEF.subshells).map(([s, d]) => [s, d.occupancy]));
+  const Ls = ["2s", "2p"].filter(s => s in first), Ms = ["3s", "3p", "3d"].filter(s => s in first);
+  const groups = [["K", "--augK", d => d.NK, 2]];
+  if (Ls.length) groups.push(["L", "--augLM", d => Ls.reduce((a, s) => a + d[s], 0), Ls.reduce((a, s) => a + occ[s], 0)]);
+  if (Ms.length) groups.push(["M", "--M", d => Ms.reduce((a, s) => a + d[s], 0), Ms.reduce((a, s) => a + occ[s], 0)]);
+  const ymax = Math.max(...groups.map(g => g[3]), 2), X = i => pl + 8 + i * (W - pl - 44) / Math.max(ns.length - 1, 1), Yv = v => pt + (H-pt-pb) * (1 - v/ymax);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Mean electron numbers along the circular path">`;
+  for (const v of [0, ymax/2, ymax]) s += `<line x1="${pl}" x2="${W}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--line)"/><text x="${pl-4}" y="${Yv(v)+4}" text-anchor="end">${+v.toFixed(1)}</text>`;
+  for (const [name, col, get] of groups) {
+    const pts = ns.map((n, i) => [X(i), Yv(get(r.circular[n]))]);
+    s += `<polyline points="${pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="var(${col})" stroke-width="2"/>`;
+    pts.forEach((p, i) => s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(${col})" stroke="var(--surface)" stroke-width="2" data-tip="${name} shell at n = ${ns[i]}: ${get(r.circular[ns[i]]).toFixed(2)} electrons"/>`);
+    s += `<text x="${pts.at(-1)[0] + 7}" y="${pts.at(-1)[1] + 4}" style="fill:var(--ink)">${name}</text>`;
+  }
+  ns.forEach((n, i) => { if (ns.length <= 14 || i % 2 === 0) s += `<text x="${X(i)}" y="${H-pb+14}" text-anchor="middle">${n}</text>`; });
+  s += `<text x="${W}" y="${H-2}" text-anchor="end">n of the circular level, in cascade order →</text></svg>`;
+  el.innerHTML = s + `<div class="legend">${groups.map(g => `<span><svg width="18" height="8"><line x1="0" x2="18" y1="4" y2="4" stroke="var(${g[1]})" stroke-width="2"/></svg> ${g[0]} shell (full: ${g[3]})</span>`).join("")}</div>`;
+  bindTips(el);
+}
+
+// ---------------------------------------------------------------- spectrum: lines folded with a Gaussian response, plus a background
+const LG = [{n:"s", v:"--lg0"}, {n:"p", v:"--lg1"}, {n:"d", v:"--lg2"}, {n:"f", v:"--lg3"}, {n:"g and higher", v:"--lg4"}];
+let SP = {key:null, e0:0, e1:100, f0:1, fr:0, d:0.1, b0:1e-4, eb:"", lg:"off", log:true, lab:true}, SPL = null;
+const SPF = {e0:"sp_e0", e1:"sp_e1", f0:"sp_f0", fr:"sp_fr", d:"sp_d", b0:"sp_b0", eb:"sp_eb"};
+const fwhmAt = E => Math.sqrt(SP.f0 ** 2 + (SP.fr / 100 * E) ** 2);
+const fineName = m => `${nl(m.n1, m.l1)}<sub>${2*m.j1}/2</sub> → ${nl(m.n2, m.l2)}<sub>${2*m.j2}/2</sub>`;
+function erf(x) { const t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x);
+  return x >= 0 ? y : -y; }
+function seriesRange(n2) {
+  const Es = SPL.filter(m => n2 === 0 || m.n2 === n2).map(m => m.E);
+  const lo = Math.min(...Es), hi = Math.max(...Es), pad = 4 * fwhmAt(hi) + 0.02 * (hi - lo);
+  return [Math.max(0, lo - pad), hi + pad];
+}
+const rnd = x => +(+x).toPrecision(4);
+function initSpectrum() {
+  const r = LAST, key = `${r.info.Z},${r.info.A},${r.n0}`;
+  SPL = r.fine_lines.map(([k, E, I]) => { const [n1, l1, j1, n2, l2, j2] = k.split(",").map(Number); return {n1, l1, j1, n2, l2, j2, E, I: I / 100}; })
+                    .filter(m => m.E > 0).sort((a, b) => a.E - b.E);
+  if (SP.key !== key) { [SP.e0, SP.e1] = seriesRange(0).map(rnd); SP.e0 = 0; SP.key = key; }
+  for (const [k, id] of Object.entries(SPF)) $(id).value = SP[k];
+  $("sp_lg").value = SP.lg; $("sp_log").checked = SP.log; $("sp_lab").checked = SP.lab;
+  const ns = [...new Set(SPL.map(m => m.n2))].sort((a, b) => a - b).slice(0, 4);
+  $("sp_series").innerHTML = `window: <button class="link" data-n2="0">all lines</button>` +
+    ns.map(n => `<button class="link" data-n2="${n}">${{1:"Lyman (→ 1)", 2:"Balmer (→ 2)"}[n] ?? "→ " + n}</button>`).join("");
+  $("sp_series").querySelectorAll("[data-n2]").forEach(b => b.onclick = () => {
+    [SP.e0, SP.e1] = seriesRange(+b.dataset.n2).map(rnd); $("sp_e0").value = SP.e0; $("sp_e1").value = SP.e1; drawSpectrum(); });
+  for (const [k, id] of Object.entries(SPF)) $(id).oninput = () => {
+    const v = $(id).value.trim();
+    if (k === "eb") SP.eb = v === "" || +v <= 0 ? "" : +v;
+    else if (v !== "" && isFinite(+v) && +v >= 0) SP[k] = +v; else return;
+    drawSpectrum(); };
+  $("sp_lg").onchange = () => { SP.lg = $("sp_lg").value; drawSpectrum(); };
+  $("sp_log").onchange = () => { SP.log = $("sp_log").checked; drawSpectrum(); };
+  $("sp_lab").onchange = () => { SP.lab = $("sp_lab").checked; drawSpectrum(); };
+  drawSpectrum();
+}
+// merge lines whose neighbouring energies differ by <= d (single linkage), keep l-group shares
+function peaks() {
+  const out = []; let cur = null;
+  for (const m of SPL) {
+    if (!cur || m.E - cur.Elast > SP.d + 1e-9) { cur = {sEI: 0, I: 0, up: [0,0,0,0,0], lo: [0,0,0,0,0], mem: [], Elast: m.E}; out.push(cur); }
+    cur.sEI += m.E * m.I; cur.I += m.I; cur.up[Math.min(m.l1, 4)] += m.I; cur.lo[Math.min(m.l2, 4)] += m.I; cur.mem.push(m); cur.Elast = m.E;
+  }
+  for (const p of out) { p.E = p.I > 0 ? p.sEI / p.I : p.Elast; p.mem.sort((a, b) => b.I - a.I); }
+  return out;
+}
+function peakName(p) {   // dominant (n,l) -> (n',l') of a peak, j summed
+  const agg = {}; for (const m of p.mem) { const k = `${nl(m.n1, m.l1)}→${nl(m.n2, m.l2)}`; agg[k] = (agg[k] ?? 0) + m.I; }
+  const [k, v] = Object.entries(agg).sort((a, b) => b[1] - a[1])[0];
+  return k + (v < 0.7 * p.I ? " +" : "");
+}
+function niceTicks(a, b, n) {
+  const step0 = (b - a) / n, mag = 10 ** Math.floor(Math.log10(step0)), f = step0 / mag;
+  const step = (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * mag, out = [];
+  for (let v = Math.ceil(a / step) * step; v <= b + 1e-9 * step; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+const SUP = {"-":"⁻", 0:"⁰", 1:"¹", 2:"²", 3:"³", 4:"⁴", 5:"⁵", 6:"⁶", 7:"⁷", 8:"⁸", 9:"⁹"};
+const sci = v => { if (v === 0) return "0"; if (Math.abs(Math.log10(v)) < 3) return String(+v.toPrecision(3));
+  const [m, e] = v.toExponential(1).split("e"), ex = String(+e).split("").map(c => SUP[c]).join("");
+  return (+m === 1 ? "" : (+m) + "·") + "10" + ex; };
+function drawSpectrum() {
+  const el = $("spec"), W = Math.max(el.clientWidth, 560), H = 360, pl = 64, pr = 14, pt = 22, pb = 40;
+  if (!(SP.e1 > SP.e0)) { el.innerHTML = `<div class="note">Set an energy window with “to” above “from”.</div>`; return; }
+  const px = W - pl - pr, fmin = Math.max(fwhmAt(SP.e0), 1e-6);
+  const nb = Math.min(40000, Math.max(Math.round(px), Math.ceil((SP.e1 - SP.e0) / (fmin / 5)))), bw = (SP.e1 - SP.e0) / nb, groups = SP.lg === "off" ? 1 : 5;
+  const C = Array.from({length: groups}, () => new Float64Array(nb)), B = new Float64Array(nb);
+  for (let k = 0; k < nb; k++) { const Ec = SP.e0 + (k + 0.5) * bw; B[k] = SP.b0 * (SP.eb ? Math.exp(-Ec / SP.eb) : 1); }
+  const P = peaks(), inWin = [];
+  for (const p of P) {
+    const s = fwhmAt(p.E) / 2.3548;
+    if (p.E < SP.e0 - 6 * s || p.E > SP.e1 + 6 * s) continue;
+    if (p.E >= SP.e0 && p.E <= SP.e1) inWin.push(p);
+    const sh = SP.lg === "off" ? [p.I] : SP.lg === "up" ? p.up : p.lo;
+    if (s <= 0) { const k = Math.floor((p.E - SP.e0) / bw); if (k >= 0 && k < nb) sh.forEach((v, g) => C[g][k] += v / bw); continue; }
+    const k0 = Math.max(0, Math.floor((p.E - 7 * s - SP.e0) / bw)), k1 = Math.min(nb - 1, Math.floor((p.E + 7 * s - SP.e0) / bw));
+    for (let k = k0; k <= k1; k++) {
+      const lo = SP.e0 + k * bw, hi = lo + bw;
+      const f = bw < s / 3 ? Math.exp(-0.5 * ((lo + bw / 2 - p.E) / s) ** 2) / (s * 2.5066283) * bw
+                           : 0.5 * (erf((hi - p.E) / (s * Math.SQRT2)) - erf((lo - p.E) / (s * Math.SQRT2)));
+      if (f > 0) sh.forEach((v, g) => { if (v) C[g][k] += v * f / bw; });
+    }
+  }
+  const tot = Array.from(B, (b, k) => b + C.reduce((a, c) => a + c[k], 0));
+  const ymax0 = Math.max(...tot, 1e-30), bmin = Math.min(...B.filter(b => b > 0), Infinity);
+  let y0, y1;
+  if (SP.log) { y1 = 10 ** Math.ceil(Math.log10(ymax0 * 1.5)); y0 = isFinite(bmin) ? bmin / 5 : ymax0 * 1e-6; y0 = Math.max(y0, ymax0 * 1e-9); y0 = 10 ** Math.floor(Math.log10(y0)); }
+  else { y0 = 0; y1 = ymax0 * 1.08; }
+  const X = E => pl + (E - SP.e0) / (SP.e1 - SP.e0) * px;
+  const Y = v => SP.log ? pt + (H - pt - pb) * (1 - (Math.log10(Math.max(v, y0)) - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0)))
+                        : pt + (H - pt - pb) * (1 - v / y1);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Simulated X-ray spectrum">`;
+  const yt = SP.log ? Array.from({length: Math.round(Math.log10(y1 / y0)) + 1}, (_, i) => y0 * 10 ** i).filter((v, i, a) => a.length <= 9 || i % 2 === 0) : niceTicks(0, y1, 5);
+  for (const v of yt) s += `<line x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)"/><text x="${pl-5}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${sci(v)}</text>`;
+  for (const v of niceTicks(SP.e0, SP.e1, Math.max(4, Math.round(px / 110)))) s += `<line x1="${X(v).toFixed(1)}" x2="${X(v).toFixed(1)}" y1="${H-pb}" y2="${H-pb+4}" stroke="var(--axis)"/><text x="${X(v).toFixed(1)}" y="${H-pb+16}" text-anchor="middle">${+v.toPrecision(6)}</text>`;
+  s += `<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--axis)"/>
+        <text x="${W-pr}" y="${H-4}" text-anchor="end">E (keV)</text><text x="4" y="12">X-rays per muon per keV</text>`;
+  // stacked areas: background, then l groups (or the total line spectrum)
+  const xs = Array.from({length: nb}, (_, k) => pl + (k + 0.5) * px / nb);
+  const area = (lo, hi, fill, op, tip) => {
+    let d = `M${xs[0].toFixed(1)},${Y(hi[0]).toFixed(1)}`;
+    for (let k = 1; k < nb; k++) d += `L${xs[k].toFixed(1)},${Y(hi[k]).toFixed(1)}`;
+    for (let k = nb - 1; k >= 0; k--) d += `L${xs[k].toFixed(1)},${Y(lo[k]).toFixed(1)}`;
+    return `<path d="${d}Z" fill="var(${fill})" opacity="${op}"${tip ? ` data-tip="${tip}"` : ""}/>`;
+  };
+  const zero = new Float64Array(nb).fill(y0);
+  if (SP.b0 > 0) s += area(SP.log ? zero : new Float64Array(nb), B, "--bgfill", 1);
+  let cum = Float64Array.from(B);
+  if (groups === 1) {
+    const top = Float64Array.from(cum, (v, k) => v + C[0][k]); s += area(cum, top, "--rad", 0.25); cum = top;
+  } else {
+    for (let g = 0; g < 5; g++) { const top = Float64Array.from(cum, (v, k) => v + C[g][k]); s += area(cum, top, LG[g].v, 0.85); cum = top; }
+  }
+  s += `<polyline points="${xs.map((x, k) => `${x.toFixed(1)},${Y(tot[k]).toFixed(1)}`).join(" ")}" fill="none" stroke="var(${groups === 1 ? "--rad" : "--ink"})" stroke-width="${groups === 1 ? 1.6 : 1}"/>`;
+  if (SP.b0 > 0) s += `<polyline points="${xs.map((x, k) => `${x.toFixed(1)},${Y(B[k]).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>`;
+  // direct labels on the strongest peaks
+  if (SP.lab) {
+    const placed = [];
+    for (const p of [...inWin].sort((a, b) => b.I - a.I).slice(0, 40)) {
+      const x = X(p.E), k = Math.min(nb - 1, Math.max(0, Math.floor((p.E - SP.e0) / bw))), y = Y(tot[k]);
+      if (placed.length >= 10 || tot[k] < 3 * B[k] || placed.some(q => Math.abs(q - x) < 52)) continue;
+      placed.push(x);
+      s += `<text x="${x.toFixed(1)}" y="${Math.max(pt - 6, y - 6).toFixed(1)}" text-anchor="middle" style="fill:var(--ink)">${peakName(p)}</text>`;
+    }
+  }
+  s += `<line id="sp_x" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="var(--axis)" visibility="hidden"/>
+        <rect id="sp_hit" x="${pl}" y="${pt}" width="${px}" height="${H-pt-pb}" fill="transparent" style="cursor:crosshair"/></svg>`;
+  const fc = fwhmAt((SP.e0 + SP.e1) / 2), nLines = inWin.reduce((a, p) => a + p.mem.length, 0);
+  let note = `${inWin.length} peaks from ${nLines} fine-structure lines in the window. Bin width ${keV(bw)}; FWHM ${keV(fc)} at the window centre.`;
+  if (bw > fc / 2) note += ` <b>Bins are wider than half the FWHM:</b> the plot shows bin averages, so narrow the window to see the true peak shapes.`;
+  const leg = groups === 1 ? `<span><svg width="18" height="10"><rect width="18" height="10" rx="2" fill="var(--rad)" opacity="0.4"/></svg> lines</span>`
+    : LG.map(g => `<span><svg width="10" height="10"><rect width="10" height="10" rx="2" fill="var(${g.v})"/></svg> ${SP.lg === "up" ? "from" : "to"} l = ${g.n}</span>`).join("");
+  el.innerHTML = s + `<div class="legend">${leg}${SP.b0 > 0 ? `<span><svg width="18" height="10"><rect width="18" height="10" rx="2" fill="var(--bgfill)"/></svg> background</span>` : ""}</div><div class="note">${note}</div>`;
+  const hit = $("sp_hit"), cx = $("sp_x");
+  hit.onmousemove = e => {
+    const bx = e.clientX - hit.getBoundingClientRect().left, k = Math.min(nb - 1, Math.max(0, Math.floor(bx / px * nb))), E = SP.e0 + (k + 0.5) * bw, f = fwhmAt(E);
+    cx.setAttribute("x1", xs[k]); cx.setAttribute("x2", xs[k]); cx.setAttribute("visibility", "visible");
+    let h = `<b>E = ${E.toPrecision(6)} keV</b><br>total ${sci(tot[k])} per muon per keV<br>background ${sci(B[k])}`;
+    if (groups > 1) h += "<br>" + LG.map((g, i) => C[i][k] > 0 ? `l = ${g.n}: ${sci(C[i][k])}` : "").filter(Boolean).join(", ");
+    const near = inWin.filter(p => Math.abs(p.E - E) < Math.max(f, 2 * bw)).sort((a, b) => b.I - a.I).slice(0, 3);
+    for (const p of near) h += `<br><br><b>peak at ${p.E.toPrecision(6)} keV</b>, ${fmt(100 * p.I)} % per muon (${p.mem.length} line${p.mem.length > 1 ? "s" : ""})<br>` +
+      p.mem.slice(0, 4).map(m => `${fineName(m)}: ${fmt(100 * m.I)} %`).join("<br>") + (p.mem.length > 4 ? "<br>…" : "");
+    showTip(e, h);
+  };
+  hit.onmouseleave = () => { hideTip(); cx.setAttribute("visibility", "hidden"); };
+  // table of peaks in the window
+  let t = `<table><tr><th>peak</th><th>E (keV)</th><th>% per muon</th><th>lines</th><th>largest components</th></tr>`;
+  for (const p of [...inWin].sort((a, b) => b.I - a.I).slice(0, 150))
+    t += `<tr><td>${peakName(p)}</td><td>${p.E.toFixed(3)}</td><td>${fmt(100 * p.I)}</td><td>${p.mem.length}</td><td style="text-align:left">${p.mem.slice(0, 3).map(fineName).join(", ")}${p.mem.length > 3 ? ", …" : ""}</td></tr>`;
+  $("peaktab").innerHTML = inWin.length ? t + `</table>` : `<div class="note">No lines in the window.</div>`;
+}
+
+async function run() {
+  const e = curEl();
+  $("status").textContent = e.stored ? "running…" : "computing the MuDirac levels for this isotope (about a minute), then the cascade…";
+  $("run").disabled = true;
+  try {
+    const r = await (await fetch("/api/cascade", {method: "POST", body: JSON.stringify(params())})).json();
+    if (r.error) throw new Error(r.error);
+    FOCUS = null; render(r); $("status").textContent = "";
+    if (!e.stored) { ELS = await (await fetch("/api/elements")).json(); loadElNote(); }
+  } catch (err) { $("status").textContent = "Error: " + err.message; }
+  $("run").disabled = false;
+}
+
+(async () => {
+  shellRows();
+  try {
+    ELS = await (await fetch("/api/elements")).json();
+    $("el").innerHTML = ELS.map(e => `<option value="${e.Z},${e.A}">${e.sym}-${e.A} (Z = ${e.Z})${e.stored ? "" : " · not yet computed"}</option>`).join("");
+    $("el").value = "13,27"; await loadElement();
+    $("el").onchange = loadElement;
+  } catch (err) {
+    $("results").innerHTML = `<div class="card"><b>This page needs the local server</b> (<code>python3 server.py</code>, then open http://127.0.0.1:8765).
+      The <a href="benchmarks.html">benchmark report</a> works without it.</div>`;
+    $("run").disabled = true;
+  }
+  document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => applyPreset(b.dataset.preset));
+  document.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => setRecommended(b.dataset.reset));
+  $("controls").addEventListener("input", refreshBadges);
+  $("controls").addEventListener("change", refreshBadges);
+  $("sec_init").addEventListener("toggle", drawPl);
+  $("run").onclick = run;
+  addEventListener("resize", () => { if (LAST) { drawDiagram(); drawMix(); drawElec(); } });
+})();
+</script>
 </body>
 </html>

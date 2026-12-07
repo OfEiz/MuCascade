@@ -1,0 +1,115 @@
+diff --git a/lib/atom.cpp b/lib/atom.cpp
+index ce000cc..50e901e 100644
+--- a/lib/atom.cpp
++++ b/lib/atom.cpp
+@@ -381,9 +381,24 @@ pair<double, double> DiracAtom::energyLimits(int nodes, int k) {
+   // energy as a reasonable lower bound scale
+   minE = max(V_coulomb->V(0.0) + restE,
+              hydrogenicDiracEnergy(Z, mu, 1, -1, true) * 2 + restE);
++  // State-specific bound: finite size and electron screening only raise the level, Uehling lowers it by far less than
++  // 50 %, so 1.5 x the point-Coulomb energy of this (n, k) is safe. Without it, high-n, high-l states start the node
++  // search so deep that the inner grid radius exceeds the turning point and the state is skipped.
++  minE = max(minE, hydrogenicDiracEnergy(Z, mu, n, k, true) * 1.5 + restE);
+   // Required for the state to be bound
+   maxE = restE;
+ 
++  // With an electron background V_e (repulsive for the muon, 0 <= V_e(r) <= V_e(0)), the eigenvalue of a state whose
++  // finite-size shift is negligible (l >= 2) lies between the point-Coulomb value (small margin for Uehling) and that
++  // value plus V_e(0). Bounding the search to this window keeps the energy iteration from running off towards the
++  // continuum (which made screened high-n, high-l states fail to converge). The converged eigenvalue is unchanged.
++  if (use_econf && l >= 2) {
++    double Ep = hydrogenicDiracEnergy(Z, mu, n, k, true);
++    double Ve0 = abs(V_econf.V(0.0));
++    minE = max(minE, Ep * 1.001 + restE);
++    maxE = min(maxE, Ep + Ve0 * 1.001 + restE);
++  }
++
+   for (it = states.begin(); it != states.end(); it++) {
+     int itn, itl;
+     bool its;
+@@ -607,7 +622,9 @@ pair<int, int> DiracAtom::gridLimits(double E, int k) {
+     throw runtime_error(
+       "Invalid value for out_eps in DiracAtom; must be 0 < out_eps < 1");
+   }
+-  r_out = r_tp - log(out_eps) / K;
++  // r_tp uses the bare charge; an electron background weakens the potential and moves the true turning point out,
++  // which truncated the wavefunction of high-n states (screened energies failed to converge). Extend the grid.
++  r_out = 3.0 * r_tp - log(out_eps) / K;
+ 
+   LOG(TRACE) << "Outer grid radius = " << r_out << "\n";
+ 
+@@ -811,7 +828,9 @@ DiracState DiracAtom::convergeState(int n, int k) {
+     convergeNodes(state, tp, targ_nodes, minE, maxE);
+     // Now converge energy
+     double hydroE = hydrogenicDiracEnergy(Z, mu, n, k);
+-    if (it == 0 && hydroE > minE && hydroE < maxE) {
++    // With an electron background the bare hydrogenic energy is far from the screened eigenvalue (at the bottom of
++    // the search window), so keep the energy found by convergeNodes as the starting guess.
++    if (it == 0 && !use_econf && hydroE > minE && hydroE < maxE) {
+       // We only try this the first time; if it fails, it ain't working any
+       // better later...
+       LOG(TRACE) << "Using hydrogenic Dirac energy " << hydroE - restE
+diff --git a/lib/debugtasks.cpp b/lib/debugtasks.cpp
+index ce3caa7..89f2a67 100644
+--- a/lib/debugtasks.cpp
++++ b/lib/debugtasks.cpp
+@@ -1,3 +1,4 @@
++#include <fstream>
+ /**
+  * MuDirac - A muonic atom Dirac equation solver
+  * by Simone Sturniolo (2019-2020)
+@@ -45,9 +46,10 @@ void runEdEscan(MuDiracInputFile infile) {
+ 
+   vector<double> dEs(nE);
+   vector<int> nodes(nE);
++  ofstream errf("EdEscan_err.dat");
+ 
+   for (int i = 0; i < nE; ++i) {
+-    ds = da.initState(Erange[i]+da.getRestE(), k);
++    ds = da.initState(Erange[i]*Physical::eV+da.getRestE(), k);
+     da.integrateState(ds, tp, dE);
+ 
+     ds.continuify(tp);
+@@ -56,6 +58,7 @@ void runEdEscan(MuDiracInputFile infile) {
+ 
+     dEs[i] = dE;
+     nodes[i] = ds.nodes;
++    errf << Erange[i] << "\t" << tp.Qi / tp.Pi - tp.Qe / tp.Pe << "\t" << tp.Pi << "\t" << tp.Pe << "\t" << tp.i << "\n";
+   }
+ 
+   string fname = "EdEscan_" + to_string(k) + ".dat";
+diff --git a/lib/integrate.cpp b/lib/integrate.cpp
+index fe70e97..1a18e6a 100644
+--- a/lib/integrate.cpp
++++ b/lib/integrate.cpp
+@@ -276,7 +276,9 @@ void shootPotentialLog(vector<double> &V, vector<double> rho, double h) {
+   A3 = (-1 / h2 + -1 / (3 * h));
+ 
+   // Constant charge assumption
++  if (N < 1) return;
+   V[0] = rho[0] / 6;
++  if (N < 3) { for (int i = 1; i < N; ++i) V[i] = V[0]; return; }
+   V[1] = (rho[1] - V[0] * (A1 + A2 * exp(-2 * h) + A3 * exp(-4 * h))) / A0;
+   V[2] = (rho[1] - V[1] * A1 - V[0] * (A2 + A3 * exp(-2 * h))) / A0;
+ 
+@@ -327,6 +329,20 @@ TurningPoint shootDiracLog(vector<double> &Q, vector<double> &P, vector<double>
+     if (V[turn_i] > B)
+       break;
+   }
++  // Match at the outer classical turning point of the effective potential V + k(k+1)/(2 m r^2) when it exists.
++  // The bare-potential turning point above ignores the centrifugal barrier; for high-l states it lies deep in the
++  // forbidden region, where the outward solution is dominated by the growing branch and Q/P mismatch has a pole
++  // instead of a zero at the eigenvalue (screened high-n, high-l states then never converged). The eigenvalue does
++  // not depend on the matching point.
++  if (k * (k + 1) > 0) {
++    int ti = -1;
++    for (int i = 0; i < N; ++i) {
++      if (V[i] + k * (k + 1) / (2.0 * m * r[i] * r[i]) < B)
++        ti = i;
++    }
++    if (ti > 0 && ti < N - 2)
++      turn_i = ti + 1;
++  }
+   if (turn_i >= V.size() - 1) {
+     LOG(ERROR) << "Turning point not included in range: r_max too small\n";
+     // Turning point not included in range
