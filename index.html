@@ -170,6 +170,7 @@ svg text { fill:var(--muted); font-size:11px; }
 
   <button class="primary" id="run">Run cascade</button>
   <div id="status"></div>
+  <div class="note" id="modenote"></div>
 </section>
 
 <section id="out">
@@ -268,7 +269,7 @@ function loadElNote() { const e = curEl();
   $("elnote").textContent = e.stored ? `MuDirac levels stored for n ≤ ${e.nmax}.` : "MuDirac levels not computed yet: the first run computes and stores them (about a minute)."; }
 async function loadElement() {
   const e = curEl(); $("n0").max = e.nmax; loadElNote();
-  DEF = await (await fetch(`/api/defaults?Z=${e.Z}`)).json(); REC = DEF.recommended;
+  DEF = await apiDefaults(e.Z); REC = DEF.recommended;
   for (const s of SH) { const d = DEF.subshells[s];
     $(`info_${s}`).textContent = d.occupancy ? `${d.occupancy} e⁻, binding ${d.B_keV == null ? "not tabulated" : (1000*d.B_keV).toFixed(1) + " eV"}` : "empty in the Z−1 atom"; }
   $("why_init").innerHTML = `<b>Recommended.</b> ${REC.why.n0} ${REC.why.ldist}`;
@@ -618,15 +619,46 @@ function drawSpectrum() {
   $("peaktab").innerHTML = inWin.length ? t + `</table>` : `<div class="note">No lines in the window.</div>`;
 }
 
+// ---------------------------------------------------------------- backend: local server (server.py) or Python in the browser (Pyodide)
+let MODE = null, WORKER = null, WID = 0;
+const WREQ = new Map();
+async function detectMode() {
+  if (new URLSearchParams(location.search).get("mode") === "browser") return "browser";
+  try { const r = await fetch("api/ping", {cache: "no-store"}); if (r.ok && (await r.json()).ok) return "server"; } catch (e) {}
+  return "browser";
+}
+function showMode() {
+  $("modenote").innerHTML = MODE === "server" ? "Running on the local server (<code>server.py</code>)."
+    : "Running in this browser (Python via Pyodide): the same code as the local version, slower on the first run of each setting.";
+}
+function wcall(cmd, args) {
+  if (!WORKER) {
+    WORKER = new Worker("js/pyworker.js", {type: "module"});
+    WORKER.onmessage = ev => { const m = ev.data;
+      if ("progress" in m) { $("status").textContent = m.progress; return; }
+      const q = WREQ.get(m.id); WREQ.delete(m.id); m.error ? q.reject(new Error(m.error)) : q.resolve(m.result); };
+    WORKER.onerror = ev => { for (const q of WREQ.values()) q.reject(new Error(ev.message || "worker failed")); WREQ.clear(); };
+  }
+  return new Promise((resolve, reject) => { const id = ++WID; WREQ.set(id, {resolve, reject}); WORKER.postMessage({id, cmd, args}); });
+}
+async function getJSON(url, opt) {
+  const r = await fetch(url, opt); let d = null; try { d = await r.json(); } catch (e) {}
+  if (!r.ok || d === null) throw new Error(d?.error ?? `${url}: HTTP ${r.status}`);
+  return d;
+}
+const apiElements = () => MODE === "server" ? getJSON("api/elements") : getJSON("data/elements.json");
+const apiDefaults = Z => MODE === "server" ? getJSON(`api/defaults?Z=${Z}`) : wcall("defaults", {Z});
+const apiCascade = p => MODE === "server" ? getJSON("api/cascade", {method: "POST", body: JSON.stringify(p)}) : wcall("cascade", p);
+
 async function run() {
   const e = curEl();
-  $("status").textContent = e.stored ? "running…" : "computing the MuDirac levels for this isotope (about a minute), then the cascade…";
+  $("status").textContent = MODE === "browser" ? "running in the browser…" : e.stored ? "running…" : "computing the MuDirac levels for this isotope (about a minute), then the cascade…";
   $("run").disabled = true;
   try {
-    const r = await (await fetch("/api/cascade", {method: "POST", body: JSON.stringify(params())})).json();
+    const r = await apiCascade(params());
     if (r.error) throw new Error(r.error);
     FOCUS = null; render(r); $("status").textContent = "";
-    if (!e.stored) { ELS = await (await fetch("/api/elements")).json(); loadElNote(); }
+    if (!e.stored) { ELS = await apiElements(); loadElNote(); }
   } catch (err) { $("status").textContent = "Error: " + err.message; }
   $("run").disabled = false;
 }
@@ -634,13 +666,16 @@ async function run() {
 (async () => {
   shellRows();
   try {
-    ELS = await (await fetch("/api/elements")).json();
+    MODE = await detectMode(); showMode();
+    ELS = await apiElements();
     $("el").innerHTML = ELS.map(e => `<option value="${e.Z},${e.A}">${e.sym}-${e.A} (Z = ${e.Z})${e.stored ? "" : " · not yet computed"}</option>`).join("");
     $("el").value = "13,27"; await loadElement();
     $("el").onchange = loadElement;
   } catch (err) {
-    $("results").innerHTML = `<div class="card"><b>This page needs the local server</b> (<code>python3 server.py</code>, then open http://127.0.0.1:8765).
-      The <a href="benchmarks.html">benchmark report</a> works without it.</div>`;
+    $("status").textContent = "";
+    $("results").innerHTML = `<div class="card"><b>The cascade code could not be started:</b> ${err.message}.
+      It runs in the browser (Pyodide, needs a recent browser and internet access to cdn.jsdelivr.net) or locally with
+      <code>python3 server.py</code>. The <a href="benchmarks.html">benchmark report</a> works without it.</div>`;
     $("run").disabled = true;
   }
   document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => applyPreset(b.dataset.preset));

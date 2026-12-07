@@ -1,0 +1,331 @@
+[
+{
+"Z": 6,
+"A": 12,
+"sym": "C",
+"stored": true,
+"nmax": 18
+},
+{
+"Z": 7,
+"A": 14,
+"sym": "N",
+"stored": true,
+"nmax": 18
+},
+{
+"Z": 8,
+"A": 16,
+"sym": "O",
+"stored": true,
+"nmax": 19
+},
+{
+"Z": 8,
+"A": 17,
+"sym": "O",
+"stored": true,
+"nmax": 19
+},
+{
+"Z": 9,
+"A": 19,
+"sym": "F",
+"stored": true,
+"nmax": 19
+},
+{
+"Z": 10,
+"A": 20,
+"sym": "Ne",
+"stored": true,
+"nmax": 19
+},
+{
+"Z": 11,
+"A": 23,
+"sym": "Na",
+"stored": true,
+"nmax": 19
+},
+{
+"Z": 12,
+"A": 24,
+"sym": "Mg",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 13,
+"A": 27,
+"sym": "Al",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 14,
+"A": 28,
+"sym": "Si",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 15,
+"A": 31,
+"sym": "P",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 16,
+"A": 32,
+"sym": "S",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 17,
+"A": 35,
+"sym": "Cl",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 18,
+"A": 40,
+"sym": "Ar",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 19,
+"A": 39,
+"sym": "K",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 20,
+"A": 40,
+"sym": "Ca",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 20,
+"A": 43,
+"sym": "Ca",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 21,
+"A": 45,
+"sym": "Sc",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 22,
+"A": 47,
+"sym": "Ti",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 22,
+"A": 48,
+"sym": "Ti",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 23,
+"A": 51,
+"sym": "V",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 24,
+"A": 52,
+"sym": "Cr",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 24,
+"A": 53,
+"sym": "Cr",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 25,
+"A": 55,
+"sym": "Mn",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 26,
+"A": 56,
+"sym": "Fe",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 27,
+"A": 59,
+"sym": "Co",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 28,
+"A": 58,
+"sym": "Ni",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 28,
+"A": 61,
+"sym": "Ni",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 29,
+"A": 63,
+"sym": "Cu",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 29,
+"A": 65,
+"sym": "Cu",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 30,
+"A": 64,
+"sym": "Zn",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 30,
+"A": 67,
+"sym": "Zn",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 31,
+"A": 69,
+"sym": "Ga",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 31,
+"A": 71,
+"sym": "Ga",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 32,
+"A": 74,
+"sym": "Ge",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 33,
+"A": 75,
+"sym": "As",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 34,
+"A": 80,
+"sym": "Se",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 35,
+"A": 79,
+"sym": "Br",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 35,
+"A": 81,
+"sym": "Br",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 36,
+"A": 84,
+"sym": "Kr",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 37,
+"A": 85,
+"sym": "Rb",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 37,
+"A": 87,
+"sym": "Rb",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 38,
+"A": 88,
+"sym": "Sr",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 39,
+"A": 89,
+"sym": "Y",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 40,
+"A": 90,
+"sym": "Zr",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 41,
+"A": 93,
+"sym": "Nb",
+"stored": true,
+"nmax": 20
+},
+{
+"Z": 81,
+"A": 205,
+"sym": "Tl",
+"stored": true,
+"nmax": 20
+}
+]
